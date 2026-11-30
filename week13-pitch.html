@@ -1,0 +1,826 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch and Challenge</title>
+<!-- Favicon: Home icons created by Good Ware - Flaticon (Flaticon) -->
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<!--
+  WEEK 13 - PITCH AND CHALLENGE
+  Social Phenomena Challenge, INTERVENE phase. Activity 15, week 13.
+
+  One page per group, on its own device. Nothing to upload, nothing locked
+  and no word limits; "Still to do" lists are advice. Groups draft a
+  five-part pitch from their weeks 9-12 cards, another group attacks it on
+  this device, the group answers every challenge, and the session ends with
+  the final pitch laid out slide by slide, to be turned into slides for the
+  week 14 rehearsal.
+
+  Pairing: a ring. Each group challenges the next group on the list and the
+  last challenges the first, so any number of groups works. Challengers
+  swap devices with the group they challenge: no files move.
+
+  The session (90 minutes):
+     0-10  Deck.
+    10-25  Step 1: draft the pitch (five parts) and mark the part the group
+           is most sure of.
+    25-30  Each group reads its pitch aloud to its challengers (2 minutes);
+           swap devices.
+    30-50  Step 2: challenge, on the other group's device: at least three
+           challenges, one at the part marked "most sure"; each names its
+           part, one of six attack lines, and a strength (scratch, dent,
+           knockout).
+    50-52  Swap back.
+    52-72  Step 3: answer every challenge: rebut, repair or concede. A
+           knockout cannot just be rebutted.
+    72-90  Step 4: the final pitch: six slides (the five parts and the
+           hardest question), each a headline and up to three points. The
+           first time the group reaches step 4 the slides fill themselves in
+           from the draft, each repair and each concession (as "A limit:"),
+           and the strongest challenge with its answer. Print (A4), copy as
+           text, export.
+
+  THE CLIENT BRIEF IS CONFIDENTIAL. It is never stored in this file.
+  No scores: strengths decide only which answers are open.
+
+  ============================================================================
+  EXPORT JSON  (tool "week13-pitch", schemaVersion 1)
+  ============================================================================
+  {
+    "tool": "week13-pitch", "schemaVersion": 1, "exportedAt": "ISO 8601",
+    "state": {
+      "group":  { "name", "members" },           members: one line, commas
+      "pitch":  { "problem", "create", "how", "workIf", "know" },   the draft
+      "sure":   "" | a part id,                  the part the group is most sure of
+      "challengers": "string",                   the challenging group
+      "challenges": [ { "part",                  a part id
+                        "line",                  bodo|step|doable|false|know|third
+                        "text",
+                        "strength",              "" | scratch | dent | knockout
+                        "answer",                "" | rebut | repair | concede
+                        "reply" } ],
+      "slides": { "problem".."know", "hardest": { "headline", "points" } },
+                 points: one per line
+      "hardestIndex": "" | "<index into challenges>",   "" = the strongest
+      "slidesFilled": "" | "yes"                 the slides were filled once
+    }
+  }
+  LOAD (optional) accepts this file, or fills the first draft from an export
+  of week9-toc-workbench.html (tool "toc-workbench": problem statement,
+  intervention, the first pathway of the map up to the long-term outcome,
+  the first "it will work if" item and the first sign) or of
+  week12-plan-workbench.html (tool "week12-plan").
+  ============================================================================
+-->
+<style>
+  :root {
+    --bg: #F2DFBE; --bg-card: #FFFAF2; --bg-deep: #E8D2A8;
+    --text: #2A1F18; --text-muted: #6A5A48; --border: #D8C8A8;
+    --char-1: #5C3A96; --char-2: #B52838; --char-3: #C85218; --char-4: #D4A020;
+    --char-5: #7A5828; --char-6: #B83068; --char-7: #CC6830; --char-8: #7E58A8;
+    --char-4-ink: #7A5410;
+    --correct: #2A7A42; --correct-bg: #E6F4EA;
+    --incorrect: #B82828; --incorrect-bg: #FDEEEE;
+    --ambiguous: #B98A10; --ambiguous-bg: #FFF3D6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; overflow-x: hidden;
+  }
+  :focus-visible { outline: 3px solid var(--char-1); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .app-wrap { max-width: 980px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+  h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.1; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; }
+  p { margin-bottom: 0.6rem; }
+  .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .lede { font-size: 1.05rem; color: var(--text-muted); max-width: 720px; }
+  .quiet { color: var(--text-muted); font-size: 0.9rem; }
+
+  .page-header { position: relative; overflow: hidden; padding: 1.5rem 2rem 1.25rem 0; margin-bottom: 1rem; border-bottom: 6px solid var(--char-2); }
+  .page-header > * { position: relative; z-index: 1; }
+  .page-header::before { content: ''; position: absolute; width: 230px; height: 230px; background: var(--char-2); border-radius: 50%; opacity: 0.10; top: -80px; right: -40px; z-index: 0; }
+  .page-header::after { content: ''; position: absolute; width: 64px; height: 64px; background: var(--char-4); opacity: 0.18; bottom: 14px; right: 170px; transform: rotate(25deg); z-index: 0; }
+  .page-header .deco-bar { position: absolute; z-index: 0; pointer-events: none; width: 160px; height: 10px; background: var(--char-2); top: 28px; right: 260px; transform: rotate(-8deg); opacity: 0.8; }
+  .page-header .deco-ring { position: absolute; z-index: 0; pointer-events: none; width: 84px; height: 84px; border: 6px solid var(--char-1); border-radius: 50%; bottom: -30px; right: 40px; opacity: 0.3; }
+
+  .howto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1rem; list-style: none; counter-reset: st; }
+  .howto li { background: var(--bg-card); border: 2px solid var(--border); border-top: 6px solid var(--st); padding: 0.55rem 0.75rem; font-size: 0.88rem; line-height: 1.35; }
+  .howto b { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-ink, var(--st)); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+  .status { min-height: 1.6rem; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem; padding-left: 0.6rem; border-left: 4px solid var(--char-4); }
+  .status:empty { border-left-color: transparent; }
+  .btn {
+    font: inherit; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    min-height: 44px; padding: 0.55rem 1rem; border: 2px solid transparent; border-radius: 0; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary { background: var(--char-1); color: #fff; }
+  .btn-primary:hover { background: var(--char-2); transform: translateY(-2px); }
+  .btn-accent { background: var(--char-6); color: #fff; }
+  .btn-accent:hover { background: var(--char-2); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--text); }
+  .btn-ghost:hover { background: var(--text); color: var(--bg); transform: translateY(-2px); }
+  .btn-danger { background: transparent; color: var(--incorrect); border-color: var(--incorrect); }
+  .btn-danger:hover { background: var(--incorrect); color: #fff; }
+  .btn:active { transform: translateY(0); }
+  .btn-small { padding: 0.4rem 0.7rem; font-size: 0.7rem; }
+
+  .step { position: relative; overflow: hidden; background: var(--bg-card); border: 2px solid var(--border); border-top: 8px solid var(--sc); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .step::after { content: ''; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--sc); opacity: 0.07; right: -40px; bottom: -50px; pointer-events: none; }
+  .step > * { position: relative; z-index: 1; }
+  .step-head { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 0.6rem; }
+  .step-no { flex: 0 0 auto; width: 2.6rem; height: 2.6rem; display: flex; align-items: center; justify-content: center; background: var(--sc); color: var(--sc-fg, #fff); font-weight: 800; font-size: 1.3rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .step-head .when { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sc-ink, var(--sc)); }
+  .do { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.75rem; max-width: 760px; }
+  .sub { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin: 1.1rem 0 0.5rem; color: var(--sc-ink, var(--sc)); }
+
+  .field { margin-bottom: 0.7rem; min-width: 0; }
+  .field > label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .field .hint { display: block; font-size: 0.8rem; color: var(--text-muted); margin: -0.1rem 0 0.25rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  input[type="text"], textarea { width: 100%; font: inherit; font-size: 0.95rem; color: var(--text); background: #fff; border: 2px solid var(--border); border-radius: 0; padding: 0.5rem 0.65rem; min-height: 44px; }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--char-1); outline: 3px solid var(--char-4); outline-offset: 1px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1rem; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 0.75rem; }
+
+  .row { background: #fff; border: 2px solid var(--border); border-left: 6px solid var(--rc, var(--char-1)); padding: 0.75rem 1rem 0.2rem; margin-bottom: 0.75rem; }
+  .row-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+  .tag { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 2rem; padding: 0 0.4rem; background: var(--rc, var(--char-1)); color: var(--rc-fg, #fff); font-weight: 800; font-size: 0.8rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .row-head .grow { flex: 1 1 auto; }
+  .tick { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .tick.on { color: var(--correct); }
+
+  .sentence { font-size: 1.08rem; font-weight: 600; line-height: 2.4; background: #fff; border: 2px solid var(--border); border-left: 8px solid var(--sc); padding: 0.4rem 1rem; margin-bottom: 0.75rem; }
+  .sentence input { display: inline-block; width: auto; min-width: 8rem; max-width: 100%; vertical-align: baseline; font-weight: 700; padding: 0.3rem 0.5rem; margin: 0.15rem 0; border-color: var(--sc); }
+  .sentence input.w-s { width: 9rem; }
+  .sentence input.w-m { width: 13rem; }
+  .sentence input.w-l { width: 18rem; }
+  .readback { font-weight: 700; border-left: 6px solid var(--sc); background: rgba(126,88,168,0.08); padding: 0.5rem 0.8rem; margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
+  .choice { position: relative; display: inline-flex; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice > span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.9rem; border: 2px solid var(--border); background: #fff; cursor: pointer; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  .choice input:checked + span { background: var(--choice-colour, var(--char-1)); border-color: var(--choice-colour, var(--char-1)); color: #fff; }
+  .choice input:focus-visible + span { outline: 3px solid var(--char-4); outline-offset: 2px; }
+  .legend { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+  fieldset { border: 0; min-width: 0; }
+
+  .quote { font-size: 0.88rem; line-height: 1.45; padding: 0.6rem 0.8rem; background: rgba(92,58,150,0.08); border-left: 5px solid var(--char-1); margin-bottom: 0.75rem; max-width: 760px; }
+  .quote cite { font-style: normal; font-weight: 700; font-size: 0.8rem; margin-left: 0.3rem; }
+  .pick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+  .pick .btn { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.85rem; border-color: var(--char-5); text-align: left; }
+  .prompts { margin: 0 0 0.75rem 1.2rem; font-size: 0.9rem; color: var(--text-muted); }
+  .fof { list-style: none; }
+  .fof li { padding: 0.4rem 0; border-top: 2px solid var(--border); font-size: 0.92rem; }
+  .fof li:first-child { border-top: 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+  .a6 { display: flex; flex-direction: column; background: #fff; border: 2px dashed #8A7A62; padding: 1rem 1.1rem; aspect-ratio: 105 / 148; overflow: hidden; }
+  .a6-eyebrow { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #4A3828; }
+  .a6-bar { height: 10px; margin: 0.4rem 0 0.75rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .a6-text { font-size: 1.1rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; margin-bottom: 0.6rem; }
+  .a6-detail { font-size: 0.78rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .a6-detail p { margin-bottom: 0.3rem; }
+  .a6-foot { margin-top: auto; padding-top: 0.5rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-top: 2px solid #2A1F18; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .site-footer { margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); border-top: 4px solid var(--char-4); padding-top: 0.75rem; }
+  .print-only { display: none; }
+
+  @media (max-width: 760px) {
+    .app-wrap { padding: 1rem 16px 2.5rem; }
+    .page-header { padding-right: 0; }
+    .page-header .deco-bar { right: 12px; top: 4px; width: 80px; }
+    .howto, .grid2, .grid4 { grid-template-columns: minmax(0, 1fr); }
+    .step { padding: 1rem; }
+    .sentence input, .sentence input.w-s, .sentence input.w-m, .sentence input.w-l { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .btn:hover { transform: none; }
+  }
+
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    body { background: #fff; font-size: 9.5pt; }
+    .app-wrap { max-width: none; padding: 0; }
+    .no-print, .toolbar, .status, .howto, #form, .site-footer { display: none !important; }
+    .page-header { padding: 0 0 2mm; margin-bottom: 3mm; border-bottom-width: 1mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-header::before, .page-header::after, .deco-bar, .deco-ring, .lede { display: none; }
+    h1 { font-size: 16pt; margin: 0; }
+    .print-only { display: block; }
+    body.print-cards .page-header { display: none; }
+    .rep { border-top: 1mm solid var(--rep, #5C3A96); padding-top: 2mm; margin-bottom: 4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .rep h2 { font-size: 11pt; margin-bottom: 1.5mm; }
+    .rep-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .rep-table th, .rep-table td { border: 0.3mm solid #C8B898; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+    .rep-table th { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rep p { margin-bottom: 1mm; }
+    .a6-sheet { display: grid; grid-template-columns: 95mm 95mm; grid-template-rows: 138mm 138mm; break-before: page; }
+    body.print-cards .a6-sheet:first-child { break-before: auto; }
+    .a6 { width: 95mm; height: 138mm; aspect-ratio: auto; border: 0.3mm dashed #8A7A62; padding: 7mm; }
+    .a6-eyebrow { font-size: 7pt; } .a6-text { font-size: 14pt; } .a6-detail { font-size: 8pt; } .a6-foot { font-size: 7pt; }
+  }
+  /* ── Week 13: pitch and challenge ── */
+  .pitch-read { background: #fff; border: 2px solid var(--border); border-left: 8px solid var(--char-5); padding: 0.6rem 1rem; margin-bottom: 0.9rem; }
+  .pitch-read dt { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pc, var(--char-5)); margin-top: 0.45rem; }
+  .pitch-read dt:first-child { margin-top: 0; }
+  .pitch-read dd { font-size: 0.95rem; overflow-wrap: anywhere; }
+  .pitch-read .sure { display: inline-block; margin-left: 0.4rem; padding: 0 0.4rem; background: var(--char-4); color: var(--text); font-size: 0.62rem; letter-spacing: 0.1em; }
+  .swap-banner { background: var(--char-2); color: #fff; padding: 0.9rem 1.2rem; margin: 0 0 1rem; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .swap-banner b { display: block; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .lines { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.5rem; margin: 0 0 1rem; }
+  .lines li { background: #fff; border: 2px solid var(--border); border-top: 5px solid var(--lc); padding: 0.45rem 0.7rem; font-size: 0.85rem; line-height: 1.35; }
+  .lines b { display: block; font-size: 0.9rem; margin-bottom: 0.15rem; }
+  select { width: 100%; font: inherit; font-size: 0.95rem; color: var(--text); background: #fff; border: 2px solid var(--border); border-radius: 0; padding: 0.5rem 0.65rem; min-height: 44px; }
+  select:focus { border-color: var(--char-1); outline: 3px solid var(--char-4); outline-offset: 1px; }
+  .choice input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+  .todo { font-size: 0.88rem; background: var(--ambiguous-bg); border-left: 5px solid var(--ambiguous); padding: 0.5rem 0.8rem; margin: 0.25rem 0 0.75rem; }
+  .todo:empty { display: none; }
+  .todo ul { margin-left: 1.1rem; }
+  .todo.ok { background: var(--correct-bg); border-left-color: var(--correct); }
+  .ch-quote { font-size: 0.95rem; font-weight: 600; background: rgba(181,40,56,0.08); border-left: 5px solid var(--char-2); padding: 0.45rem 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+  .ch-quote .k { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--char-2); }
+  .strength { display: inline-block; padding: 0.05rem 0.45rem; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-left: 0.3rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { background: #fff; border: 2px solid var(--text); border-top: 10px solid var(--pc, var(--char-5)); padding: 0.8rem 1rem 0.3rem; margin-bottom: 1rem; }
+  .slide-k { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pc-ink, var(--pc, var(--char-5))); margin-bottom: 0.4rem; }
+  .answers-here { font-size: 0.85rem; color: var(--text-muted); margin: -0.2rem 0 0.6rem; }
+  .answers-here li { margin-left: 1.1rem; }
+  .plan-slide { break-inside: avoid; border: 0.4mm solid #2A1F18; border-top: 2.5mm solid var(--pc, #7A5828); padding: 2.5mm 4mm; margin-bottom: 3mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plan-slide .n { font-size: 7pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .plan-slide h3 { font-size: 13pt; margin: 1mm 0; text-transform: none; letter-spacing: 0; }
+  .plan-slide ul { margin-left: 5mm; }
+  @media (max-width: 760px) { .lines { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="app-wrap" id="pt-app">
+  <header class="page-header">
+    <div class="deco-bar" aria-hidden="true"></div>
+    <div class="deco-ring" aria-hidden="true"></div>
+    <p class="eyebrow" style="color: var(--char-2)">Activity 15 &middot; Week 13 &middot; Intervene</p>
+    <h1>Pitch and Challenge</h1>
+    <p class="lede">Draft your pitch. Another group attacks it. Answer every challenge. Leave with the final pitch, slide by slide, ready to turn into your slides for week 14. Nothing to upload and no word limits.</p>
+    <p class="print-only" id="print-meta"></p>
+  </header>
+
+  <ol class="howto no-print" aria-label="Today's steps">
+    <li style="--st: var(--char-5)"><b>1 &middot; 10&ndash;30 min</b>Draft the pitch, then read it out</li>
+    <li style="--st: var(--char-2)"><b>2 &middot; 30&ndash;50 min</b>Challengers attack (on your device)</li>
+    <li style="--st: var(--char-1)"><b>3 &middot; 52&ndash;72 min</b>Answer every challenge</li>
+    <li style="--st: var(--char-4); --st-ink: var(--char-4-ink)"><b>4 &middot; 72&ndash;90 min</b>The final pitch, slide by slide</li>
+  </ol>
+
+  <div class="toolbar" role="toolbar" aria-label="File tools">
+    <button type="button" class="btn btn-ghost" id="btn-load">Load a file (optional)</button>
+    <button type="button" class="btn btn-ghost" id="btn-export">Export JSON</button>
+    <button type="button" class="btn btn-ghost" id="btn-copy">Copy the pitch as text</button>
+    <button type="button" class="btn btn-ghost" id="btn-print">Print the pitch</button>
+    <button type="button" class="btn btn-danger" id="btn-reset">Reset</button>
+    <input type="file" id="load-file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <main id="form"></main>
+
+  <div id="print-area" class="print-only"></div>
+  <footer class="site-footer no-print">Third Places &middot; Social Phenomena Challenge. Your weeks 9&ndash;12 work is in the workbench, <a href="week9-toc-workbench.html">week9-toc-workbench.html</a>.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  // ==========================================================================
+  // CONFIG: everything a non-developer may want to edit lives here.
+  //  - Never put anything from the client brief in this file.
+  //  - There are no word limits: a box counts as filled once it has
+  //    anything in it. "Still to do" lists are advice; nothing locks.
+  // ==========================================================================
+  var CONFIG = {
+    toolId: 'week13-pitch',
+    schemaVersion: 1,
+    storageKey: 'week13-pitch-v1',
+    // Files this page can load to fill in the first draft (optional).
+    workbenchToolId: 'toc-workbench',
+    planToolId: 'week12-plan',
+
+    // The five parts of the pitch. Each becomes one slide of the final
+    // pitch. card = where to find it without the workbench file.
+    parts: [
+      { id: 'problem', label: 'The problem in Bodø', colour: '#B52838',
+        ask: 'Which decline claim, where and for whom? Say \u201Cmay be\u201D.', card: 'Your problem statement (week 9).' },
+      { id: 'create', label: 'What the club should create', colour: '#B83068',
+        ask: 'What, where, for whom, open when, run by whom.', card: 'Your intervention card (week 11).' },
+      { id: 'how', label: 'How it works', colour: '#5C3A96',
+        ask: 'One route, from the bottom up: this leads to this, which leads to the long-term outcome.', card: 'Your backwards map (week 10) and long-term outcome card (week 9).' },
+      { id: 'workIf', label: 'It will work if …', colour: '#7A5828',
+        ask: 'The one thing it depends on most, and how the club could check it before opening.', card: 'Your \u201Cit will work if\u201D cards (week 12).' },
+      { id: 'know', label: 'How the club will know', colour: '#D4A020', ink: '#7A5410',
+        ask: 'One sign: by when, how many, of whom, doing what; and how the club would count it.', card: 'Your sign cards (week 12).' }
+    ],
+
+    steps: {
+      draft: { title: 'Draft the pitch', colour: 'var(--char-5)', when: '10–30 min',
+        do: 'Five short boxes, one per part, from your cards. Write it to be said aloud to the club: plain words, no course jargon. Then mark the part you are most sure of: your challengers must attack it. At 25 minutes, read the whole pitch aloud to your challengers (2 minutes), then swap devices.' },
+      challenge: { title: 'Challenge', colour: 'var(--char-2)', when: '30–50 min',
+        do: 'You are now on the other group\u2019s device. Attack their pitch: at least three challenges, and at least one at the part they are most sure of. Be fair but hard. Use the attack lines below. Then give the device back.' },
+      answer: { title: 'Answer every challenge', colour: 'var(--char-1)', when: '52–72 min',
+        do: 'Back on your own device. For each challenge, choose: rebut it, repair the pitch, or concede it as a limit. A knockout cannot just be rebutted: repair the part, or say openly that it is a limit.' },
+      final: { title: 'The final pitch, slide by slide', colour: 'var(--char-4)', fg: 'var(--text)', ink: 'var(--char-4-ink)', when: '72–90 min',
+        do: 'One slide per part, plus the hardest question you were asked. Each slide has a headline (one short claim, the thing the client should remember) and up to three points. Your draft and your answers are already in: cut and sharpen. Then print, copy as text and export. You turn this into slides for week 14.' }
+    },
+
+    swapBanner: 'Challengers start here. Read their pitch below, then attack it.',
+    ringNote: 'Groups form a ring: each group challenges the next group on the list, and the last challenges the first.',
+
+    // The six attack lines: the course\u2019s own tests, in plain words.
+    lines: [
+      { id: 'bodo', label: 'Is this really a problem in Bodø?', colour: '#B52838', prompt: 'Where is the evidence? Does it say \u201Cmay be\u201D? Is it copied from somewhere else (the week 7 swap test)?' },
+      { id: 'step', label: 'Does this step really lead to the next?', colour: '#5C3A96', prompt: 'Is the lower box really needed for the upper one? Is there a gap in the route?' },
+      { id: 'doable', label: 'Could the club really do it?', colour: '#C85218', prompt: 'Who runs it and who pays? What would it need that is outside the club\u2019s control?' },
+      { id: 'false', label: 'What if this is not true?', colour: '#7A5828', prompt: 'Take the thing it depends on most. What happens to the pitch if it is false?' },
+      { id: 'know', label: 'How would you know?', colour: '#D4A020', prompt: 'Could the club really count it? Would the number convince anyone?' },
+      { id: 'third', label: 'Would it still be a third place?', colour: '#B83068', prompt: 'Which of the eight characteristics could it push out: neutral ground, the leveller, conversation, access, regulars, low profile, playful mood, home away from home?' }
+    ],
+    // How hard a challenge hits, in the challengers\u2019 judgement. Not a score:
+    // it decides which answers are open to the group.
+    strengths: [
+      { id: 'scratch', label: 'Scratch', help: 'A fair point; the pitch survives it.', colour: '#2A7A42' },
+      { id: 'dent', label: 'Dent', help: 'It weakens a part: the pitch needs an answer.', colour: '#B98A10' },
+      { id: 'knockout', label: 'Knockout', help: 'If it stands, that part falls.', colour: '#B82828' }
+    ],
+    answers: [
+      { id: 'rebut', label: 'Rebut', help: 'Say why the challenge does not hold.', colour: '#5C3A96', reply: 'Why it does not hold' },
+      { id: 'repair', label: 'Repair', help: 'Change the pitch so the challenge no longer lands.', colour: '#2A7A42', reply: 'What we changed' },
+      { id: 'concede', label: 'Concede', help: 'Accept it, and say it openly as a limit.', colour: '#B98A10', reply: 'The limit, as we will say it' }
+    ],
+    minChallenges: 3,
+    maxPoints: 3,
+    hardest: { label: 'The hardest question we were asked', colour: '#2A1F18' },
+    // How an answer comes into the final pitch.
+    limitPrefix: 'A limit: ',
+    repairPrefix: ''
+  };
+  // END CONFIG
+
+  // ==========================================================================
+  // State and pure functions (exposed as window.PT for test.html)
+  // ==========================================================================
+  var PART_IDS = CONFIG.parts.map(function (p) { return p.id; });
+  function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+  function str(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
+  function clean(v) { return str(v).trim().replace(/\s+/g, ' '); }
+  function cleanEnd(v) { return clean(v).replace(/[\s.;:,]+$/, ''); }
+  // Lower-case the first letter so a phrase reads on inside a sentence,
+  // unless the first word is a name or an acronym.
+  function lowerFirst(t) {
+    t = cleanEnd(t);
+    if (!t || /^(Bod\u00F8|Norway|Norwegian|Glimt|FK|I|Nord|Arctic)(?![A-Za-z\u00C0-\u00FF])/.test(t) || /^[A-Z]{2}/.test(t)) return t;
+    return t.charAt(0).toLowerCase() + t.slice(1);
+  }
+  function esc(s) { return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function dash(v) { return clean(v) || '—'; }
+  function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }
+  function newChallenge() { return { part: '', line: '', text: '', strength: '', answer: '', reply: '' }; }
+  function newSlide() { return { headline: '', points: '' }; }
+
+  function defaultState() {
+    var pitch = {}, slides = {};
+    PART_IDS.forEach(function (k) { pitch[k] = ''; slides[k] = newSlide(); });
+    slides.hardest = newSlide();
+    return { group: { name: '', members: '' }, pitch: pitch, sure: '', challengers: '',
+      challenges: [newChallenge(), newChallenge(), newChallenge()], slides: slides, hardestIndex: '', slidesFilled: '' };
+  }
+  function migrate(raw) {
+    var d = defaultState(), s = isObj(raw) ? raw : {};
+    var g = isObj(s.group) ? s.group : {}, p = isObj(s.pitch) ? s.pitch : {}, sl = isObj(s.slides) ? s.slides : {};
+    d.group = { name: str(g.name), members: str(g.members) };
+    PART_IDS.forEach(function (k) { d.pitch[k] = str(p[k]); });
+    d.sure = PART_IDS.indexOf(s.sure) !== -1 ? s.sure : '';
+    d.challengers = str(s.challengers);
+    var ch = Array.isArray(s.challenges) ? s.challenges.filter(isObj) : null;
+    if (ch) d.challenges = ch.map(function (c) {
+      var x = newChallenge();
+      Object.keys(x).forEach(function (k) { x[k] = str(c[k]); });
+      if (PART_IDS.indexOf(x.part) === -1) x.part = '';
+      if (!byId(CONFIG.lines, x.line)) x.line = '';
+      if (!byId(CONFIG.strengths, x.strength)) x.strength = '';
+      if (!byId(CONFIG.answers, x.answer)) x.answer = '';
+      return x;
+    });
+    Object.keys(d.slides).forEach(function (k) { var x = isObj(sl[k]) ? sl[k] : {}; d.slides[k] = { headline: str(x.headline), points: str(x.points) }; });
+    d.hardestIndex = /^\d+$/.test(str(s.hardestIndex)) ? str(s.hardestIndex) : '';
+    d.slidesFilled = s.slidesFilled === 'yes' ? 'yes' : '';
+    return d;
+  }
+  function partLabel(id) { var p = byId(CONFIG.parts, id); return p ? p.label : ''; }
+  function lineLabel(id) { var l = byId(CONFIG.lines, id); return l ? l.label : ''; }
+  function strengthLabel(id) { var x = byId(CONFIG.strengths, id); return x ? x.label : ''; }
+  function answerLabel(id) { var x = byId(CONFIG.answers, id); return x ? x.label : ''; }
+  // A challenge counts once it names a part and says something.
+  function made(c) { return !!c.part && !!clean(c.text); }
+  function madeChallenges(s) { return s.challenges.filter(made); }
+  // Which answers are open: a knockout cannot just be rebutted.
+  function answerAllowed(c, a) { return !(c.strength === 'knockout' && a === 'rebut'); }
+  function answered(c) { return !!c.answer && answerAllowed(c, c.answer) && !!clean(c.reply); }
+
+  // What is still to do in each step. Advice only: nothing locks.
+  function todo(s, step) {
+    var out = [];
+    if (step === 'draft') {
+      CONFIG.parts.forEach(function (p) { if (!clean(s.pitch[p.id])) out.push('Write \u201C' + p.label + '\u201D.'); });
+      if (!s.sure) out.push('Mark the part you are most sure of.');
+    }
+    if (step === 'challenge') {
+      var m = madeChallenges(s);
+      if (m.length < CONFIG.minChallenges) out.push('Make at least ' + CONFIG.minChallenges + ' challenges (' + m.length + ' so far).');
+      if (s.sure && !m.some(function (c) { return c.part === s.sure; })) out.push('Attack the part they are most sure of: \u201C' + partLabel(s.sure) + '\u201D.');
+      m.forEach(function (c) {
+        var n = s.challenges.indexOf(c) + 1;
+        if (!c.line) out.push('Challenge ' + n + ': which attack line?');
+        if (!c.strength) out.push('Challenge ' + n + ': scratch, dent or knockout?');
+      });
+      if (!clean(s.challengers)) out.push('Say which group you are.');
+    }
+    if (step === 'answer') {
+      madeChallenges(s).forEach(function (c) {
+        var n = s.challenges.indexOf(c) + 1;
+        if (!c.answer) out.push('Challenge ' + n + ': rebut, repair or concede?');
+        else if (!answerAllowed(c, c.answer)) out.push('Challenge ' + n + ' is a knockout: repair it or concede it.');
+        else if (!clean(c.reply)) out.push('Challenge ' + n + ': ' + byId(CONFIG.answers, c.answer).reply.toLowerCase() + '.');
+      });
+      if (!madeChallenges(s).length) out.push('No challenges yet: they come in step 2.');
+    }
+    if (step === 'final') {
+      slideKeys().forEach(function (k) { if (!clean(s.slides[k].headline)) out.push('Give \u201C' + slideTitle(k) + '\u201D a headline.'); });
+    }
+    return out;
+  }
+  function slideKeys() { return PART_IDS.concat(['hardest']); }
+  function slideTitle(k) { return k === 'hardest' ? CONFIG.hardest.label : partLabel(k); }
+  function points(text) { return str(text).split(/\n+/).map(clean).filter(Boolean); }
+  // The challenge chosen for the hardest-question slide, or the strongest
+  // answered one (knockout, then dent, then scratch).
+  function hardestChallenge(s) {
+    var m = madeChallenges(s), i = s.hardestIndex === '' ? -1 : +s.hardestIndex;
+    if (i >= 0 && s.challenges[i] && made(s.challenges[i])) return s.challenges[i];
+    var rank = { knockout: 0, dent: 1, scratch: 2, '': 3 };
+    return m.slice().sort(function (a, b) { return rank[a.strength] - rank[b.strength]; })[0] || null;
+  }
+  // The final pitch starts from the draft and the answers: each slide's
+  // points are the draft, then each repair and each limit on that part;
+  // the hardest-question slide holds that challenge and its answer. Fills
+  // only empty slides, so nothing typed is lost. Returns how many it filled.
+  function fillSlides(s) {
+    var n = 0;
+    PART_IDS.forEach(function (k) {
+      var sl = s.slides[k];
+      if (clean(sl.points)) return;
+      var lines = clean(s.pitch[k]) ? [clean(s.pitch[k])] : [];
+      madeChallenges(s).filter(function (c) { return c.part === k && answered(c); }).forEach(function (c) {
+        if (c.answer === 'repair') lines.push(CONFIG.repairPrefix + clean(c.reply));
+        if (c.answer === 'concede') lines.push(CONFIG.limitPrefix + clean(c.reply));
+      });
+      if (lines.length) { sl.points = lines.join('\n'); n++; }
+    });
+    var h = hardestChallenge(s), hs = s.slides.hardest;
+    if (h && !clean(hs.points) && !clean(hs.headline)) {
+      hs.headline = clean(h.text).replace(/[\s.;:,?!]+$/, '') + '?';
+      hs.points = (h.answer ? answerLabel(h.answer) + ': ' : '') + clean(h.reply);
+      n++;
+    }
+    s.slidesFilled = 'yes';
+    return n;
+  }
+  function tooManyPoints(s, k) { return points(s.slides[k].points).length > CONFIG.maxPoints; }
+
+  // Loading a file: this page\u2019s own export (the whole state), or a
+  // workbench or week 12 one-page export (fills the first draft only).
+  function routeFrom(w) {
+    var outs = Array.isArray(w.outcomes) ? w.outcomes.filter(isObj) : [];
+    if (!outs.length) return '';
+    var path = clean(outs[0].pathway);
+    var chain = outs.filter(function (o) { return clean(o.pathway) === path && clean(o.text); })
+      .sort(function (a, b) { return (a.level === 'early' ? 0 : 1) - (b.level === 'early' ? 0 : 1); }).map(function (o) { return cleanEnd(o.text); });
+    var lto = isObj(w.lto) ? cleanEnd(w.lto.text) : '';
+    if (lto) chain.push(lto);
+    return chain.join(' → ');
+  }
+  function designLine(d) {
+    var v = function (k) { return cleanEnd(d[k]); };
+    if (!v('what')) return '';
+    return 'The club should create ' + v('what') + (v('where') ? ' ' + v('where') : '') + (v('forWhom') ? ', for ' + v('forWhom') : '') +
+      (v('when') ? ', open ' + v('when') : '') + (v('runBy') ? ', run by ' + v('runBy') : '') + '.';
+  }
+  function signLine(byWhen, howMany, who, level, count) {
+    var n = clean(byWhen);
+    if (!clean(howMany) && !clean(who) && !clean(level)) return '';
+    if (/^\d+$/.test(n)) n += ' months';
+    return 'By ' + (n || '[when]') + ' after opening, ' + (clean(howMany) || '[how many]') + ' ' + (clean(who) || '[of whom]') + ' will ' +
+      (cleanEnd(level).replace(/^will\s+/i, '') || '[do what]') + '.' + (clean(count) ? ' Counted by: ' + cleanEnd(count) + '.' : '');
+  }
+  function fromFile(obj) {
+    if (!isObj(obj) || !isObj(obj.state)) return { error: 'That file is not a workbench, week 12 or week 13 pitch file. Nothing was changed.' };
+    if (obj.tool === CONFIG.toolId) return { state: migrate(obj.state), from: 'this page' };
+    if (obj.tool !== CONFIG.workbenchToolId && obj.tool !== CONFIG.planToolId) return { error: 'That file is not a workbench, week 12 or week 13 pitch file. Nothing was changed.' };
+    var w = obj.state, s = defaultState(), g = isObj(w.group) ? w.group : {}, d = isObj(w.design) ? w.design : {};
+    var list = function (k) { return Array.isArray(w[k]) ? w[k].filter(isObj) : []; };
+    s.group.name = str(g.name);
+    s.group.members = Array.isArray(g.members) ? g.members.map(clean).filter(Boolean).join(', ') : str(g.members);
+    s.pitch.create = designLine(d);
+    var wi = list('workIf').filter(function (x) { return clean(x.text); })[0];
+    if (wi) s.pitch.workIf = 'It will work if ' + lowerFirst(wi.text) + '.' + (clean(wi.check) ? ' Before opening, the club can check by: ' + cleanEnd(wi.check) + '.' : '');
+    if (obj.tool === CONFIG.planToolId) {
+      var sg = list('signs').map(function (x) { return signLine(x.byWhen, x.howMany, x.who, x.level, x.count); }).filter(Boolean)[0];
+      s.pitch.know = sg || '';
+      if (clean(d.lto)) s.pitch.how = '… → ' + cleanEnd(d.lto);
+      return { state: s, from: 'the week 12 plan of ' + (clean(g.name) || 'your group') };
+    }
+    s.pitch.problem = isObj(w.problem) ? clean(w.problem.statement) : '';
+    s.pitch.how = routeFrom(w);
+    s.pitch.know = list('indicators').map(function (x) { return signLine(x.byWhen, x.howMany, x.who, x.level, x.dataSource); }).filter(Boolean)[0] || '';
+    return { state: s, from: 'the workbench file of ' + (clean(g.name) || 'your group') };
+  }
+  function buildExport(s, now) {
+    return { tool: CONFIG.toolId, schemaVersion: CONFIG.schemaVersion, exportedAt: (now ? new Date(now) : new Date()).toISOString(), state: migrate(s) };
+  }
+  function challengeLine(s, c) {
+    return 'C' + (s.challenges.indexOf(c) + 1) + ' · ' + dash(partLabel(c.part)) + ' · ' + dash(lineLabel(c.line)) + ' · ' + dash(strengthLabel(c.strength)) + ': ' + dash(c.text) +
+      (c.answer ? ' → ' + answerLabel(c.answer) + ': ' + dash(c.reply) : ' → not answered yet');
+  }
+  function buildText(s) {
+    var out = ['OUR PITCH (WEEK 13)', 'Group: ' + dash(s.group.name) + ' (' + dash(s.group.members) + ')', ''];
+    slideKeys().forEach(function (k, i) {
+      out.push('SLIDE ' + (i + 1) + ' · ' + slideTitle(k).toUpperCase(), 'Headline: ' + dash(s.slides[k].headline));
+      points(s.slides[k].points).forEach(function (p) { out.push('- ' + p); });
+      out.push('');
+    });
+    out.push('THE CHALLENGES' + (clean(s.challengers) ? ' (from ' + clean(s.challengers) + ')' : ''));
+    madeChallenges(s).forEach(function (c) { out.push(challengeLine(s, c)); });
+    if (!madeChallenges(s).length) out.push('—');
+    out.push('', 'FIRST DRAFT');
+    CONFIG.parts.forEach(function (p) { out.push(p.label + ': ' + dash(s.pitch[p.id])); });
+    return out.join('\n');
+  }
+  function slideColour(k) { var p = byId(CONFIG.parts, k); return p ? p.colour : CONFIG.hardest.colour; }
+  function reportHtml(s) {
+    var h = '<section class="rep" style="--rep:#7A5828"><h2>Our pitch, slide by slide</h2>';
+    slideKeys().forEach(function (k, i) {
+      var pts = points(s.slides[k].points);
+      h += '<div class="plan-slide" style="--pc:' + slideColour(k) + '"><div class="n">Slide ' + (i + 1) + ' · ' + esc(slideTitle(k)) + '</div><h3>' + esc(dash(s.slides[k].headline)) + '</h3>' +
+        (pts.length ? '<ul>' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+    });
+    h += '</section><section class="rep" style="--rep:#B52838"><h2>The challenges' + (clean(s.challengers) ? ' from ' + esc(clean(s.challengers)) : '') + '</h2>';
+    var m = madeChallenges(s);
+    h += m.length ? '<table class="rep-table"><thead><tr><th>Challenge</th><th>Part · line · strength</th><th>Our answer</th></tr></thead><tbody>' + m.map(function (c) {
+      return '<tr><td>C' + (s.challenges.indexOf(c) + 1) + '. ' + esc(dash(c.text)) + '</td><td>' + esc(dash(partLabel(c.part)) + ' · ' + dash(lineLabel(c.line)) + ' · ' + dash(strengthLabel(c.strength))) +
+        '</td><td>' + esc(c.answer ? answerLabel(c.answer) + ': ' + dash(c.reply) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p>—</p>';
+    return h + '</section>';
+  }
+
+  // ==========================================================================
+  // Rendering (browser only)
+  // ==========================================================================
+  var state, $ = function (id) { return document.getElementById(id); };
+  function save() { try { window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
+  function load() {
+    try { var raw = window.localStorage.getItem(CONFIG.storageKey); if (raw) return migrate(JSON.parse(raw)); } catch (e) { /* start afresh */ }
+    return defaultState();
+  }
+  function setStatus(m) { $('status').textContent = m || ''; }
+
+  function field(id, label, path, value, opts) {
+    opts = opts || {};
+    return '<div class="field"><label for="' + id + '">' + esc(label) + (opts.hint ? '<span class="hint">' + esc(opts.hint) + '</span>' : '') + '</label>' +
+      (opts.area ? '<textarea id="' + id + '" data-f="' + path + '"' + (opts.rows ? ' rows="' + opts.rows + '"' : '') + '>' + esc(value) + '</textarea>' :
+        '<input type="text" id="' + id + '" data-f="' + path + '" value="' + esc(value) + '">') + '</div>';
+  }
+  function selectField(id, label, path, value, options, first) {
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><select id="' + id + '" data-f="' + path + '"><option value="">' + esc(first) + '</option>' +
+      options.map(function (o) { return '<option value="' + esc(o.id) + '"' + (o.id === value ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') + '</select></div>';
+  }
+  function chips(name, path, value, options, disabled) {
+    return '<div class="choices">' + options.map(function (o) {
+      var off = disabled && disabled(o.id);
+      return '<label class="choice" style="--choice-colour:' + o.colour + '"><input type="radio" name="' + esc(name) + '" value="' + o.id + '" data-f="' + path + '"' +
+        (o.id === value ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + esc(o.label) + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function stepHead(no, st, key) {
+    var left = key ? todo(state, key) : [];
+    return '<div class="step-head"><span class="step-no">' + no + '</span><div><span class="when">' + esc(st.when || '') + '</span><h2>' + esc(st.title) + '</h2>' +
+      (key ? '<span class="tick' + (left.length ? '' : ' on') + '" id="tick-' + key + '">' + (left.length ? '' : '✓ Done') + '</span>' : '') + '</div></div>' +
+      '<p class="do">' + esc(st.do) + '</p>';
+  }
+  function todoHtml(key) {
+    var left = todo(state, key);
+    return left.length ? '<b>Still to do (' + left.length + ')</b><ul>' + left.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function todoBox(key) { return '<div class="todo" id="todo-' + key + '" aria-live="polite">' + todoHtml(key) + '</div>'; }
+  function stepStyle(st) { return '--sc:' + st.colour + (st.fg ? ';--sc-fg:' + st.fg : '') + (st.ink ? ';--sc-ink:' + st.ink : ''); }
+
+  function pitchRead() {
+    return '<dl class="pitch-read" id="pitch-read">' + CONFIG.parts.map(function (p) {
+      return '<dt style="--pc:' + (p.ink || p.colour) + '">' + esc(p.label) + (state.sure === p.id ? '<span class="sure">Most sure</span>' : '') + '</dt><dd>' + esc(dash(state.pitch[p.id])) + '</dd>';
+    }).join('') + '</dl>';
+  }
+  function renderDraft() {
+    var st = CONFIG.steps.draft, h = '<section class="step" id="step-draft" style="' + stepStyle(st) + '">' + stepHead(1, st, 'draft') +
+      '<div class="grid2">' + field('g-name', 'Group name', 'group.name', state.group.name) + field('g-mem', 'Members', 'group.members', state.group.members, { hint: 'Names, separated by commas.' }) + '</div>';
+    CONFIG.parts.forEach(function (p) {
+      h += '<div class="row" style="--rc:' + p.colour + (p.ink ? ';--rc-fg:#2A1F18' : '') + '"><div class="row-head"><span class="tag">' + (PART_IDS.indexOf(p.id) + 1) + '</span><span class="grow"><b>' + esc(p.label) + '</b></span></div>' +
+        field('d-' + p.id, p.ask, 'pitch.' + p.id, state.pitch[p.id], { area: true, hint: 'From: ' + p.card }) + '</div>';
+    });
+    h += '<fieldset><legend class="legend">Which part are you most sure of? Your challengers must attack it.</legend>' +
+      chips('sure', 'sure', state.sure, CONFIG.parts.map(function (p) { return { id: p.id, label: p.label, colour: p.ink || p.colour }; })) + '</fieldset>';
+    return h + todoBox('draft') + '</section>';
+  }
+  function linesHtml() {
+    return '<ul class="lines">' + CONFIG.lines.map(function (l) { return '<li style="--lc:' + l.colour + '"><b>' + esc(l.label) + '</b>' + esc(l.prompt) + '</li>'; }).join('') + '</ul>';
+  }
+  function renderChallenge() {
+    var st = CONFIG.steps.challenge;
+    var h = '<section class="step" id="step-challenge" style="' + stepStyle(st) + '"><div class="swap-banner"><b>Swap devices</b>' + esc(CONFIG.swapBanner) + '</div>' + stepHead(2, st, 'challenge') +
+      '<p class="quiet">' + esc(CONFIG.ringNote) + '</p>' + field('c-who', 'Your group (the challengers)', 'challengers', state.challengers) +
+      '<p class="sub">Their pitch</p><div id="pitch-read-wrap">' + pitchRead() + '</div><p class="sub">The six attack lines</p>' + linesHtml() +
+      '<p class="sub">Strength</p><ul class="prompts">' + CONFIG.strengths.map(function (x) { return '<li><b>' + esc(x.label) + ':</b> ' + esc(x.help) + '</li>'; }).join('') + '</ul>';
+    state.challenges.forEach(function (c, i) {
+      var base = 'challenges.' + i + '.';
+      h += '<div class="row" style="--rc:var(--char-2)"><div class="row-head"><span class="tag">C' + (i + 1) + '</span><span class="grow"></span>' +
+        (state.challenges.length > 1 ? '<button type="button" class="btn btn-danger btn-small" data-act="remove" data-i="' + i + '" aria-label="Remove challenge ' + (i + 1) + '">Remove</button>' : '') + '</div>' +
+        '<div class="grid2">' + selectField('c-' + i + '-part', 'Which part does it hit?', base + 'part', c.part, CONFIG.parts, 'Choose a part…') +
+        selectField('c-' + i + '-line', 'Attack line', base + 'line', c.line, CONFIG.lines, 'Choose a line…') + '</div>' +
+        field('c-' + i + '-text', 'The challenge, as a question or a sentence', base + 'text', c.text, { area: true }) +
+        '<fieldset><legend class="legend">How hard does it hit?</legend>' + chips('str-' + i, base + 'strength', c.strength, CONFIG.strengths) + '</fieldset></div>';
+    });
+    return h + '<div class="actions"><button type="button" class="btn btn-accent" data-act="add">Add another challenge</button></div>' + todoBox('challenge') +
+      '<p class="quiet">Done? Give the device back to its group.</p></section>';
+  }
+  function renderAnswer() {
+    var st = CONFIG.steps.answer, h = '<section class="step" id="step-answer" style="' + stepStyle(st) + '">' + stepHead(3, st, 'answer');
+    var m = madeChallenges(state);
+    h += '<ul class="prompts">' + CONFIG.answers.map(function (a) { return '<li><b>' + esc(a.label) + ':</b> ' + esc(a.help) + '</li>'; }).join('') + '</ul>';
+    m.forEach(function (c) {
+      var i = state.challenges.indexOf(c), base = 'challenges.' + i + '.', sx = byId(CONFIG.strengths, c.strength), ans = byId(CONFIG.answers, c.answer);
+      h += '<div class="row" style="--rc:var(--char-1)"><div class="row-head"><span class="tag">C' + (i + 1) + '</span><span class="grow"><b>' + esc(partLabel(c.part)) + '</b>' +
+        (sx ? '<span class="strength" style="background:' + sx.colour + '">' + esc(sx.label) + '</span>' : '') + '</span></div>' +
+        '<div class="ch-quote"><span class="k">' + esc(dash(lineLabel(c.line))) + '</span>' + esc(c.text) + '</div>' +
+        '<fieldset><legend class="legend">Our answer' + (c.strength === 'knockout' ? ' (a knockout: repair or concede)' : '') + '</legend>' +
+        chips('ans-' + i, base + 'answer', c.answer, CONFIG.answers, function (a) { return !answerAllowed(c, a); }) + '</fieldset>' +
+        (ans && answerAllowed(c, c.answer) ? field('a-' + i + '-reply', ans.reply, base + 'reply', c.reply, { area: true }) : '') + '</div>';
+    });
+    if (!m.length) h += '<p class="quiet">The challenges appear here once the other group has made them (step 2).</p>';
+    return h + todoBox('answer') + '</section>';
+  }
+  function renderFinal() {
+    var st = CONFIG.steps.final, h = '<section class="step" id="step-final" style="' + stepStyle(st) + '">' + stepHead(4, st, 'final');
+    var m = madeChallenges(state);
+    slideKeys().forEach(function (k, i) {
+      var sl = state.slides[k], col = slideColour(k), p = byId(CONFIG.parts, k);
+      h += '<div class="slide" style="--pc:' + col + (p && p.ink ? ';--pc-ink:' + p.ink : '') + '"><div class="slide-k">Slide ' + (i + 1) + ' · ' + esc(slideTitle(k)) + '</div>';
+      if (k === 'hardest') {
+        h += m.length ? selectField('f-hardest', 'Which challenge?', 'hardestIndex', state.hardestIndex, m.map(function (c) {
+          return { id: String(state.challenges.indexOf(c)), label: 'C' + (state.challenges.indexOf(c) + 1) + ': ' + clean(c.text).slice(0, 80) };
+        }), 'The strongest one (automatic)') : '<p class="quiet">The challenges come in step 2.</p>';
+      } else {
+        var mine = m.filter(function (c) { return c.part === k; });
+        if (mine.length) h += '<ul class="answers-here">' + mine.map(function (c) {
+          return '<li>C' + (state.challenges.indexOf(c) + 1) + ' (' + esc(dash(strengthLabel(c.strength))) + '): ' + esc(c.answer ? answerLabel(c.answer) + ', ' + dash(c.reply) : 'not answered yet') + '</li>';
+        }).join('') + '</ul>';
+      }
+      h += field('f-' + k + '-h', 'Headline: one short claim', 'slides.' + k + '.headline', sl.headline) +
+        field('f-' + k + '-p', 'Points: one per line, up to ' + CONFIG.maxPoints, 'slides.' + k + '.points', sl.points, { area: true, rows: 4 }) +
+        '<div class="todo" id="many-' + k + '" aria-live="polite">' + (tooManyPoints(state, k) ? 'More than ' + CONFIG.maxPoints + ' points: keep the ones that matter most.' : '') + '</div></div>';
+    });
+    h += '<div class="actions"><button type="button" class="btn btn-ghost" data-act="fill">Bring in the draft and the answers again (empty slides only)</button></div>' + todoBox('final') +
+      '<div class="actions"><button type="button" class="btn btn-primary" data-act="print">Print the pitch (A4)</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="copy">Copy the pitch as text</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="export">Export JSON</button></div>';
+    return h + '</section>';
+  }
+  function render() {
+    $('form').innerHTML = renderDraft() + renderChallenge() + renderAnswer() + renderFinal();
+  }
+  function refreshLive() {
+    ['draft', 'challenge', 'answer', 'final'].forEach(function (k) {
+      var left = todo(state, k), t = $('tick-' + k), b = $('todo-' + k);
+      if (t) { t.className = 'tick' + (left.length ? '' : ' on'); t.textContent = left.length ? '' : '✓ Done'; }
+      if (b) b.innerHTML = todoHtml(k);
+    });
+    $('pitch-read-wrap').innerHTML = pitchRead();
+    slideKeys().forEach(function (k) { var e = $('many-' + k); if (e) e.textContent = tooManyPoints(state, k) ? 'More than ' + CONFIG.maxPoints + ' points: keep the ones that matter most.' : ''; });
+  }
+  function replaceSection(id, html) {
+    var old = $(id); if (!old) return;
+    var t = document.createElement('div'); t.innerHTML = html;
+    old.parentNode.replaceChild(t.firstChild, old);
+  }
+  function setPath(path, value) {
+    var p = path.split('.'), o = state;
+    for (var i = 0; i < p.length - 1; i++) o = o[p[i]];
+    o[p[p.length - 1]] = value;
+  }
+  function printNow() {
+    $('print-meta').textContent = dash(state.group.name) + ' · ' + dash(state.group.members);
+    $('print-area').innerHTML = reportHtml(state);
+    window.print();
+  }
+  function exportNow() {
+    var blob = new Blob([JSON.stringify(buildExport(state), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'week13-pitch-' + (clean(state.group.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'group') + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    setStatus('Exported.');
+  }
+  function copyText(t) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); setStatus(ok ? 'Copied as text.' : 'Copy failed: use Print instead.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { setStatus('Copied as text.'); }, fallback);
+    else fallback();
+  }
+  function hasWork(s) { return PART_IDS.some(function (k) { return clean(s.pitch[k]); }) || madeChallenges(s).length > 0; }
+
+  function init() {
+    state = load();
+    render();
+    var form = $('form');
+    form.addEventListener('input', function (ev) {
+      var el = ev.target;
+      if (!el.dataset || !el.dataset.f || el.type === 'radio' || el.tagName === 'SELECT') return;
+      setPath(el.dataset.f, el.value); save(); refreshLive();
+      // Steps 3 and 4 follow what is typed above them (they hold no input
+      // being typed in at the same moment).
+      if (/^challenges\.\d+\.(text|part)$/.test(el.dataset.f)) replaceSection('step-answer', renderAnswer());
+      if (/^challenges\.\d+\.(text|reply)$/.test(el.dataset.f)) replaceSection('step-final', renderFinal());
+    });
+    // The final pitch fills itself in from the draft and the answers the
+    // first time the group reaches step 4.
+    form.addEventListener('focusin', function (ev) {
+      if (state.slidesFilled || !ev.target.closest('#step-final') || !madeChallenges(state).some(answered)) return;
+      var id = ev.target.id;
+      fillSlides(state); save(); replaceSection('step-final', renderFinal());
+      var again = id && $(id); if (again) again.focus();
+      setStatus('Your draft and your answers are in the slides. Cut and sharpen.');
+    });
+    form.addEventListener('change', function (ev) {
+      var el = ev.target;
+      if (!el.dataset || !el.dataset.f || (el.type !== 'radio' && el.tagName !== 'SELECT')) return;
+      setPath(el.dataset.f, el.value); save(); render();
+      var again = el.type === 'radio' ? document.querySelector('input[name="' + el.name + '"][value="' + el.value + '"]') : $(el.id);
+      if (again) again.focus();
+    });
+    form.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.dataset.act, i = +b.dataset.i;
+      if (act === 'add') { state.challenges.push(newChallenge()); save(); render(); var f = $('c-' + (state.challenges.length - 1) + '-part'); if (f) f.focus(); }
+      else if (act === 'remove') {
+        var c = state.challenges[i];
+        if ((clean(c.text) || clean(c.reply)) && !window.confirm('Remove this challenge? What is typed in it will be lost.')) return;
+        state.challenges.splice(i, 1); state.hardestIndex = ''; save(); render();
+      }
+      else if (act === 'fill') { var n = fillSlides(state); save(); render(); setStatus(n ? n + ' slide' + (n === 1 ? '' : 's') + ' filled in.' : 'Every slide already has something in it.'); }
+      else if (act === 'print') printNow();
+      else if (act === 'copy') copyText(buildText(state));
+      else if (act === 'export') exportNow();
+    });
+    $('btn-load').addEventListener('click', function () { $('load-file').click(); });
+    $('load-file').addEventListener('change', function () {
+      var f = this.files && this.files[0], input = this;
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        input.value = '';
+        var obj; try { obj = JSON.parse(r.result); } catch (e) { setStatus('That file is not valid JSON. Nothing was changed.'); return; }
+        var res = fromFile(obj);
+        if (res.error) { setStatus(res.error); return; }
+        if (hasWork(state) && !window.confirm('Replace what is on this page with ' + res.from + '?')) return;
+        state = res.state; save(); render(); setStatus('Loaded ' + res.from + '. Read the draft through and cut it down.');
+      };
+      r.readAsText(f);
+    });
+    $('btn-export').addEventListener('click', exportNow);
+    $('btn-copy').addEventListener('click', function () { copyText(buildText(state)); });
+    $('btn-print').addEventListener('click', printNow);
+    $('btn-reset').addEventListener('click', function () {
+      if (!window.confirm('Reset clears everything on this page, on this device. Export first if you want to keep it. Reset now?')) return;
+      state = defaultState();
+      try { window.localStorage.removeItem(CONFIG.storageKey); } catch (e) { /* storage unavailable */ }
+      render(); setStatus('Reset.');
+    });
+  }
+
+  window.PT = { CONFIG: CONFIG, defaultState: defaultState, migrate: migrate, todo: todo, made: made, answerAllowed: answerAllowed, answered: answered,
+    hardestChallenge: hardestChallenge, fillSlides: fillSlides, points: points, fromFile: fromFile, buildExport: buildExport, buildText: buildText, reportHtml: reportHtml };
+  if (document.getElementById('pt-app')) init();
+})();
+</script>

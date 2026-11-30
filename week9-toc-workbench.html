@@ -14,7 +14,8 @@
 
   BUILD STAGE: 4 of 5 (core, week 9, week 10, week 11 and week 12 screens).
   Screens 12-14 show "Arrives in week N" with their reading until their
-  stage is built. Later stages add screens, output sections and A6 card types; they do
+  stage is built. Week 13 runs on its own page, week13-pitch.html (pitch
+  and challenge); screens 12 and 13 link to it ("elsewhere"). Later stages add screens, output sections and A6 card types; they do
   not change the state shape below except by adding defaults through
   migrate(). Stage 2 added "beliefs", "sweep", evidence "factId" and Reverse
   Import "absent". Stage 3 (week 11) added the idea fields of
@@ -1008,13 +1009,12 @@
         reading: [{ ref: 'TC', pages: 'p. 6', what: '§4 Assumptions' },
                   { ref: 'TC', pages: 'p. 8', what: '§6 Indicators: the four targets' },
                   { ref: 'GAF', pages: 'pp. 37–42', what: 'Step 11: monitoring and evaluation' }] },
-      { no: 12, week: 13, built: false, title: 'Diagrams and narrative', colour: 'var(--char-5)',
-        summary: 'The full diagram, the one-page client diagram and the narrative.',
-        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative' },
-                  { ref: 'GAF', pages: 'pp. 32–36', what: 'Step 10: diagram and narrative' }] },
-      { no: 13, week: 13, built: false, title: 'Recommendation', colour: 'var(--char-8)',
-        summary: 'The recommendation sentence, the values check and the recommendation pack.',
-        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative: the plain-English executive summary' }] },
+      { no: 12, week: 13, built: false, elsewhere: 'week13-pitch.html', title: 'Pitch and challenge', colour: 'var(--char-5)',
+        summary: 'Week 13 runs on its own page: draft a five-part pitch, have another group attack it, and answer every challenge.',
+        reading: [{ ref: 'TC', pages: 'p. 9', what: '§7 Quality review: outside reviewers; §8 Narrative' }] },
+      { no: 13, week: 13, built: false, elsewhere: 'week13-pitch.html', title: 'The final pitch', colour: 'var(--char-8)',
+        summary: 'The final pitch, slide by slide, on the same page, ready to turn into slides for week 14.',
+        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative: a plain-English summary, reviewed by the group' }] },
       { no: 14, week: 13, built: false, instructor: true, title: 'Class view', colour: 'var(--char-1)',
         summary: 'Instructor: every group\u2019s export side by side. No scores or rankings.',
         reading: [{ ref: 'TC', pages: 'p. 9', what: '§7 Quality review: outside reviewers' }] }
@@ -4414,6 +4414,8 @@
 
   function renderLater(sc) {
     var h = screenHead(sc, sc.summary);
+    if (sc.elsewhere) return h + '<div class="later-box" style="' + panelStyle(sc) + '"><p class="big">Week ' + sc.week + ' runs on its own page</p>' +
+      '<p><a href="' + esc(sc.elsewhere) + '">Open ' + esc(sc.elsewhere) + '</a>. Load this workbench\u2019s export there (optional) to fill in the first draft of your pitch.</p></div>';
     h += '<div class="later-box" style="' + panelStyle(sc) + '"><p class="big">Arrives in week ' + sc.week + '</p>' +
       (sc.instructor ? '<p><b>Instructor screen.</b></p>' : '') +
       '<p>' + esc(CONFIG.text.laterLead) + '</p><ul class="plain refs">' +

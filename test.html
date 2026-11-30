@@ -3817,6 +3817,173 @@
     });
 
     // =====================================================
+    // WEEK 13 PITCH AND CHALLENGE
+    // =====================================================
+
+    suite('Week 13 pitch and challenge');
+
+    var PT_HTML = cwsGet('week13-pitch.html');
+    (function () { var m = PT_HTML.match(/<script>([\s\S]*?)<\/script>/); if (m) new Function(m[1])(); })();
+
+    // A pitch drafted, challenged three times (one knockout on the part
+    // marked most sure) and answered once each way.
+    function ptFull() {
+      var s = PT.defaultState();
+      s.group.name = 'G'; s.group.members = 'Ana, Ben';
+      PT.CONFIG.parts.forEach(function (p) { s.pitch[p.id] = 'draft of ' + p.id; });
+      s.sure = 'create'; s.challengers = 'Group B';
+      s.challenges = [
+        { part: 'create', line: 'doable', text: 'Who pays for the staff?', strength: 'knockout', answer: 'repair', reply: 'A partner runs it on a lease.' },
+        { part: 'how', line: 'step', text: 'Why would visits make friends', strength: 'dent', answer: 'concede', reply: 'we cannot show it yet' },
+        { part: 'know', line: 'know', text: 'A door count is not belonging.', strength: 'scratch', answer: 'rebut', reply: 'A survey asks about names.' }
+      ];
+      return s;
+    }
+
+    assert('week13-pitch.html: charset first, favicon, no curly quotes, network calls or PLACEHOLDER in script', function() {
+      ok(PT_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
+      ok(PT_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > PT_HTML.indexOf('<title>'), 'favicon');
+      var m = PT_HTML.match(/<script>([\s\S]*?)<\/script>/);
+      ok(m && !/[‘’“”]/.test(m[1]), 'curly quotes found');
+      ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(m[1]), 'network call found');
+      ok(m[1].indexOf('PLACEHOLDER') === -1, 'PLACEHOLDER found');
+      ok(window.PT && PT.CONFIG, 'PT hook');
+    });
+
+    assert('five parts, six attack lines, three strengths, three answers; starts with three empty challenges', function() {
+      eq(PT.CONFIG.parts.map(function (p) { return p.id; }).join(), 'problem,create,how,workIf,know');
+      eq(PT.CONFIG.lines.length, 6); PT.CONFIG.lines.forEach(function (l) { ok(/\?$/.test(l.label) && l.prompt, l.id); });
+      eq(PT.CONFIG.strengths.map(function (x) { return x.id; }).join(), 'scratch,dent,knockout');
+      eq(PT.CONFIG.answers.map(function (x) { return x.id; }).join(), 'rebut,repair,concede');
+      var s = PT.defaultState(); eq(s.challenges.length, 3); eq(PT.todo(s, 'draft').length, 6);
+      ok(TW.SCREEN[12].elsewhere === 'week13-pitch.html' && TW.SCREEN[13].elsewhere === 'week13-pitch.html', 'the workbench points to this page');
+    });
+
+    assert('still to do is advice: no word limits; the challengers must hit the part marked most sure', function() {
+      var s = ptFull();
+      ['draft', 'challenge', 'answer'].forEach(function (k) { eq(PT.todo(s, k).length, 0, k + ': ' + PT.todo(s, k).join(' ')); });
+      s.pitch.problem = 'x'; eq(PT.todo(s, 'draft').length, 0, 'one character fills a box');
+      s.sure = 'workIf'; ok(/Attack the part they are most sure of: “It will work if …”/.test(PT.todo(s, 'challenge').join()));
+      s = ptFull(); s.challenges[2].text = ''; ok(/at least 3 challenges \(2 so far\)/.test(PT.todo(s, 'challenge').join()));
+    });
+
+    assert('a knockout cannot just be rebutted', function() {
+      var s = ptFull(), c = s.challenges[0];
+      ok(!PT.answerAllowed(c, 'rebut')); ok(PT.answerAllowed(c, 'repair') && PT.answerAllowed(c, 'concede'));
+      c.answer = 'rebut'; ok(!PT.answered(c)); ok(/knockout: repair it or concede it/.test(PT.todo(s, 'answer').join()));
+      ok(PT.answerAllowed(s.challenges[1], 'rebut'), 'a dent can be rebutted');
+    });
+
+    assert('the final pitch fills itself from the draft and the answers, once, keeping what is typed', function() {
+      var s = ptFull(); s.slides.problem.points = 'our own point';
+      eq(PT.fillSlides(s), 5, 'four part slides and the hardest question');
+      eq(s.slides.problem.points, 'our own point');
+      eq(s.slides.create.points, 'draft of create\nA partner runs it on a lease.');
+      eq(s.slides.how.points, 'draft of how\nA limit: we cannot show it yet');
+      eq(s.slides.know.points, 'draft of know', 'a rebuttal does not change the slide');
+      eq(s.slides.hardest.headline, 'Who pays for the staff?'); eq(s.slides.hardest.points, 'Repair: A partner runs it on a lease.');
+      eq(PT.fillSlides(s), 0, 'nothing more to fill'); eq(s.slidesFilled, 'yes');
+      s = ptFull(); s.hardestIndex = '1'; PT.fillSlides(s); eq(s.slides.hardest.headline, 'Why would visits make friends?');
+      eq(PT.points('a\n\n b \nc').join('|'), 'a|b|c');
+    });
+
+    assert('loading a workbench export fills the first draft; other files are refused', function() {
+      var wb = twFull12(), r = PT.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb))));
+      ok(!r.error, r.error);
+      eq(r.state.group.members, 'Ana, Ben, Cai'); eq(r.state.pitch.problem, wb.problem.statement);
+      eq(r.state.pitch.create, 'The club should create a weekday café and lounge in the north stand, for young adults and students, open every day from noon, run by club staff with volunteers.');
+      eq(r.state.pitch.how, wb.outcomes[0].text + ' → ' + wb.outcomes[1].text + ' → ' + wb.lto.text);
+      ok(/^It will work if /.test(r.state.pitch.workIf)); ok(/^By 12 months after opening, 200 residents under 30 will visit at least twice a month\. Counted by: a door count each evening\.$/.test(r.state.pitch.know), r.state.pitch.know);
+      eq(r.state.challenges.length, 3); eq(r.state.challenges[0].text, '');
+      ok(PT.fromFile({ tool: 'week7-bodo-decline', state: {} }).error); ok(PT.fromFile('x').error);
+    });
+
+    assert('own export round trip; text and print carry six slides and the challenges with their answers', function() {
+      var s = ptFull(); PT.fillSlides(s); s.slides.create.headline = 'A weekday café';
+      var x = JSON.parse(JSON.stringify(PT.buildExport(s, '2026-12-01T10:00:00.000Z')));
+      eq(x.tool, 'week13-pitch'); eq(JSON.stringify(PT.fromFile(x).state), JSON.stringify(PT.migrate(s)));
+      var t = PT.buildText(s);
+      ok(t.indexOf('SLIDE 2 · WHAT THE CLUB SHOULD CREATE\nHeadline: A weekday café\n- draft of create\n- A partner runs it on a lease.') !== -1);
+      ok(t.indexOf('SLIDE 6 · THE HARDEST QUESTION WE WERE ASKED') !== -1 && t.indexOf('THE CHALLENGES (from Group B)') !== -1);
+      ok(t.indexOf('C1 · What the club should create · Could the club really do it? · Knockout: Who pays for the staff? → Repair: A partner runs it on a lease.') !== -1);
+      var h = PT.reportHtml(s); eq((h.match(/class="plan-slide"/g) || []).length, 6); ok(h.indexOf('<table class="rep-table">') !== -1);
+    });
+
+    // =====================================================
+    // WEEK 13 DECK: PITCH AND CHALLENGE
+    // =====================================================
+
+    suite('Week 13 deck — Content and encoding');
+
+    var W13D_HTML = cwsGet('week13-toc-deck.html');
+    var W13D_CONFIG = (function() {
+      var m = W13D_HTML.match(/var CONFIG = (\{[\s\S]*?\});\s*\/\/ END CONFIG/);
+      return m ? new Function('return ' + m[1])() : null;
+    })();
+    function w13plain(s) {
+      return String(s).replace(/&oslash;/g, 'ø').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&rsquo;/g, '’').replace(/&hellip;/g, '…');
+    }
+
+    assert('week13-toc-deck.html: charset first, favicon, no curly quotes or network calls in script, no PLACEHOLDER', function() {
+      ok(W13D_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
+      ok(W13D_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > W13D_HTML.indexOf('<title>'), 'favicon');
+      var m = W13D_HTML.match(/<script>([\s\S]*?)<\/script>/);
+      ok(m && !/[‘’“”]/.test(m[1]), 'curly quotes found');
+      ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(m[1]), 'network call found');
+      ok(W13D_HTML.indexOf('PLACEHOLDER') === -1, 'PLACEHOLDER found');
+    });
+
+    assert('week13-toc-deck.html uses no en or em dashes (SLIDES.md section 11)', function() {
+      ok(!/[–—]|&ndash;|&mdash;/.test(W13D_HTML));
+    });
+
+    assert('13 slides, and no two adjacent slides share an accent', function() {
+      var acc = (W13D_HTML.match(/<section class="slide[^"]*" data-accent="[^"]+"/g) || []).map(function(s) { return s.match(/data-accent="([^"]+)"/)[1]; });
+      eq(acc.length, 13);
+      for (var i = 1; i < acc.length; i++) ok(acc[i] !== acc[i - 1], 'slides ' + i + ' and ' + (i + 1));
+    });
+
+    assert('no reading check; the [TC] p. 9 quotation is word for word', function() {
+      ok(W13D_CONFIG, 'CONFIG not parsed');
+      ok(W13D_HTML.indexOf('quiz-slide') === -1 && !W13D_CONFIG.readingChecks, 'reading check left in');
+      ok(w13plain(W13D_HTML).indexOf('“you may want to invite outside reviewers, either with content-specific expertise or as key power brokers, to provide feedback on your theory.”') !== -1);
+      ok(W13D_HTML.indexOf('[TC] p. 9') !== -1);
+      ['Four Steps, One Pitch', 'Five Parts, One Box Each', 'The Ring', 'Six Attack Lines', 'Scratch, Dent or Knockout', 'Rebut, Repair or Concede', 'Six Slides, Each One Claim', 'What You Leave With']
+        .forEach(function(h) { ok(W13D_HTML.indexOf('<h2>' + h + '</h2>') !== -1, h); });
+    });
+
+    assert('blocks run 10-30, 30-50, 52-72, 72-90 on steps 1-4 of the page, with 3-5 tasks and known lead roles', function() {
+      var names = W13D_CONFIG.roles.map(function(r) { return r.name; }), b = W13D_CONFIG.blocks;
+      eq(b.map(function(x) { return x.start + '-' + x.end; }).join(','), '10-30,30-50,52-72,72-90');
+      eq(b.map(function(x) { return x.step; }).join(), '1,2,3,4');
+      b.forEach(function(x) {
+        ok(x.tasks.length >= 3 && x.tasks.length <= 5, 'task count ' + x.title);
+        x.leads.forEach(function(l) { ok(names.indexOf(l) !== -1, 'unknown role ' + l); });
+      });
+      eq((W13D_HTML.match(/class="slide wb-slide"/g) || []).length, b.length);
+      eq(W13D_CONFIG.steps.map(function(s) { return s.mins; }).join(','), '10-30,30-50,52-72,72-90');
+      eq(W13D_CONFIG.roles.map(function(r) { return r.name; }).join(','), TW.CONFIG.roles.map(function(r) { return r.name; }).join(','));
+    });
+
+    assert('deck matches week13-pitch.html: page file, step names, parts, attack lines, strengths, answers, the hardest question', function() {
+      ok(window.PT && PT.CONFIG, 'pitch page not loaded');
+      eq(W13D_CONFIG.pageFile, 'week13-pitch.html');
+      var st = PT.CONFIG.steps;
+      eq(W13D_CONFIG.steps.map(function(s) { return s.name; }).join('|'), [st.draft, st.challenge, st.answer, st.final].map(function(s) { return s.title; }).join('|'));
+      eq(W13D_CONFIG.parts.map(function(p) { return p.id + ':' + w13plain(p.label) + ':' + w13plain(p.ask); }).join('|'),
+        PT.CONFIG.parts.map(function(p) { return p.id + ':' + p.label + ':' + p.ask; }).join('|'));
+      eq(W13D_CONFIG.lines.map(function(l) { return l.id + ':' + w13plain(l.label) + ':' + w13plain(l.prompt); }).join('|'),
+        PT.CONFIG.lines.map(function(l) { return l.id + ':' + l.label + ':' + l.prompt; }).join('|'));
+      eq(W13D_CONFIG.strengths.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'), PT.CONFIG.strengths.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'));
+      eq(W13D_CONFIG.answers.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'), PT.CONFIG.answers.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'));
+      eq(W13D_CONFIG.hardest, PT.CONFIG.hardest.label);
+    });
+
+    assert('narrow layout query keeps the "screen and" prefix', function() {
+      ok(W13D_HTML.indexOf('@media screen and (max-width: 860px), screen and (max-aspect-ratio: 1/1)') !== -1);
+    });
+
+    // =====================================================
     // SUMMARY
     // =====================================================
 

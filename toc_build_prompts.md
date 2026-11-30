@@ -12,7 +12,7 @@ Prompts for building everything in `toc_buildplan.md` §7. Run one prompt per Cl
 | 6 | D11 | Week 11 deck | Week 11 |
 | 7 | T4 | Workbench week 12 screens (simplified; built) | Week 12 |
 | 8 | D12 | Week 12 deck (simplified; built) | Week 12 |
-| 9 | T5 | Workbench week 13 screens, class view, final acceptance | Week 13 |
+| 9 | T5 | Week 13: pitch and challenge (class view in week 14) | Week 13 |
 | 10 | D13 | Week 13 deck | Week 13 |
 
 Each prompt begins "Follow the standing instructions in `toc_build_prompts.md` §0", so paste the prompt as it stands; the session reads §0 from the repository.
@@ -214,41 +214,26 @@ ACCEPTANCE: plan §9 items 7, 8, 10 (plan cards), 11 and 14.
 
 ---
 
-## T5 — Workbench week 13 screens, class view, final acceptance
+## T5 — Week 13: pitch and challenge (class view in week 14)
+
+Redesigned in November 2026 (built as below). The earlier week 13 versions (a recommendation pack with two diagrams, a narrative and a values check, then a one-page recommendation sheet) are withdrawn. Week 13 runs on its own page; workbench screens 12 and 13 link to it.
 
 ```
 Follow the standing instructions in toc_build_prompts.md §0.
 
-Stage 5 of 5 of week9-toc-workbench.html: the week 13 screens, the class view, and full acceptance. Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §7, §8, §9. Reading: [TC] p. 9 (§8 Narrative); [GAF] pp. 32–36.
+Build week13-pitch.html (Activity 15, week 13). Spec: toc_buildplan.md §4 (principle 10), §6 Week 13, §8. Match week12-plan-workbench.html (one page, no upload, nothing locked, no word limits; "Still to do" lists are advice). No reading is assumed; plain English.
 
-SCREEN 12, DIAGRAMS AND NARRATIVE:
-- Full diagram: everything, printable A3 or A4 landscape.
-- Client diagram ([GAF] p. 32, "multiple versions ... for different users"): the group picks which outcomes and arrows to show, and the ceiling always shows. Gate: it fits one A4 page at readable size (body text at least 9pt in print).
-- Narrative ([TC] p. 9: "one or two pages"):
-  - an executive summary in plain English, drafted by one named member and then marked "reviewed by the group";
-  - the other sections pre-assembled from workbench fields and editable.
-  Word limit in CONFIG (default about 900 words for the narrative). Plain-language check against CONFIG.jargon.
+STEP 1, DRAFT THE PITCH: group and members; five boxes (the problem in Bodø, what the club should create, how it works, it will work if, how the club will know), each saying which card it comes from; mark the part the group is most sure of. Optional Load a file: a workbench or week12-plan export fills the first draft.
 
-SCREEN 13, RECOMMENDATION AND OUTPUTS:
-- The recommendation sentence in the plan §1 shape, each slot pre-filled from the workbench and editable; every slot required.
-- Values check: the client's stated values, typed with slide numbers. For each: does the recommendation speak to it, and at what cost to any characteristic? Plus "what is specific to Bodø rather than copied?"
-- Outputs:
-  - the recommendation pack in the plan §8 order (A4; narrative at most two pages, then appendix);
-  - both diagrams;
-  - A6 cards: the recommendation, plus the existing long-term outcome, intervention and plan cards;
-  - Copy as text for the whole pack.
+STEP 2, CHALLENGE (another group, on this device): a "swap devices" banner; the challengers' group name; the pitch read back with "most sure" marked; six attack lines with prompts; at least three challenges (one at the most-sure part), each with part, attack line, text and strength (scratch, dent, knockout).
 
-SCREEN 14, CLASS VIEW (instructor):
-- Load any number of group exports.
-- Show side by side: recommendation sentences, long-term outcomes, ceiling placements, the week 11 intervention sentences, the characteristics each group's ideas could put at risk, the riskiest assumptions across groups, and the most common find-out-first items.
-- Projector-friendly layout. No scores or rankings.
+STEP 3, ANSWER EVERY CHALLENGE: rebut, repair or concede, each with a reply; a knockout cannot be rebutted.
 
-FINAL ACCEPTANCE: run every item in plan §9 against the finished file and report each.
-- Walk a complete group through weeks 9 to 13 with test data marked PLACEHOLDER:.
-- Check that no brief content exists in the repository: ask the user for a list of brief terms to grep, and do not store the list.
-- Update the CLAUDE.md entry to describe the finished tool.
+STEP 4, THE FINAL PITCH: six slides (the five parts and the hardest question), each a headline and up to three points (a warning past three). The first time the group reaches step 4 the slides fill from the draft, each repair, each concession ("A limit: ...") and the strongest challenge with its answer; a button refills empty slides. Print (A4: the slides, then the challenges and answers), copy as text, export (tool "week13-pitch").
 
-TESTS: narrative word limit, client-diagram fit, recommendation slot completion, class view aggregation across 8 synthetic exports, migrate() from a stage 4 export.
+TESTS: encoding; config; advice lists; the knockout rule; the fill (once, keeping what is typed); loading a workbench export; round trip; text and print.
+
+LATER (week 14): screen 14 of the workbench, the class view; then plan §9 in full, and a check that no brief content exists in the repository (ask the user for the list of brief terms; do not store it).
 ```
 
 ---
@@ -383,33 +368,26 @@ Add the index.html card and the CLAUDE.md entry.
 
 ---
 
-## D13 — Week 13 deck: "The Recommendation"
+## D13 — Week 13 deck: "Pitch and Challenge"
+
+Redesigned in November 2026 with the week 13 page (built as below). The earlier "The Recommendation" deck is withdrawn.
 
 ```
 Follow the standing instructions in toc_build_prompts.md §0, and the deck brief in the "Deck prompts: shared brief" section of that file.
 
-Build week13-toc-deck.html (Activity 20). Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §8. Reading: [TC] p. 9; [GAF] pp. 32–36.
+Build week13-toc-deck.html (Activity 20). Spec: toc_buildplan.md §6 Week 13, §8. Plain English; no reading check and no reading assumed.
 
-SLIDES (about 14):
-1. Title poster. Eyebrow "Week 13 · Intervene". Title "The Recommendation".
-2. Quote plus commentary: "It may also be helpful to have multiple versions of your visualisation with different levels of detail for different users." ([GAF] p. 32).
-3–5. Reading check, single-select:
-   - (a) How long should a narrative be? Correct: one or two pages ([TC] p. 9).
-   - (b) What two purposes does the narrative serve? Correct: to convey the theory's major elements easily and quickly to others, and to understand how the elements work as a whole ([TC] p. 9).
-   - (c) When should a ToC be updated? Correct: when new evidence is available and if the intervention changes ([GAF] p. 33).
-6. Sentence anatomy: the recommendation shape from toc_buildplan.md §1, each slot as a coloured block.
-7. Split with panel: two diagrams. The full diagram for the appendix and reviewers; the client diagram on one page, with what to keep (the long-term outcome, the ceiling, the main pathways) and what to leave to the narrative.
-8. Card grid: the pack sections (toc_buildplan.md §8), each with the workbench screen it comes from.
-9. Split with panel: the executive summary. [TC] p. 9's procedure: one person drafts in plain English, the group reviews.
-10. Values check: speaking to the client's values without trading away a characteristic unstated; what is specific to Bodø (the week 7 swap test).
-11. Sequence band: week 13 pack → week 14 rehearsal and class synthesis → week 15 client.
-12–15. In the workbench:
-   - 10–20 recommendation sentence (screen 13);
-   - 20–35 two diagrams (screen 12);
-   - 35–65 narrative (screen 12);
-   - 65–75 values check (screen 13);
-   - 75–90 print and class view.
-16. Close: what each group hands the client.
+SLIDES (about 12):
+1. Title poster. Eyebrow "Week 13 · Intervene". Title "Pitch and Challenge".
+2. Today: draft, challenge, answer, final pitch, with minutes; the outcome is the pitch you turn into slides for week 14.
+3. The five parts of the pitch, copied from week13-pitch.html.
+4. The ring: who challenges whom; swap devices; read your pitch aloud first (2 minutes).
+5. The six attack lines, copied from the page.
+6. Scratch, dent, knockout.
+7. Rebut, repair, concede; a knockout cannot just be rebutted.
+8. The final pitch: six slides, a headline and up to three points each.
+9-12. Timed blocks: 10-30 draft and pitch it; 30-50 challenge; 52-72 answer; 72-90 final pitch.
+13. Close: build the slides for week 14 from the printout.
 
-Add the index.html card and the CLAUDE.md entry.
+Parts, attack lines, strengths and answers are copied from week13-pitch.html; test.html checks they stay in step. Add the index.html card and the CLAUDE.md entry.
 ```
