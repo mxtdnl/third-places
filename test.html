@@ -2250,7 +2250,7 @@
         s.reading.forEach(function (r) { ok(TW.CONFIG.readings[r.ref] && /^pp?\. \d/.test(r.pages) && r.what, 'ref on screen ' + s.no); });
         ok(s.title && s.summary, 'copy for screen ' + s.no);
       });
-      eq(S.filter(function (s) { return s.built; }).map(function (s) { return s.no; }).join(), '1,2,3,4,5,6,7,8,9,10,11,12,13');
+      eq(S.filter(function (s) { return s.built; }).map(function (s) { return s.no; }).join(), '1,2,3,4,5,6,7,8,9,10,11');
     });
 
     assert('glossary crosswalk, self-check, stakeholder questions, lint lists and soft cap are present', function() {
@@ -2516,9 +2516,8 @@
         .forEach(function (k) { ok(Array.isArray(s[k]) && s[k].length === 0, k); });
       eq(JSON.stringify(s.design), '{"name":"","what":"","where":"","forWhom":"","when":"","runBy":""}');
       eq(JSON.stringify(s.reviews), '{"given":[],"received":[]}');
-      eq(JSON.stringify(s.diagrams), '{"clientOutcomeIds":[],"clientLinkIds":[],"chosen":false}');
-      eq(JSON.stringify(s.narrative), '{"execSummary":"","draftedBy":"","reviewed":false,"swapTest":"","sections":{}}');
-      eq(JSON.stringify(s.recommendation), '{"sentence":"","slots":{},"factId":"","filledAt":""}');
+      eq(JSON.stringify(s.diagrams), '{"clientOutcomeIds":[],"clientLinkIds":[]}');
+      eq(JSON.stringify(s.narrative), '{"execSummary":"","sections":{}}');
       eq(s.recommendation.sentence, '');
       [10, 11, 12, 13].forEach(function (w) { eq(JSON.stringify(s.selfChecks['week' + w]), '{"plausible":"","doable":"","testable":"","completedAt":""}'); });
     });
@@ -3379,167 +3378,6 @@
     });
 
     // =====================================================
-    // BODØ THEORY OF CHANGE WORKBENCH, stage 5 (week 13)
-    // =====================================================
-
-    // A complete week 13 state on top of week 12: the sentence filled in
-    // from the workbench, the summary drafted and agreed, one client value
-    // and the swap test.
-    function twFull13() {
-      var s = twFull12(); twSelfCheck(s, 12); TW.closeWeek(s, 12, '2026-11-30T10:25:00.000Z');
-      TW.ensureRecRows(s, 12, '2026-12-01T09:15:00.000Z'); TW.ensureRecRows(s, 13);
-      s.narrative.execSummary = TWW(160, 'summary'); s.narrative.draftedBy = 'Ben'; s.narrative.reviewed = true;
-      s.valuesCheck[0].value = 'open to all'; s.valuesCheck[0].slide = '5'; s.valuesCheck[0].speaksTo = TWW(8, 'speaks');
-      s.narrative.swapTest = TWW(12, 'swap');
-      TW.normaliseRec(s);
-      return s;
-    }
-
-    suite('ToC Workbench (week 13) — Config and opening');
-
-    assert('screens 12-13 built for week 13, screen 14 arrives in week 14; run sheet, close actions, card, pack sections, quotations', function() {
-      eq(TW.CONFIG.screens.filter(function (s) { return s.week === 13; }).map(function (s) { return s.no + (s.built ? 'b' : '') + (s.rec ? 'r' : '') + ':' + s.title; }).join('|'),
-        '12br:The recommendation|13br:Summary and pack|14:Class view');
-      eq(TW.SCREEN[14].arrives, 14);
-      eq(TW.CONFIG.runSheets[13].map(function (r) { return r.t; }).join(), '0–10,10–25,25–40,40–75,75–85,85–90');
-      eq(TW.CONFIG.closeActions[13].map(function (a) { return a.arg; }).join(), 'recommendation,pack,client');
-      eq(TW.CONFIG.weekCards[13].join(), 'recommendation');
-      eq(TW.CONFIG.packSections.map(function (p) { return p.id; }).join(), 'summary,why,for,whose,how,build,true,know,fof,avoid,values,appendix');
-      TW.CONFIG.packSections.forEach(function (p) { ok(TW.PACK[p.id] && typeof TW.PACK[p.id].html === 'function' && typeof TW.PACK[p.id].text === 'function', p.id); });
-      var R = TW.CONFIG.rec;
-      eq(R.summary, 'After you have completed all the elements of your ToC, have someone try to draft an executive summary, in plain English, that describes the highlights of your ToC. Then, have the group review it to see if it does capture key elements and explanations of the theory that are enough to make a compelling case without all the details.');
-      eq(R.summaryRef, '[TC] p. 9'); eq(R.pages, 'Narratives should be kept to one or two pages.'); eq(R.pagesRef, '[TC] p. 9');
-      eq(R.versions, 'It may also be helpful to have multiple versions of your visualisation with different levels of details for different users.'); eq(R.versionsRef, '[GAF] p. 32');
-      eq(R.slots.map(function (x) { return x.id; }).join(), 'what,where,forWhom,when,runBy,soThat,contributingTo,because,workIf,knowWhen');
-      R.slots.forEach(function (x) { ok(R.sentence.indexOf('{' + x.id + '}') !== -1, x.id); ok(TW.CONFIG.words[x.words] >= 1, x.id); });
-    });
-
-    assert('no lock: screens 12 and 13 open on their own, even with earlier weeks unfinished', function() {
-      var s = twFull();
-      ok(TW.screenEnabled(s, 12) && TW.screenEnabled(s, 13));
-      ok(TW.screenEnabled(s, 14), 'unbuilt screen still opens to say when it arrives');
-    });
-
-    assert('the sentence fills itself in from the workbench, once; empty gaps show as blanks', function() {
-      var s = twFull12();
-      ok(TW.ensureRecRows(s, 12, '2026-12-01T09:15:00.000Z')); ok(!TW.ensureRecRows(s, 12), 'only once');
-      eq(TW.recSlot(s, 'what'), 'a weekday café and lounge'); eq(TW.recSlot(s, 'soThat'), 'residents of all ages feel they belong in a shared space');
-      eq(TW.recSlot(s, 'workIf'), TW.lowerFirst(s.assumptions[0].text) + ' and students will travel to the stadium on weekdays');
-      eq(TW.recSlot(s, 'knowWhen'), 'by 12 months after opening, 200 residents under 30 will visit at least twice a month and by 6 months after opening, one in five season ticket holders will come on a non-match day');
-      ok(/^FK Bodø\/Glimt should create a weekday café and lounge in the north stand, for young adults and students, open every day from noon, run by club staff with volunteers, so that residents of all ages/.test(TW.recSentence(s)));
-      s.recommendation.slots.where = ''; ok(TW.recSentence(s).indexOf('lounge [where], for') !== -1);
-      eq(TW.fillRecSlots(s), 1); eq(TW.recSlot(s, 'where'), 'in the north stand');
-      s.recommendation.slots.where = 'beside the east gate'; eq(TW.fillRecSlots(s), 0, 'a gap the group changed is kept');
-      var e = TW.defaultState(); TW.ensureRecRows(e, 12); eq(TW.recSentence(e).indexOf('FK Bodø/Glimt should create [what] [where], for [whom]'), 0);
-    });
-
-    assert('lowerFirst keeps names; joinAnd reads as a list', function() {
-      eq(TW.lowerFirst('Third places may be used less.'), 'third places may be used less');
-      eq(TW.lowerFirst('Bodø has a dark winter'), 'Bodø has a dark winter'); eq(TW.lowerFirst('LTO first'), 'LTO first');
-      eq(TW.joinAnd(['a']), 'a'); eq(TW.joinAnd(['a', 'b']), 'a and b'); eq(TW.joinAnd(['a', 'b', 'c']), 'a; b; and c');
-    });
-
-    suite('ToC Workbench (week 13) — Gates');
-
-    assert('a complete week 13 passes screens 12-13 and closes; the recommendation card prints', function() {
-      var s = twFull13();
-      [12, 13].forEach(function (n) { eq(twFailing(s, n).length, 0, 'screen ' + n + ': ' + twFailing(s, n).join(' ')); });
-      twSelfCheck(s, 13); eq(TW.closeWeek(s, 13, '2026-12-01T10:25:00.000Z').length, 0);
-      var c = TW.readyCards(s, ['recommendation']);
-      eq(c.length, 1); ok(/^FK Bodø\/Glimt should create .* contributing to .*\.$/.test(c[0].text), c[0].text);
-      eq(c[0].details.length, 3); ok(/^We recommend this because /.test(c[0].details[0])); ok(/^It will work if /.test(c[0].details[1])); ok(/^The club will know it is working when /.test(c[0].details[2]));
-    });
-
-    assert('short answers pass in the sentence; one character and empty gaps do not', function() {
-      var s = twFull13();
-      s.recommendation.slots.when = 'daily'; eq(twFailing(s, 12).length, 0, 'one real word');
-      s.recommendation.slots.when = 'x'; ok(twFailing(s, 12).some(function (m) { return /open when/.test(m); }));
-      s.recommendation.slots.because = 'it is'; ok(twFailing(s, 12).some(function (m) { return /we recommend this because/.test(m); }), 'because needs four words');
-      ok(!TW.readyCards(TW.defaultState(), ['recommendation']).length, 'no card with every gap empty');
-    });
-
-    assert('screen 13: summary length, who drafted it, the group tick, a value, the swap test', function() {
-      var s = twFull13();
-      s.narrative.execSummary = TWW(40, 'short'); ok(/^The executive summary: needs at least 150 words/.test(twFailing(s, 13)[0]), twFailing(s, 13)[0]);
-      s = twFull13(); s.narrative.draftedBy = 'Zed'; ok(/who drafted/.test(twFailing(s, 13).join()));
-      s = twFull13(); s.narrative.reviewed = false; ok(/tick that you agree/.test(twFailing(s, 13).join()));
-      s = twFull13(); s.valuesCheck = []; ok(/at least one of the client/.test(twFailing(s, 13).join()));
-      s = twFull13(); s.valuesCheck[0].slide = 'five'; ok(/slide is a number/.test(twFailing(s, 13).join()));
-      s.valuesCheck[0].slide = ''; eq(twFailing(s, 13).length, 0, 'the slide is optional');
-      s.narrative.swapTest = 'x'; ok(/swap test/.test(twFailing(s, 13).join()));
-      ok(TW.addValue(s) && TW.addValue(s)); ok(!TW.addValue(s), 'at most ' + TW.CONFIG.maxValues);
-    });
-
-    assert('plain-language check and "may be": warnings, never blocks', function() {
-      eq(TW.jargonFound('Our long-term outcome needs three preconditions and a ToC.').map(function (j) { return j.word; }).join(), 'precondition,long-term outcome,ToC');
-      eq(TW.jargonFound('We did backwards mapping.').map(function (j) { return j.word; }).join(), 'backwards mapping', 'the longer phrase only');
-      eq(TW.jargonFound('a toc of the clock; a stakeholder').map(function (j) { return j.word; }).join(), 'stakeholder', 'ToC matches its case');
-      eq(TW.jargonFound('A plain café for everyone').length, 0);
-      ok(TW.saysMayBe('third places may be used less')); ok(!TW.saysMayBe('third places are used less'));
-      var s = twFull13(); s.narrative.execSummary = 'precondition ' + TWW(160, 'x'); s.recommendation.slots.because = 'third places are used less here';
-      eq(twFailing(s, 12).length + twFailing(s, 13).length, 0);
-    });
-
-    suite('ToC Workbench (week 13) — Client diagram and pack');
-
-    assert('client diagram: every box until one is unticked; arrows join up across a hidden box; the map is untouched', function() {
-      var s = twFull13(), o = s.outcomes;
-      eq(TW.clientIds(s).length, 3); eq(TW.clientMapState(s).links.length, s.links.length);
-      TW.setClientBox(s, o[1].id, false);
-      eq(TW.clientIds(s).join(), [o[0].id, o[2].id].join()); ok(s.diagrams.chosen);
-      var c = TW.clientMapState(s);
-      eq(c.outcomes.length, 2); eq(c.interventions.length, 0);
-      eq(c.links.map(function (l) { return l.to; }).join(), TW.LTO_ID + ',' + TW.LTO_ID, 'outcomes 1 and 3 now point to the long-term outcome');
-      eq(s.outcomes.length, 3); eq(s.links.length, 3, 'the real map keeps its arrows');
-      var svg = TW.diagramSvg(c, { client: true });
-      ok(svg.indexOf('Client diagram: 2 outcomes, 2 arrows') !== -1); ok(svg.indexOf('dg-badge') === -1 && svg.indexOf('dg-marker') === -1 && svg.indexOf('dg-pip') === -1);
-      TW.showAllClient(s); eq(TW.clientIds(s).length, 3);
-      TW.setClientBox(s, o[0].id, false); s.outcomes = s.outcomes.slice(1); TW.normaliseRec(s); eq(s.diagrams.clientOutcomeIds.indexOf(o[0].id), -1, 'a removed outcome leaves the list');
-    });
-
-    assert('client diagram with a cluster: the cluster shows while any of its outcomes shows', function() {
-      var s = twFull13(), k = TW.addCluster(s); k.label = 'Prices and awareness';
-      TW.setCluster(s, s.outcomes[0].id, k.id); TW.setCluster(s, s.outcomes[2].id, k.id); TW.setLeadsTo(s, k.id, s.outcomes[1].id, true);
-      TW.setClientBox(s, s.outcomes[0].id, false);
-      var c = TW.clientMapState(s); eq(c.clusters.length, 1); eq(c.outcomes.length, 2);
-      TW.setClientBox(s, s.outcomes[2].id, false); c = TW.clientMapState(s);
-      eq(c.clusters.length, 0); eq(c.outcomes.length, 1);
-      eq(TW.layoutOverlaps(TW.layoutMap(c)).length, 0);
-    });
-
-    assert('client fit: a small map fits one A4 page; a large one warns', function() {
-      var s = twFull13(), f = TW.clientFit(s);
-      ok(f.ok && f.pt >= TW.CONFIG.rec.minPt, JSON.stringify(f));
-      for (var i = 0; i < 14; i++) { var o = TW.addOutcome(s, TWW(20, 'outcome ' + i)); o.level = 'early'; TW.setLeadsTo(s, o.id, TW.LTO_ID, true); }
-      ok(!TW.clientFit(s).ok, 'fifteen wide boxes in one row do not fit');
-    });
-
-    assert('the pack: twelve sections in order, opening with the sentence; the appendix starts a new page', function() {
-      var s = twFull13(), txt = TW.buildPackText(s), html = TW.buildPackHtml(s), at = -1;
-      TW.CONFIG.packSections.forEach(function (p, i) { var k = txt.indexOf((i + 1) + '. ' + p.title.toUpperCase()); ok(k > at, p.id); at = k; });
-      ok(txt.indexOf('1. EXECUTIVE SUMMARY\nFK Bodø/Glimt should create') !== -1);
-      ok(txt.indexOf('Drafted by Ben and reviewed by the group.') !== -1);
-      ok(txt.indexOf('I3. If the club set prices for students, this arrow would happen because') !== -1 && txt.indexOf('Dropped because: dropped word') !== -1);
-      ok(txt.indexOf('could put at risk: Neutral ground. Stronger if: fix') !== -1);
-      ok(txt.indexOf('- open to all (client brief, slide 5): speaks word') !== -1 && txt.indexOf('If this were London: swap word') !== -1);
-      ok(txt.indexOf('Outcomes framework (screen 5):') !== -1, 'appendix carries the full diagram');
-      ok(html.indexOf('class="rep-section pack-appendix"') !== -1 && html.indexOf('Client diagram: ') !== -1 && html.indexOf('Outcomes framework: ') !== -1);
-      ok(TW.buildText(s).indexOf('THE RECOMMENDATION (SCREENS 12 AND 13)') !== -1, 'Copy as text carries week 13');
-    });
-
-    assert('migrate() reads a stage 4 (week 12) export: week 13 fields present and empty; round trip after week 13', function() {
-      var old = JSON.parse(JSON.stringify(twFull12()));
-      delete old.recommendation; old.narrative = { execSummary: 'old', sections: {} }; delete old.diagrams.chosen;
-      var s = TW.migrate(old);
-      eq(JSON.stringify(s.recommendation), '{"sentence":"","slots":{},"factId":"","filledAt":""}');
-      eq(s.narrative.execSummary, 'old'); eq(s.narrative.reviewed, false); eq(s.diagrams.chosen, false);
-      var f = twFull13(); twSelfCheck(f, 13); TW.closeWeek(f, 13, '2026-12-01T10:25:00.000Z');
-      var x = JSON.parse(JSON.stringify(TW.buildExport(f, '2026-12-01T10:30:00.000Z')));
-      eq(TW.validateImport(x).length, 0);
-      eq(JSON.stringify(TW.migrate(x.state)), JSON.stringify(f));
-    });
-
-    // =====================================================
     // WEEK 9 TOC DECK
     // =====================================================
 
@@ -3979,100 +3817,96 @@
     });
 
     // =====================================================
-    // WEEK 13 RECOMMENDATION, ONE-PAGE VERSION
+    // WEEK 13 PITCH AND CHALLENGE
     // =====================================================
 
-    suite('Week 13 recommendation (one-page version)');
+    suite('Week 13 pitch and challenge');
 
-    var P13_HTML = cwsGet('week13-recommendation-workbench.html');
-    (function () { var m = P13_HTML.match(/<script>([\s\S]*?)<\/script>/); if (m) new Function(m[1])(); })();
+    var PT_HTML = cwsGet('week13-pitch.html');
+    (function () { var m = PT_HTML.match(/<script>([\s\S]*?)<\/script>/); if (m) new Function(m[1])(); })();
 
-    assert('week13-recommendation-workbench.html: charset first, favicon, no curly quotes, network calls or PLACEHOLDER in script', function() {
-      ok(P13_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
-      ok(P13_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > P13_HTML.indexOf('<title>'), 'favicon');
-      var m = P13_HTML.match(/<script>([\s\S]*?)<\/script>/);
+    // A pitch drafted, challenged three times (one knockout on the part
+    // marked most sure) and answered once each way.
+    function ptFull() {
+      var s = PT.defaultState();
+      s.group.name = 'G'; s.group.members = 'Ana, Ben';
+      PT.CONFIG.parts.forEach(function (p) { s.pitch[p.id] = 'draft of ' + p.id; });
+      s.sure = 'create'; s.challengers = 'Group B';
+      s.challenges = [
+        { part: 'create', line: 'doable', text: 'Who pays for the staff?', strength: 'knockout', answer: 'repair', reply: 'A partner runs it on a lease.' },
+        { part: 'how', line: 'step', text: 'Why would visits make friends', strength: 'dent', answer: 'concede', reply: 'we cannot show it yet' },
+        { part: 'know', line: 'know', text: 'A door count is not belonging.', strength: 'scratch', answer: 'rebut', reply: 'A survey asks about names.' }
+      ];
+      return s;
+    }
+
+    assert('week13-pitch.html: charset first, favicon, no curly quotes, network calls or PLACEHOLDER in script', function() {
+      ok(PT_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
+      ok(PT_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > PT_HTML.indexOf('<title>'), 'favicon');
+      var m = PT_HTML.match(/<script>([\s\S]*?)<\/script>/);
       ok(m && !/[‘’“”]/.test(m[1]), 'curly quotes found');
       ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(m[1]), 'network call found');
       ok(m[1].indexOf('PLACEHOLDER') === -1, 'PLACEHOLDER found');
-      ok(window.P13 && P13.CONFIG, 'P13 hook');
+      ok(window.PT && PT.CONFIG, 'PT hook');
     });
 
-    assert('the sentence and quotations match the full workbench', function() {
-      eq(P13.CONFIG.sentence, TW.CONFIG.rec.sentence);
-      eq(P13.CONFIG.gaps.map(function (g) { return g.id; }).join(), TW.CONFIG.rec.slots.map(function (g) { return g.id; }).join());
-      eq(P13.CONFIG.steps.summary.quote, TW.CONFIG.rec.summary); eq(P13.CONFIG.steps.summary.quoteRef, '[TC] p. 9');
-      eq(P13.CONFIG.steps.picture.quote, TW.CONFIG.rec.versions); eq(P13.CONFIG.steps.picture.quoteRef, '[GAF] p. 32');
-      eq(JSON.stringify(P13.CONFIG.jargon), JSON.stringify(TW.CONFIG.jargon));
+    assert('five parts, six attack lines, three strengths, three answers; starts with three empty challenges', function() {
+      eq(PT.CONFIG.parts.map(function (p) { return p.id; }).join(), 'problem,create,how,workIf,know');
+      eq(PT.CONFIG.lines.length, 6); PT.CONFIG.lines.forEach(function (l) { ok(/\?$/.test(l.label) && l.prompt, l.id); });
+      eq(PT.CONFIG.strengths.map(function (x) { return x.id; }).join(), 'scratch,dent,knockout');
+      eq(PT.CONFIG.answers.map(function (x) { return x.id; }).join(), 'rebut,repair,concede');
+      var s = PT.defaultState(); eq(s.challenges.length, 3); eq(PT.todo(s, 'draft').length, 6);
+      ok(TW.SCREEN[12].elsewhere === 'week13-pitch.html' && TW.SCREEN[13].elsewhere === 'week13-pitch.html', 'the workbench points to this page');
     });
 
-    assert('starts empty and ready to type in; no word limits: one word fills a gap', function() {
-      var s = P13.defaultState();
-      eq(s.picture.paths.length + ',' + s.picture.paths[0].boxes.length + ',' + s.values.length, '2,3,1');
-      eq(P13.gapsLeft(s).length, 10); ok(!P13.stepDone(s, 'sentence'));
-      eq(P13.recSentence(s).indexOf('FK Bodø/Glimt should create [what] [where], for [whom]'), 0);
-      P13.CONFIG.gaps.forEach(function (g) { s.rec[g.id] = 'x'; });
-      ok(P13.stepDone(s, 'sentence'), 'one character fills a gap: no limits on this page');
-      s.summary.text = 'short'; s.summary.by = 'Ana'; ok(!P13.stepDone(s, 'summary')); s.summary.reviewed = 'yes'; ok(P13.stepDone(s, 'summary'));
-      s.values[0].value = 'open'; s.values[0].speaksTo = 'free'; ok(!P13.stepDone(s, 'bodo')); s.swap = 'dark winters'; ok(P13.stepDone(s, 'bodo'));
+    assert('still to do is advice: no word limits; the challengers must hit the part marked most sure', function() {
+      var s = ptFull();
+      ['draft', 'challenge', 'answer'].forEach(function (k) { eq(PT.todo(s, k).length, 0, k + ': ' + PT.todo(s, k).join(' ')); });
+      s.pitch.problem = 'x'; eq(PT.todo(s, 'draft').length, 0, 'one character fills a box');
+      s.sure = 'workIf'; ok(/Attack the part they are most sure of: “It will work if …”/.test(PT.todo(s, 'challenge').join()));
+      s = ptFull(); s.challenges[2].text = ''; ok(/at least 3 challenges \(2 so far\)/.test(PT.todo(s, 'challenge').join()));
     });
 
-    assert('advice only: "may be", length and jargon warn without blocking', function() {
-      ok(P13.saysMayBe('third places may be used less')); ok(!P13.saysMayBe('third places are used less'));
-      eq(P13.summaryAdvice('A plain café').length, 0);
-      ok(/^Over 300 words/.test(P13.summaryAdvice('word '.repeat(301))[0]));
-      eq(P13.jargonFound('Our long-term outcome needs preconditions; backwards mapping').map(function (j) { return j.word; }).join(), 'precondition,long-term outcome,backwards mapping');
+    assert('a knockout cannot just be rebutted', function() {
+      var s = ptFull(), c = s.challenges[0];
+      ok(!PT.answerAllowed(c, 'rebut')); ok(PT.answerAllowed(c, 'repair') && PT.answerAllowed(c, 'concede'));
+      c.answer = 'rebut'; ok(!PT.answered(c)); ok(/knockout: repair it or concede it/.test(PT.todo(s, 'answer').join()));
+      ok(PT.answerAllowed(s.challenges[1], 'rebut'), 'a dent can be rebutted');
     });
 
-    assert('the picture: routes with boxes, bottom first, drawn with the long-term outcome on top', function() {
-      var s = P13.defaultState();
-      s.rec.soThat = 'young adults belong'; s.picture.goal = 'a trusting town';
-      s.picture.paths[0].name = 'Awareness'; s.picture.paths[0].boxes = ['know it is open', '', 'visit often'];
-      eq(JSON.stringify(P13.usedPaths(s)), '[{"name":"Awareness","boxes":["know it is open","visit often"]}]');
-      var h = P13.pictureHtml(s); h = h.slice(h.indexOf('class="pic-goal"'));
-      ok(h.indexOf('visit often') < h.indexOf('know it is open'), 'the top box is drawn first');
-      ok(h.indexOf('young adults belong') !== -1 && h.indexOf('a trusting town') !== -1 && h.indexOf('Accountability ceiling') !== -1);
-      ok(P13.stepDone(s, 'picture'));
+    assert('the final pitch fills itself from the draft and the answers, once, keeping what is typed', function() {
+      var s = ptFull(); s.slides.problem.points = 'our own point';
+      eq(PT.fillSlides(s), 5, 'four part slides and the hardest question');
+      eq(s.slides.problem.points, 'our own point');
+      eq(s.slides.create.points, 'draft of create\nA partner runs it on a lease.');
+      eq(s.slides.how.points, 'draft of how\nA limit: we cannot show it yet');
+      eq(s.slides.know.points, 'draft of know', 'a rebuttal does not change the slide');
+      eq(s.slides.hardest.headline, 'Who pays for the staff?'); eq(s.slides.hardest.points, 'Repair: A partner runs it on a lease.');
+      eq(PT.fillSlides(s), 0, 'nothing more to fill'); eq(s.slidesFilled, 'yes');
+      s = ptFull(); s.hardestIndex = '1'; PT.fillSlides(s); eq(s.slides.hardest.headline, 'Why would visits make friends?');
+      eq(PT.points('a\n\n b \nc').join('|'), 'a|b|c');
     });
 
-    assert('loading a full workbench export fills the sentence and the picture; week 12 one-page files too; others refused', function() {
-      var wb = twFull12(), r = P13.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb))));
+    assert('loading a workbench export fills the first draft; other files are refused', function() {
+      var wb = twFull12(), r = PT.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb))));
       ok(!r.error, r.error);
-      eq(r.state.group.members, 'Ana, Ben, Cai'); eq(r.state.rec.what, 'a weekday café and lounge');
-      eq(r.state.rec.soThat, 'residents of all ages feel they belong in a shared space');
-      eq(r.state.rec.knowWhen, 'by 12 months after opening, 200 residents under 30 will visit at least twice a month and by 6 months after opening, one in five season ticket holders will come on a non-match day');
-      eq(r.state.picture.goal, 'a more trusting Bodø community');
-      eq(r.state.picture.paths[0].name, 'Awareness'); eq(r.state.picture.paths[0].boxes.slice(0, 2).join('|'), wb.outcomes[0].text + '|' + wb.outcomes[1].text);
-      eq(r.state.picture.paths[1].name, 'Access');
-      var one = P12.defaultState(); one.design.what = 'a café'; one.design.lto = 'People belong.'; one.workIf[0].text = 'Students come';
-      var r2 = P13.fromFile(JSON.parse(JSON.stringify(P12.buildExport(one))));
-      eq(r2.state.rec.what, 'a café'); eq(r2.state.rec.soThat, 'people belong'); eq(r2.state.rec.workIf, 'students come');
-      ok(P13.fromFile({ tool: 'week7-bodo-decline', state: {} }).error); ok(P13.fromFile('x').error);
+      eq(r.state.group.members, 'Ana, Ben, Cai'); eq(r.state.pitch.problem, wb.problem.statement);
+      eq(r.state.pitch.create, 'The club should create a weekday café and lounge in the north stand, for young adults and students, open every day from noon, run by club staff with volunteers.');
+      eq(r.state.pitch.how, wb.outcomes[0].text + ' → ' + wb.outcomes[1].text + ' → ' + wb.lto.text);
+      ok(/^It will work if /.test(r.state.pitch.workIf)); ok(/^By 12 months after opening, 200 residents under 30 will visit at least twice a month\. Counted by: a door count each evening\.$/.test(r.state.pitch.know), r.state.pitch.know);
+      eq(r.state.challenges.length, 3); eq(r.state.challenges[0].text, '');
+      ok(PT.fromFile({ tool: 'week7-bodo-decline', state: {} }).error); ok(PT.fromFile('x').error);
     });
 
-    assert('own export round trip; text, report and the recommendation card', function() {
-      var s = P13.defaultState();
-      s.group.name = 'G'; s.rec.what = 'a café'; s.rec.because = 'third places may be used less'; s.summary.text = 'Para one.\nPara two.'; s.values[0].value = 'open'; s.values[0].slide = '4';
-      var x = JSON.parse(JSON.stringify(P13.buildExport(s, '2026-12-01T10:00:00.000Z')));
-      eq(x.tool, 'week13-recommendation'); eq(JSON.stringify(P13.fromFile(x).state), JSON.stringify(P13.migrate(s)));
-      var c = P13.cards(s);
-      eq(c.length, 1); ok(/^FK Bodø\/Glimt should create a café \[where\]/.test(c[0].text)); eq(c[0].details[0], 'We recommend this because third places may be used less.');
-      var t = P13.buildText(s);
-      ok(t.indexOf('- open (client brief, slide 4): —') !== -1 && t.indexOf('EXECUTIVE SUMMARY') !== -1);
-      ok((P13.reportHtml(s).match(/<p>Para/g) || []).length === 2);
-    });
-
-    assert('the full workbench imports the one-page file: sentence, summary, values, swap test and matching picture boxes', function() {
-      var wb = twFull12(), one = P13.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb)))).state;
-      one.rec.where = 'beside the east gate'; one.summary = { text: 'our summary', by: 'Cai', reviewed: 'yes' }; one.swap = 'dark winters';
-      one.values = [{ value: 'open to all', slide: '5', speaksTo: 'it is free' }];
-      one.picture.paths[1].boxes = ['', '', ''];
-      var r = TW.mergeRecFile(wb, JSON.parse(JSON.stringify(P13.buildExport(one))));
-      ok(!r.errors, r.errors);
-      eq(TW.recSlot(wb, 'where'), 'beside the east gate'); eq(wb.narrative.draftedBy, 'Cai'); eq(wb.narrative.reviewed, true); eq(wb.narrative.swapTest, 'dark winters');
-      eq(wb.valuesCheck[0].slide, '5'); ok(wb.diagrams.chosen);
-      eq(TW.clientIds(wb).join(), [wb.outcomes[0].id, wb.outcomes[1].id].join(), 'only the boxes on the picture');
-      eq(TW.screenChecks(wb, 12).filter(function (c) { return !c.ok; }).length, 0);
-      ok(TW.mergeRecFile(TW.defaultState(), { tool: 'week12-plan', state: {} }).errors);
+    assert('own export round trip; text and print carry six slides and the challenges with their answers', function() {
+      var s = ptFull(); PT.fillSlides(s); s.slides.create.headline = 'A weekday café';
+      var x = JSON.parse(JSON.stringify(PT.buildExport(s, '2026-12-01T10:00:00.000Z')));
+      eq(x.tool, 'week13-pitch'); eq(JSON.stringify(PT.fromFile(x).state), JSON.stringify(PT.migrate(s)));
+      var t = PT.buildText(s);
+      ok(t.indexOf('SLIDE 2 · WHAT THE CLUB SHOULD CREATE\nHeadline: A weekday café\n- draft of create\n- A partner runs it on a lease.') !== -1);
+      ok(t.indexOf('SLIDE 6 · THE HARDEST QUESTION WE WERE ASKED') !== -1 && t.indexOf('THE CHALLENGES (from Group B)') !== -1);
+      ok(t.indexOf('C1 · What the club should create · Could the club really do it? · Knockout: Who pays for the staff? → Repair: A partner runs it on a lease.') !== -1);
+      var h = PT.reportHtml(s); eq((h.match(/class="plan-slide"/g) || []).length, 6); ok(h.indexOf('<table class="rep-table">') !== -1);
     });
 
     // =====================================================
