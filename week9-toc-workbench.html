@@ -12,9 +12,15 @@
   club create a community third place in its new stadium. Plan:
   toc_buildplan.md. Build prompts: toc_build_prompts.md.
 
-  BUILD STAGE: 4 of 5 (core, week 9, week 10, week 11 and week 12 screens).
-  Screens 12-14 show "Arrives in week N" with their reading until their
-  stage is built. Later stages add screens, output sections and A6 card types; they do
+  BUILD STAGE: 5 of 5, except the class view (core and every week's screens;
+  screen 14, the instructor's class view, arrives in week 14 and shows
+  "Arrives in week 14" with its reading until it is built).
+  Stage 5 (week 13) added "recommendation.slots", "factId" and "filledAt",
+  "diagrams.chosen", and "narrative.draftedBy", "reviewed" and "swapTest".
+  Week 13 was simplified in November 2026 before it was built: the
+  900-word narrative, its word cap, the one-page fit gate and the values
+  register with costs were dropped, so "narrative.sections",
+  "diagrams.clientLinkIds" and the value "cost" stay empty. Later stages add screens, output sections and A6 card types; they do
   not change the state shape below except by adding defaults through
   migrate(). Stage 2 added "beliefs", "sweep", evidence "factId" and Reverse
   Import "absent". Stage 3 (week 11) added the idea fields of
@@ -48,6 +54,24 @@
   ("indicators", [TC] p. 8's four targets). Each check, and each sign whose
   number today is unknown, is kept on Find out first (syncPlanFof). The
   plan cards print whatever has been filled in.
+
+  WEEK 13 SAYS IT TO THE CLIENT (screens 12-13). Neither screen locks and
+  each opens on its own. Screen 12: the recommendation sentence
+  (toc_buildplan.md §1, CONFIG.rec.sentence), whose gaps fill themselves in
+  from the workbench the first time the screen opens (ensureRecRows; a
+  button fills any gap left empty later), every gap editable, short answers
+  passing; then the client diagram ([GAF] p. 32): every box shows until the
+  group unticks one ("diagrams.clientOutcomeIds", "chosen"), arrows join up
+  across a hidden box (clientMapState), and a note says whether it prints on
+  one A4 page at a readable size (clientFit: a warning, never a block).
+  Screen 13: the plain-English executive summary ([TC] p. 9), drafted by one
+  named member and ticked as agreed by the group, with a plain-language
+  check (CONFIG.jargon) and a length warning (warnings only); the Bodø test
+  (one to three client values with an optional slide, and the week 7 swap
+  test); the recommendation pack in CONFIG.packSections order
+  (buildPackHtml, buildPackText), which builds itself from the workbench;
+  and the week 13 close. "recommendation.sentence" holds the sentence as it
+  reads, once any gap is filled.
 
   INPUT: WEEK 12 ONE-PAGE FILE. Import JSON also accepts an export of
   week12-plan-workbench.html (tool "week12-plan"). mergePlanFile() brings
@@ -125,6 +149,17 @@
   60-82  Screen 11: two or three signs it is working, each with the four
          targets and how the club would count it.
   82-90  Screen 11: week 12 self-check; print the plan cards; export.
+
+  RUN SHEET, WEEK 13 (90 minutes)
+   0-10  Deck (week 13): the recommendation sentence, the client diagram and
+         the executive summary.
+  10-25  Screen 12: read the sentence aloud; mend its gaps.
+  25-40  Screen 12: the client diagram: untick what the client does not need.
+  40-75  Screen 13: one member drafts the executive summary; the group
+         reviews and agrees it.
+  75-85  Screen 13: the Bodø test: the client's values; the swap test.
+  85-90  Screen 13: week 13 self-check; print the recommendation card;
+         export. The pack prints after class if time runs short.
 
   IDEAS AND THE INTERVENTION (screens 7-9). Each idea is an item of
   "interventions": a possible intervention on one arrow (linkIds holds one
@@ -301,10 +336,20 @@
                         "owner", "definition", "frequency", "responsible",
                         "reporting" } ],         not used (see above)
       "reviews": { "given": [], "received": [] },   not used (see above)
-      "diagrams": { "clientOutcomeIds": [], "clientLinkIds": [] },
-      "narrative": { "execSummary", "sections": {} },
-      "valuesCheck": [ { "value", "slide", "speaksTo", "cost" } ],
-      "recommendation": { "sentence" },
+      Week 13 (screens 12-13):
+      "diagrams": { "clientOutcomeIds": [],      the boxes on the client diagram,
+                    "clientLinkIds": [],         not used (arrows are derived)
+                    "chosen": bool },            false = every box shows
+      "narrative": { "execSummary", "draftedBy",   a member's name
+                     "reviewed": bool,           agreed by the group
+                     "swapTest",                 what would change in London
+                     "sections": {} },           not used
+      "valuesCheck": [ { "value", "slide",       slide optional (digits)
+                         "speaksTo", "cost" } ], cost not used
+      "recommendation": { "sentence",            as it reads (gaps as [what])
+                          "slots": { "<slotId>": "text" },   CONFIG.rec.slots ids
+                          "factId",              a CONFIG.facts id, or ""
+                          "filledAt": "" | ISO },  when the gaps were first filled
       "selfChecks": { "week9".."week13": { "plausible", "doable", "testable",
                       "completedAt": "" | ISO } },   completedAt closes the week
       "revisionLog": [ { "at": ISO, "week": n, "screen": n, "change": "string" } ],
@@ -743,6 +788,13 @@
   .iv-sentence { font-size: 1.15rem; font-weight: 600; line-height: 1.45; background: #fff; border: 2px solid var(--border); border-left: 8px solid var(--char-6); padding: 0.85rem 1rem; margin: 0.5rem 0 0.6rem; overflow-wrap: anywhere; }
   .iv-sentence b { font-weight: 800; color: var(--char-6); }
   .slot-empty { color: var(--incorrect); font-style: italic; }
+  textarea.tall { min-height: 16rem; }
+  /* ── Week 13: the recommendation and the pack ── */
+  .rec-sentence { border-left-color: var(--char-5); }
+  .rec-sentence b { color: var(--char-5); }
+  .pack-list { margin: 0 0 0.75rem 1.4rem; columns: 2 220px; font-size: 0.9rem; }
+  .pack-title { margin-bottom: 0.2rem; }
+  .pack-rec { font-weight: 700; font-size: 1.05rem; }
   .iv-made li { padding: 0.35rem 0; border-top: 2px solid var(--border); display: flex; gap: 0.5rem; align-items: baseline; }
   /* Week 12: the plan in detail, the signs */
   .plan-item .two-col { margin-top: 0; }
@@ -836,9 +888,12 @@
     .rep-diagram svg { width: 100%; height: auto; max-height: 250mm; }
     body.print-diagram .page-header { display: none; }
     .dg-print h2 { font-size: 13pt; margin: 0; }
-    .dg-print svg { width: 100%; height: auto; max-height: 172mm; }
+    .dg-print svg { width: 100%; height: auto; max-height: 172mm; margin: 0 auto; }
     body.print-a3 .dg-print svg { max-height: 262mm; }
     .dg .dg-hit { stroke: none; }
+    .pack-title { font-size: 15pt; }
+    .pack-rec { font-size: 11pt; }
+    .pack-appendix { break-before: page; }
   }
 </style>
 
@@ -912,6 +967,14 @@
     // shows the sheet for the group's current week (the first week not yet
     // closed), or the latest sheet built.
     runSheets: {
+      13: [
+        { t: '0–10', what: 'Deck: the recommendation sentence, a diagram for the client, and what an executive summary is.' },
+        { t: '10–25', what: 'Screen 12: the recommendation sentence. It is filled in from your workbench: read it aloud and mend any gap or wording that would puzzle the client.' },
+        { t: '25–40', what: 'Screen 12: the client diagram. Untick the boxes the client does not need to see. The full diagram stays in the appendix.' },
+        { t: '40–75', what: 'Screen 13: one member drafts the executive summary in plain English; the others check it against the workbench. Then the group reads it aloud and agrees it.' },
+        { t: '75–85', what: 'Screen 13: the Bodø test. Which of the client\u2019s values does it speak to, and what would change if this were London?' },
+        { t: '85–90', what: 'Screen 13: week 13 self-check; close the week; print the recommendation card; export. Print the pack after class.' }
+      ],
       12: [
         { t: '0–10', what: 'Deck: what an activity is, what could go wrong, what must be true, and the signs that it is working, with a worked example.' },
         { t: '10–40', what: 'Screen 10: rotate roles. Each member drafts at least one activity: what happens, when, who makes it happen, what it needs. Then name what could go wrong, and what the club would do about it.' },
@@ -1008,15 +1071,15 @@
         reading: [{ ref: 'TC', pages: 'p. 6', what: '§4 Assumptions' },
                   { ref: 'TC', pages: 'p. 8', what: '§6 Indicators: the four targets' },
                   { ref: 'GAF', pages: 'pp. 37–42', what: 'Step 11: monitoring and evaluation' }] },
-      { no: 12, week: 13, built: false, title: 'Diagrams and narrative', colour: 'var(--char-5)',
-        summary: 'The full diagram, the one-page client diagram and the narrative.',
-        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative' },
-                  { ref: 'GAF', pages: 'pp. 32–36', what: 'Step 10: diagram and narrative' }] },
-      { no: 13, week: 13, built: false, title: 'Recommendation', colour: 'var(--char-8)',
-        summary: 'The recommendation sentence, the values check and the recommendation pack.',
-        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative: the plain-English executive summary' }] },
-      { no: 14, week: 13, built: false, instructor: true, title: 'Class view', colour: 'var(--char-1)',
-        summary: 'Instructor: every group\u2019s export side by side. No scores or rankings.',
+      { no: 12, week: 13, built: true, rec: true, title: 'The recommendation', colour: 'var(--char-5)',
+        summary: 'The recommendation in one sentence, filled in from the workbench, and the one-page diagram for the client.',
+        reading: [{ ref: 'GAF', pages: 'p. 32', what: 'Step 10: several versions of the diagram for different users' },
+                  { ref: 'TC', pages: 'p. 9', what: '§8 Narrative' }] },
+      { no: 13, week: 13, built: true, rec: true, title: 'Summary and pack', colour: 'var(--char-8)',
+        summary: 'The plain-English executive summary, the Bodø test and the recommendation pack; then the week 13 close.',
+        reading: [{ ref: 'TC', pages: 'p. 9', what: '§8 Narrative: one or two pages; a plain-English executive summary, reviewed by the group' }] },
+      { no: 14, week: 13, arrives: 14, built: false, instructor: true, title: 'Class view', colour: 'var(--char-1)',
+        summary: 'Instructor: every group\u2019s export side by side, for the week 14 class synthesis. No scores or rankings.',
         reading: [{ ref: 'TC', pages: 'p. 9', what: '§7 Quality review: outside reviewers' }] }
     ],
 
@@ -1042,7 +1105,8 @@
       lead: 'Answer for the theory as it stands this week. Nothing is scored: say where it is strong and where it is thin.',
       // A week can ask the questions of its own work instead.
       weekLeads: { 11: 'Ask the three questions one last time, of your intervention as a whole. Nothing is scored: say where it is strong and where it is thin.',
-                   12: 'Ask the three questions of your plan as it now stands: its activities, what must be true and the signs it is working. Nothing is scored: say where it is strong and where it is thin.' },
+                   12: 'Ask the three questions of your plan as it now stands: its activities, what must be true and the signs it is working. Nothing is scored: say where it is strong and where it is thin.',
+                   13: 'Ask the three questions one last time, of the recommendation you will take to the client. Nothing is scored: say where it is strong and where it is thin.' },
       questions: [
         { id: 'plausible', label: 'Plausible',
           quote: 'Plausibility refers to the logic of your pathways. Does it make sense? Are the outcomes in the right order? Are preconditions actually preconditions to the outcomes you\u2019ve indicated? Are there big gaps in the logic?',
@@ -1105,12 +1169,24 @@
       signWho: 1,          // of whom
       signLevel: 1,        // doing what, how much
       signSource: 1,       // how the club would count it
-      baseline: 1          // today's number, and where it comes from
+      baseline: 1,         // today's number, and where it comes from
+      // Week 13 (screens 12-13). Short answers pass in the sentence: it is
+      // filled in from the workbench, and the group mends it.
+      recSlot: 1,          // each gap of the recommendation sentence
+      recBecause: 4,       // "We recommend this because ..."
+      execSummary: 150,    // the executive summary (aim for CONFIG.execSummaryMax at most)
+      value: 2,            // a value of the client's, in the group's words
+      speaksTo: 8,         // how the recommendation speaks to it
+      swapTest: 12         // what would change if this were London
     },
     // Self-check answers per week, where a week needs a shorter close
     // (week 12's close shares its 8 minutes with printing). Other weeks use
     // words.selfCheck.
-    selfCheckWords: { 12: 8 },
+    selfCheckWords: { 12: 8, 13: 8 },
+    // The executive summary: a warning (not a block) above this many words.
+    execSummaryMax: 300,
+    // At most this many client values in the Bodø test.
+    maxValues: 3,
     // Week 12 screens start with this many empty rows, ready to type in.
     planRows: { activities: 3, risks: 2, workIf: 2, indicators: 2 },
     // Shortest name accepted (group, members, terms, stakeholders).
@@ -1143,9 +1219,12 @@
            { action: 'print-diagram', arg: 'a3', label: 'Print diagram · A3 landscape' }],
       11: [{ action: 'print-cards', arg: 'intervention', label: 'Print the intervention card' },
            { action: 'print-diagram', arg: 'a4', label: 'Print diagram · A4 landscape' }],
-      12: [{ action: 'print-cards', arg: 'plan', label: 'Print the plan cards' }]
+      12: [{ action: 'print-cards', arg: 'plan', label: 'Print the plan cards' }],
+      13: [{ action: 'print-cards', arg: 'recommendation', label: 'Print the recommendation card' },
+           { action: 'print-pack', arg: 'pack', label: 'Print the recommendation pack' },
+           { action: 'print-diagram', arg: 'client', label: 'Print the client diagram' }]
     },
-    weekCards: { 9: ['lto'], 10: [], 11: ['intervention'], 12: ['plan'] },
+    weekCards: { 9: ['lto'], 10: [], 11: ['intervention'], 12: ['plan'], 13: ['recommendation'] },
 
     // Group roles ([GAF] pp. 43–44). minGroup = the smallest group that uses
     // the role. Each week, roles rotate: the suggestion never gives a member
@@ -1508,6 +1587,107 @@
       fofBaseline: 'Find out today\u2019s number: {sign}'
     },
 
+
+    // ── WEEK 13 (screens 12-13) ────────────────────────────────────────────
+    // Week 13 says it to the client. Almost everything is already in the
+    // workbench: the sentence fills itself in, the client diagram starts with
+    // every box, and the pack assembles itself. The one new piece of writing
+    // is the executive summary. Nothing locks; gaps show as "Still to do".
+    // Quotations are exact, with the page: [TC] p. 9; [GAF] p. 32.
+    rec: {
+      lead: 'This week you say it to the client. Your recommendation is already in the workbench: read it as one sentence, mend it, then choose what the client needs to see on one page.',
+      sentenceLead: 'Each gap is filled in from your workbench. Read the sentence aloud. Change any gap that would puzzle someone outside the course: here, not on the earlier screens.',
+      // The sentence; {slot} is replaced by the gap's text (toc_buildplan.md §1).
+      sentence: 'FK Bodø/Glimt should create {what} {where}, for {forWhom}, open {when}, run by {runBy}, so that {soThat}, contributing to {contributingTo}. We recommend this because {because}. It will work if {workIf}. The club will know it is working when {knowWhen}.',
+      // from = where the gap is filled in from (shown under it).
+      slots: [
+        { id: 'what', label: 'What the club should create', blank: 'what', from: 'screen 9', words: 'recSlot' },
+        { id: 'where', label: 'Where', blank: 'where', from: 'screen 9', words: 'recSlot' },
+        { id: 'forWhom', label: 'For whom', blank: 'whom', from: 'screen 9', words: 'recSlot' },
+        { id: 'when', label: 'Open when', blank: 'when', from: 'screen 9', words: 'recSlot' },
+        { id: 'runBy', label: 'Run by', blank: 'whom', from: 'screen 9', words: 'recSlot' },
+        { id: 'soThat', label: 'So that', blank: 'long-term outcome', from: 'screen 3: the long-term outcome', words: 'recSlot' },
+        { id: 'contributingTo', label: 'Contributing to', blank: 'the client\u2019s ambition', from: 'screen 2: the client\u2019s stated ambition', words: 'recSlot' },
+        { id: 'because', label: 'We recommend this because', blank: 'the problem in Bodø', from: 'screen 3: the problem statement', words: 'recBecause' },
+        { id: 'workIf', label: 'It will work if', blank: 'what must be true', from: 'screen 11: it will work if', words: 'recSlot' },
+        { id: 'knowWhen', label: 'The club will know it is working when', blank: 'the signs', from: 'screen 11: signs it is working', words: 'recSlot' }
+      ],
+      refill: 'Fill empty gaps from the workbench',
+      maybe: 'Say \u201Cmay be\u201D: nothing in the course establishes that third places in Bodø are declining.',
+      factLabel: 'The Bodø fact behind \u201Cbecause\u201D (week 7)',
+      factNone: 'None chosen',
+      // The client diagram.
+      diagramLead: 'The full diagram is for the appendix. The client gets one page: untick the boxes the client does not need to see. Arrows join up across a box you hide, and the long-term outcome and the ceiling always show.',
+      versions: 'It may also be helpful to have multiple versions of your visualisation with different levels of details for different users.', versionsRef: '[GAF] p. 32',
+      remove: 'it may be better to remove less important causal links and include them as part of your separate narrative to support your diagram instead.', removeRef: '[GAF] p. 32',
+      showAll: 'Show every box',
+      // The "because" of an arrow that joins up across a hidden box.
+      bridged: 'through a step left off this diagram (see the full diagram in the appendix)',
+      pickLegend: 'Boxes on the client diagram',
+      // Print check: the client diagram on one A4 landscape page. A warning
+      // only. The printable box is 1047 x 650 px (277 x 172 mm at 96 dpi).
+      fitW: 1047, fitH: 650, minPt: 9,
+      fitOk: 'Fits one A4 page with text at about {pt} pt.',
+      fitBad: 'On one A4 page the text would print at about {pt} pt, which is hard to read. Untick a few more boxes.',
+      // Screen 13.
+      lead2: 'One new piece of writing: the executive summary. Everything else in the pack builds itself from the workbench.',
+      summary: 'After you have completed all the elements of your ToC, have someone try to draft an executive summary, in plain English, that describes the highlights of your ToC. Then, have the group review it to see if it does capture key elements and explanations of the theory that are enough to make a compelling case without all the details.', summaryRef: '[TC] p. 9',
+      pages: 'Narratives should be kept to one or two pages.', pagesRef: '[TC] p. 9',
+      summaryLead: 'One member drafts; the others check the draft against the points below. The pack opens with your recommendation sentence, so the summary does not need to repeat it.',
+      covers: ['Why Bodø, and why now: the problem, as \u201Cmay be\u201D', 'How it works: the main pathway on the client diagram, in plain words', 'What must be true for it to work, and how the club could check before opening', 'How the club will know it is working', 'What the club should find out first'],
+      draftedBy: 'Drafted by',
+      reviewed: 'The group has read it aloud and agrees it says what we mean',
+      glance: 'From your workbench',
+      tooLong: 'Over {max} words: the client will read a short summary. Cut it to the highlights.',
+      bodoLead: 'Two last questions, so that the recommendation fits this client and this town.',
+      valuesLead: 'Which of the client\u2019s values does it speak to? Put the value in your own words; give the slide of the client brief (on the VLE) if you have it.',
+      valueLabel: 'The client\u2019s value',
+      slideLabel: 'Slide (optional)',
+      speaksToLabel: 'How the recommendation speaks to it',
+      swapLabel: 'What would change if this were London? What makes it Bodø\u2019s?',
+      swapHint: 'The week 7 swap test: if the recommendation would work just as well anywhere, say what you would add to make it fit Bodø.',
+      packLead: 'The pack builds itself in this order. Print it, or copy it as text, once the summary is agreed. Print it after class if the session runs short.',
+      rolesSummary: 'Roles for week 13 (optional)'
+    },
+    // The pack's sections (toc_buildplan.md §8). Ids are fixed; titles can
+    // be edited.
+    packSections: [
+      { id: 'summary', title: 'Executive summary' },
+      { id: 'why', title: 'Why Bodø, why now' },
+      { id: 'for', title: 'What the third place is for' },
+      { id: 'whose', title: 'Whose community' },
+      { id: 'how', title: 'How it works' },
+      { id: 'build', title: 'What we recommend building' },
+      { id: 'true', title: 'What must be true' },
+      { id: 'know', title: 'How the club will know' },
+      { id: 'fof', title: 'What to find out first' },
+      { id: 'avoid', title: 'What not to do' },
+      { id: 'values', title: 'Fit with the club\u2019s values' },
+      { id: 'appendix', title: 'Appendix' }
+    ],
+    // The plain-language check on the executive summary: course words the
+    // client may not know, each with a plainer phrase. A warning, never a
+    // block. Each word also matches its plural.
+    jargon: [
+      { word: 'precondition', plain: 'what must happen first' },
+      { word: 'accountability ceiling', plain: 'the limit of what the club can answer for' },
+      { word: 'long-term outcome', plain: 'the change the third place is for' },
+      { word: 'LTO', plain: 'the change the third place is for' },
+      { word: 'intervention', plain: 'what the club would do' },
+      { word: 'rationale', plain: 'reason' },
+      { word: 'indicator', plain: 'sign that it is working' },
+      { word: 'theory of change', plain: 'our plan and the reasons for it' },
+      { word: 'ToC', plain: 'our plan and the reasons for it' },
+      { word: 'backwards map', plain: 'the diagram' },
+      { word: 'backwards mapping', plain: 'working back from the goal' },
+      { word: 'pathway', plain: 'route' },
+      { word: 'stakeholder', plain: 'the people involved' },
+      { word: 'operationalise', plain: 'put into practice' },
+      { word: 'leverage', plain: 'use' },
+      { word: 'synergy', plain: 'working together' },
+      { word: 'holistic', plain: 'as a whole' }
+    ],
+
     // THE BODØ FACTS, copied verbatim from week7-bodo-decline.html
     // CONFIG.facts (full web addresses in the file header). Keep in step.
     facts: [
@@ -1679,10 +1859,10 @@
       workIf: [],
       indicators: [],
       reviews: { given: [], received: [] },
-      diagrams: { clientOutcomeIds: [], clientLinkIds: [] },
-      narrative: { execSummary: '', sections: {} },
+      diagrams: { clientOutcomeIds: [], clientLinkIds: [], chosen: false },
+      narrative: { execSummary: '', draftedBy: '', reviewed: false, swapTest: '', sections: {} },
       valuesCheck: [],
-      recommendation: { sentence: '' },
+      recommendation: { sentence: '', slots: {}, factId: '', filledAt: '' },
       selfChecks: weekMap(function () { return { plausible: '', doable: '', testable: '', completedAt: '' }; }),
       revisionLog: [],
       ui: { screen: 1, reached: 1 }
@@ -1714,7 +1894,7 @@
   };
   // Objects whose keys are chosen at run time (kept as they are, if objects).
   var FREE_KEYS = { 'roles.week9': 1, 'roles.week10': 1, 'roles.week11': 1, 'roles.week12': 1, 'roles.week13': 1,
-    'clientTheory.linkEvidence': 1, 'sweep': 1, 'narrative.sections': 1 };
+    'clientTheory.linkEvidence': 1, 'sweep': 1, 'narrative.sections': 1, 'recommendation.slots': 1 };
 
   function sameKind(a, b) {
     if (Array.isArray(a)) return Array.isArray(b);
@@ -1754,6 +1934,7 @@
     normaliseMap(s);
     normaliseDesign(s);
     normalisePlan(s);
+    normaliseRec(s);
     return s;
   }
 
@@ -2073,8 +2254,31 @@
     return c;
   }
 
+  // Week 13, screen 12: every gap of the recommendation sentence. Short
+  // answers pass; the client diagram is never a block.
+  function screen12Checks(s) {
+    return CONFIG.rec.slots.map(function (sl) { return wordMsg('The sentence, \u201C' + sl.label.toLowerCase() + '\u201D', recSlot(s, sl.id), sl.words); });
+  }
+  // Week 13, screen 13: the executive summary, agreed by the group, and the
+  // Bodø test.
+  function screen13Checks(s) {
+    var n = s.narrative, c = [
+      wordMsg('The executive summary', n.execSummary, 'execSummary'),
+      check(members(s).indexOf(n.draftedBy) !== -1, 'Say who drafted the executive summary.'),
+      check(n.reviewed === true, 'Read the summary aloud as a group, then tick that you agree it.'),
+      check(s.valuesCheck.length >= 1, 'Name at least one of the client\u2019s values.')
+    ];
+    s.valuesCheck.forEach(function (v, i) {
+      c.push(wordMsg('Value ' + (i + 1), v.value, 'value'));
+      c.push(wordMsg('Value ' + (i + 1) + ', how it speaks to it', v.speaksTo, 'speaksTo'));
+      if (String(v.slide).trim()) c.push(check(validSlide(v.slide), 'Value ' + (i + 1) + ': the slide is a number (or leave it empty).'));
+    });
+    c.push(wordMsg('The swap test', n.swapTest, 'swapTest'));
+    return c;
+  }
+
   var SCREEN_CHECKS = { 1: screen1Checks, 2: screen2Checks, 3: screen3Checks, 4: screen4Checks, 5: screen5Checks, 6: screen6Checks,
-    7: screen7Checks, 8: screen8Checks, 9: screen9Checks, 10: screen10Checks, 11: screen11Checks };
+    7: screen7Checks, 8: screen8Checks, 9: screen9Checks, 10: screen10Checks, 11: screen11Checks, 12: screen12Checks, 13: screen13Checks };
   function screenChecks(s, no) { return SCREEN_CHECKS[no] ? SCREEN_CHECKS[no](s) : []; }
   // Every check of a week's built screens. Later stages add their screens to
   // SCREEN_CHECKS and to CONFIG.screens.
@@ -2107,12 +2311,13 @@
   // show what is coming and the reading).
   // Design screens (7-9) open while locked, to show what is missing; once
   // unlocked they open in order among themselves.
-  // Plan screens (10-11) always open, each on its own.
+  // Plan screens (10-11) and recommendation screens (12-13) always open,
+  // each on its own.
   function screenEnabled(s, no) {
     var sc = SCREEN[no];
     if (!sc) return false;
     if (!sc.built || no === 1 || no <= s.ui.reached) return true;
-    if (sc.plan) return true;
+    if (sc.plan || sc.rec) return true;
     if (sc.design) {
       if (designLocked(s)) return true;
       for (var j = 1; j < no; j++) if (SCREEN[j].design && !gateResult(screenChecks(s, j)).ok) return false;
@@ -2710,6 +2915,160 @@
   }
 
   // ==========================================================================
+  // Week 13: the recommendation sentence, the client diagram, the summary.
+  // ==========================================================================
+  // Lower-case the first letter, so a gap reads inside the sentence, unless
+  // the first word is a name.
+  function lowerFirst(t) {
+    t = cleanText(t);
+    if (!t || /^(Bodø|Norway|Norwegian|Glimt|FK|I|Nord|Arctic|Aspmyra|Stormen)(?![A-Za-zÀ-ÿ])/.test(t) || /^[A-Z]{2}/.test(t)) return t;
+    return t.charAt(0).toLowerCase() + t.slice(1);
+  }
+  // "a", "a and b", "a; b; and c".
+  function joinAnd(list) {
+    if (list.length < 2) return list.join('');
+    if (list.length === 2) return list[0] + ' and ' + list[1];
+    return list.slice(0, -1).join('; ') + '; and ' + list[list.length - 1];
+  }
+  // What each gap is filled in from.
+  function recDefault(s, id) {
+    if (['what', 'where', 'forWhom', 'when', 'runBy'].indexOf(id) !== -1) return cleanText(s.design[id]);
+    if (id === 'soThat') return lowerFirst(s.lto.text);
+    if (id === 'contributingTo') return lowerFirst(s.clientTheory.ambition);
+    if (id === 'because') return lowerFirst(s.problem.statement);
+    if (id === 'workIf') return joinAnd(s.workIf.map(function (w) { return lowerFirst(w.text); }).filter(Boolean));
+    if (id === 'knowWhen') return joinAnd(planCardRows(s).signs.map(function (x) { return lowerFirst(signSentence(x)); }));
+    return '';
+  }
+  function recSlot(s, id) { return String(s.recommendation.slots[id] || '').trim().replace(/\s+/g, ' '); }
+  function recSlotDef(id) { return CONFIG.rec.slots.filter(function (x) { return x.id === id; })[0] || null; }
+  // The sentence; an empty gap shows as [what], [whom] ...
+  function recSentence(s) {
+    return CONFIG.rec.sentence.replace(/\{(\w+)\}/g, function (m, k) {
+      var v = cleanText(recSlot(s, k)), d = recSlotDef(k);
+      return v || '[' + (d ? d.blank : k) + ']';
+    });
+  }
+  // Fill every empty gap from the workbench. Returns how many were filled.
+  function fillRecSlots(s) {
+    var n = 0;
+    CONFIG.rec.slots.forEach(function (sl) {
+      if (recSlot(s, sl.id)) return;
+      var v = recDefault(s, sl.id);
+      if (v) { s.recommendation.slots[sl.id] = v; n++; }
+    });
+    return n;
+  }
+  function firstFactId(s) {
+    var e = s.evidence.filter(function (x) { return x.type === 'week7' && factById(x.factId); })[0];
+    return e ? e.factId : '';
+  }
+  // The first time a week 13 screen opens: screen 12 fills the gaps (once)
+  // and the Bodø fact; screen 13 gets one empty value row to type in.
+  function ensureRecRows(s, no, now) {
+    var r = s.recommendation, changed = false;
+    if (no === 12 && !r.filledAt) {
+      fillRecSlots(s);
+      if (!r.factId) r.factId = firstFactId(s);
+      r.filledAt = nowIso(now); changed = true;
+    }
+    if (no === 13 && !s.valuesCheck.length) { addValue(s); changed = true; }
+    return changed;
+  }
+  function addValue(s) {
+    if (s.valuesCheck.length >= CONFIG.maxValues) return null;
+    var v = { value: '', slide: '', speaksTo: '', cost: '' };
+    s.valuesCheck.push(v);
+    return v;
+  }
+  function removeValue(s, i) { s.valuesCheck.splice(i, 1); }
+  // Keeps the stored sentence in step, and the client diagram's boxes on
+  // the map. Returns nothing.
+  function normaliseRec(s) {
+    if (!isObj(s.recommendation) || !isObj(s.recommendation.slots) || !isObj(s.diagrams) || !Array.isArray(s.outcomes)) return;
+    if (s.recommendation.factId && !factById(s.recommendation.factId)) s.recommendation.factId = '';
+    var ids = {};
+    s.outcomes.forEach(function (o) { ids[o.id] = 1; });
+    s.diagrams.clientOutcomeIds = (s.diagrams.clientOutcomeIds || []).filter(function (id, i, a) { return ids[id] && a.indexOf(id) === i; });
+    s.diagrams.chosen = s.diagrams.chosen === true;
+    s.recommendation.sentence = recFilled(s) ? recSentence(s) : '';
+  }
+  // Does the "because" gap say "may be" (or might, could)?
+  function saysMayBe(t) { return /\b(may|might|could)\b/i.test(String(t || '')); }
+
+  // The client diagram: the boxes the group keeps (every box until it
+  // unticks one). Arrows join up across a hidden box, so the chain still
+  // reads upwards; clusters show while any of their outcomes shows.
+  function clientIds(s) { return s.diagrams.chosen ? s.diagrams.clientOutcomeIds.slice() : s.outcomes.map(function (o) { return o.id; }); }
+  function setClientBox(s, id, on) {
+    if (!outcomeById(s, id)) return;
+    var keep = clientIds(s).filter(function (x) { return x !== id; });
+    if (on) keep.push(id);
+    s.diagrams.chosen = true;
+    s.diagrams.clientOutcomeIds = s.outcomes.map(function (o) { return o.id; }).filter(function (x) { return keep.indexOf(x) !== -1; });
+  }
+  function showAllClient(s) { s.diagrams.chosen = false; s.diagrams.clientOutcomeIds = []; }
+  function clientMapState(s) {
+    var show = {}, keepK = {}, memo = {};
+    clientIds(s).forEach(function (id) { show[id] = 1; });
+    s.clusters.forEach(function (k) { if (clusterMembers(s, k).some(function (o) { return show[o.id]; })) keepK[k.id] = 1; });
+    function kept(id) { return id === LTO_ID || show[id] || keepK[id]; }
+    // The kept boxes a node leads to, passing through hidden ones.
+    function next(id) {
+      var o = outcomeById(s, id), k = clusterById(s, id);
+      if (o) return inCluster(s, o) ? [o.clusterId] : o.leadsTo;
+      return k ? k.leadsTo : [];
+    }
+    function resolve(id, seen) {
+      if (kept(id)) return [id];
+      if (memo[id]) return memo[id];
+      if (seen[id]) return [];
+      seen[id] = 1;
+      var out = [];
+      next(id).forEach(function (t2) { resolve(t2, seen).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
+      memo[id] = out;
+      return out;
+    }
+    function targets(list) {
+      var out = [];
+      list.forEach(function (t2) { resolve(t2, {}).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
+      return out;
+    }
+    var c = clone(s);
+    c.clusters = s.clusters.filter(function (k) { return keepK[k.id]; }).map(function (k) { var x = clone(k); x.leadsTo = targets(k.leadsTo); return x; });
+    c.outcomes = s.outcomes.filter(function (o) { return show[o.id]; }).map(function (o) {
+      var x = clone(o);
+      if (inCluster(s, o)) x.leadsTo = []; else x.leadsTo = targets(o.leadsTo);
+      return x;
+    });
+    c.interventions = [];
+    syncLinks(c);
+    return c;
+  }
+  // Will the client diagram print on one A4 landscape page at a readable
+  // size? The diagram's body text is 12 px at full size.
+  function clientFit(s) {
+    var R = CONFIG.rec, lay = layoutMap(clientMapState(s));
+    var scale = Math.min(R.fitW / lay.width, R.fitH / lay.height);
+    var pt = Math.round(12 * scale * 0.75 * 10) / 10;
+    return { width: lay.width, height: lay.height, scale: scale, pt: pt, ok: pt >= R.minPt };
+  }
+
+  // The plain-language check: the jargon words found in a text. Longer
+  // phrases are matched first and blanked out, so "backwards mapping" is not
+  // also reported as "backwards map". Upper-case entries (LTO, ToC) match
+  // their case exactly.
+  function jargonFound(text) {
+    var t = ' ' + String(text || '') + ' ', out = [];
+    CONFIG.jargon.slice().sort(function (a, b) { return b.word.length - a.word.length; }).forEach(function (j) {
+      var exact = /[A-Z]/.test(j.word.replace(/^./, ''));
+      var re = new RegExp('([^A-Za-zÀ-ÿ])' + reEscape(j.word) + '(s|es)?(?=[^A-Za-zÀ-ÿ])', exact ? 'g' : 'gi');
+      if (re.test(t)) { out.push(j); t = t.replace(re, '$1 '); }
+    });
+    return CONFIG.jargon.filter(function (j) { return out.indexOf(j) !== -1; });
+  }
+
+  // ==========================================================================
   // Week 10: diagram layout. Deterministic and independent of screen width
   // (the diagram scrolls inside its own box). Each outcome sits one row below
   // the highest outcome it leads to, so rows read upwards ([TC] p. 4); the
@@ -2978,15 +3337,21 @@
       return '<tspan x="' + x + '" dy="' + (i ? DG.lineH : 0) + '">' + esc(l) + '</tspan>';
     }).join('') + '</text>';
   }
+  var dgSeq = 0;
   function diagramSvg(s, opts) {
     opts = opts || {};
-    var lay = layoutMap(s), live = !!opts.interactive, adj = graph(s), h = '';
+    // opts.client: the one-page client diagram (no numbers, tags, idea
+    // markers or "unfinished" styling).
+    var lay = layoutMap(s), live = !!opts.interactive, cl = !!opts.client, adj = graph(s), h = '';
+    // Each diagram has its own arrowhead id: a copy hidden in print would
+    // otherwise take the arrowheads with it.
+    var mid = 'dg-head' + (live ? '' : '-p') + (cl ? '-c' : '') + '-' + (++dgSeq);
     function btn(action, arg, label) {
       return live ? ' tabindex="0" role="button" data-action="' + action + '" data-arg="' + esc(arg) + '" aria-label="' + esc(label) + '"' : '';
     }
     h += '<svg class="dg" viewBox="0 0 ' + lay.width + ' ' + lay.height + '" width="' + lay.width + '" height="' + lay.height + '"' +
-      ' role="' + (live ? 'group' : 'img') + '" aria-label="Outcomes framework: ' + plural(s.outcomes.length, 'outcome') + ', ' + plural(s.links.length, 'arrow') + '">' +
-      '<defs><marker id="dg-head' + (live ? '' : '-p') + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+      ' role="' + (live ? 'group' : 'img') + '" aria-label="' + (cl ? 'Client diagram: ' : 'Outcomes framework: ') + plural(s.outcomes.length, 'outcome') + ', ' + plural(s.links.length, 'arrow') + '">' +
+      '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
       '<path d="M0,0 L10,5 L0,10 z" fill="#2A1F18"/></marker></defs>';
     // Accountability ceiling.
     h += '<line class="dg-ceiling" x1="' + DG.margin / 2 + '" x2="' + (lay.width - DG.margin / 2) + '" y1="' + lay.ceilingY + '" y2="' + lay.ceilingY + '"/>' +
@@ -3002,21 +3367,22 @@
         return;
       }
       if (n.kind === 'cluster') {
-        var k = clusterById(s, n.id), kNo = s.clusters.indexOf(k) + 1, kOk = reaches(adj, k.id, LTO_ID);
+        var k = clusterById(s, n.id), kNo = s.clusters.indexOf(k) + 1, kOk = cl || reaches(adj, k.id, LTO_ID);
         h += '<g class="dg-node dg-cluster' + (kOk ? '' : ' dg-loose') + '"' + btn('dg-open', n.id, 'Cluster ' + kNo + ': ' + (k.label || 'no label') + ', ' + plural(n.members.length, 'outcome') + (kOk ? '' : ', not yet connected')) + '>' +
           '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '"/>' +
           '<text class="dg-head" x="' + (n.x + DG.pad) + '" y="' + (n.y + 15) + '">' + esc(('Cluster ' + kNo + ' · ' + (k.label || '')).toUpperCase().slice(0, Math.max(24, Math.floor(n.w / 6.5)))) + '</text></g>';
         return;
       }
-      var o = outcomeById(s, n.id), no = s.outcomes.indexOf(o) + 1, ok = reaches(adj, o.id, LTO_ID);
+      var o = outcomeById(s, n.id), no = s.outcomes.indexOf(o) + 1, ok = cl || reaches(adj, o.id, LTO_ID);
       var col = pathwayColour(s, o.pathway), lv = CONFIG.outcomeLevels.filter(function (x) { return x.id === o.level; })[0];
-      var head = short((no + ' · ' + (lv ? lv.label : '?') + (o.pathway ? ' · ' + o.pathway : '')).toUpperCase(), 26);
+      var head = short((cl ? (o.pathway || '') : no + ' · ' + (lv ? lv.label : '?') + (o.pathway ? ' · ' + o.pathway : '')).toUpperCase(), 26);
       h += '<g class="dg-node dg-outcome' + (ok ? '' : ' dg-loose') + '"' + btn('dg-open', n.id, 'Outcome ' + no + ': ' + (o.text || 'no text yet') + (o.pathway ? ', pathway ' + o.pathway : '') + (ok ? '' : ', not yet connected to the long-term outcome')) + '>' +
         '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '"/>' +
         '<rect class="dg-accent" x="' + n.x + '" y="' + n.y + '" width="6" height="' + n.h + '" style="fill:' + col + '"/>' +
         '<text class="dg-head" x="' + (n.x + DG.pad + 2) + '" y="' + (n.y + DG.pad + 9) + '">' + esc(head) + '</text>' +
         svgText(n.lines, n.x + DG.pad + 2, n.y + DG.pad + DG.headH + 10, 'dg-txt');
       var py = n.y + n.h - DG.pad - 8;
+      if (cl) { h += '</g>'; return; }
       o.characteristics.forEach(function (cid, j) { h += '<rect class="dg-pip" x="' + (n.x + DG.pad + 2 + j * 11) + '" y="' + py + '" width="8" height="8" style="fill:' + charHex(cid) + '"/>'; });
       var lens = o.lenses.map(lensShort).filter(Boolean).join(' ');
       if (lens) h += '<text class="dg-lens" x="' + (n.x + n.w - DG.pad) + '" y="' + (py + 8) + '" text-anchor="end">' + esc(lens) + '</text>';
@@ -3029,14 +3395,14 @@
       // Gold and orange are darkened on arrows, for contrast on white.
       var src = outcomeById(s, e.from), col = src ? pathwayColour(s, src.pathway) : '#2A1F18';
       col = { '#D4A020': '#7A5800', '#CC6830': '#9A4A1A', '#C85218': '#9A4A1A' }[col] || col;
-      h += '<g class="dg-arrow' + (e.rationale ? '' : ' dg-norat') + '"' + btn('dg-open', e.id, 'Arrow ' + no + ': ' + nodeName(s, e.from) + ' leads to ' + nodeName(s, e.to) + (e.rationale ? '' : ', rationale missing')) + '>' +
+      h += '<g class="dg-arrow' + (e.rationale || cl ? '' : ' dg-norat') + '"' + btn('dg-open', e.id, 'Arrow ' + no + ': ' + nodeName(s, e.from) + ' leads to ' + nodeName(s, e.to) + (e.rationale ? '' : ', rationale missing')) + '>' +
         '<path class="dg-hit" d="' + d + '"/>' +
-        '<path class="dg-line" d="' + d + '" style="stroke:' + col + '" marker-end="url(#dg-head' + (live ? '' : '-p') + ')"/>' +
-        '<rect class="dg-badge" x="' + (e.x1 - 9) + '" y="' + (e.y1 - 22) + '" width="18" height="15"/>' +
-        '<text class="dg-badge-t" x="' + e.x1 + '" y="' + (e.y1 - 11) + '" text-anchor="middle">' + no + '</text></g>';
+        '<path class="dg-line" d="' + d + '" style="stroke:' + col + '" marker-end="url(#' + mid + ')"/>' +
+        (cl ? '' : '<rect class="dg-badge" x="' + (e.x1 - 9) + '" y="' + (e.y1 - 22) + '" width="18" height="15"/>' +
+        '<text class="dg-badge-t" x="' + e.x1 + '" y="' + (e.y1 - 11) + '" text-anchor="middle">' + no + '</text>') + '</g>';
     });
     // Idea markers on their arrows (week 11); ideas in the intervention are green.
-    markerLayout(s, lay).forEach(function (m) {
+    (cl ? [] : markerLayout(s, lay)).forEach(function (m) {
       var iv = interventionById(s, m.ivId);
       h += '<g class="dg-marker' + (iv.inDesign ? ' in' : '') + '"' + btn('dg-open', m.ivId, 'Idea ' + m.no + ': ' + (short(iv.what, 80) || 'not written yet') +
         (iv.inDesign ? ', in your intervention' : '') + ', on arrow ' + arrowNo(s, m.linkId)) + '>' +
@@ -3233,6 +3599,18 @@
     };
   }
 
+  // Week 13: the recommendation, as text.
+  function recFilled(s) { return CONFIG.rec.slots.some(function (sl) { return !!recSlot(s, sl.id); }); }
+  function recText(s) {
+    var n = s.narrative, f = factById(s.recommendation.factId), out = ['Recommendation: ' + recSentence(s)];
+    if (f) out.push('The Bodø fact: ' + f.text + ' (' + f.source + ')');
+    out.push('Executive summary' + (n.draftedBy ? ' (drafted by ' + n.draftedBy + (n.reviewed ? ', reviewed by the group' : '') + ')' : '') + ':');
+    out.push('  ' + dash(n.execSummary));
+    s.valuesCheck.forEach(function (v, i) { out.push('Client value ' + (i + 1) + ': ' + dash(v.value) + (String(v.slide).trim() ? ' (slide ' + v.slide + ')' : '') + '. Speaks to it: ' + dash(v.speaksTo)); });
+    out.push('If this were London: ' + dash(n.swapTest));
+    return out;
+  }
+
   var OUTPUT_SECTIONS = [
     { id: 'group', week: 9, title: 'Group and roles', colour: '#5C3A96',
       has: function () { return true; },
@@ -3390,6 +3768,17 @@
           }).join('') + '</tbody></table>' : '<div class="rep-item">—</div>');
         return h;
       } },
+    { id: 'recommendation', week: 13, title: 'The recommendation (screens 12 and 13)', colour: '#7A5828',
+      has: function (s) { return recFilled(s) || !!cleanText(s.narrative.execSummary); },
+      text: function (s) { return recText(s); },
+      html: function (s) {
+        var n = s.narrative, f = factById(s.recommendation.factId);
+        return '<div class="rep-item"><div class="k">Recommendation</div><div><b>' + esc(recSentence(s)) + '</b></div></div>' +
+          (f ? repItem('The Bodø fact', f.text + ' (' + f.source + ')') : '') +
+          repItem('Executive summary' + (n.draftedBy ? ', drafted by ' + n.draftedBy : '') + (n.reviewed ? ', reviewed by the group' : ''), n.execSummary) +
+          s.valuesCheck.map(function (v, i) { return repItem('Client value ' + (i + 1) + ': ' + dash(v.value) + (String(v.slide).trim() ? ' (slide ' + v.slide + ')' : ''), v.speaksTo); }).join('') +
+          repItem('If this were London', n.swapTest);
+      } },
     { id: 'fof', week: 9, title: 'Find out first', colour: '#7A5828',
       has: function (s) { return s.findOutFirst.length > 0; },
       text: function (s) { return s.findOutFirst.map(function (f) { return '- ' + dash(f.text) + ' [' + CONFIG.fofSources[f.source] + ']'; }); },
@@ -3462,8 +3851,179 @@
           return { eyebrow: 'Sign it is working · S' + (s.indicators.indexOf(x) + 1) + ' · Week 12', colour: '#D4A020', text: signSentence(x),
             details: ['Shows: ' + short(dash(signBox(s, x)), 140), 'Counted by: ' + dash(x.dataSource), 'Today: ' + signToday(x)], foot: foot };
         }));
+      } },
+    // The recommendation: the first sentence on the card, the rest beneath.
+    { id: 'recommendation', title: 'Recommendation card',
+      ready: function (s) { return recFilled(s); },
+      cards: function (s) {
+        var parts = recSentence(s).replace(/\. (We recommend this because |It will work if |The club will know it is working when )/g, '.\n$1').split('\n');
+        return [{
+          eyebrow: 'Our recommendation · Week 13',
+          colour: '#7A5828',
+          text: parts[0],
+          details: parts.slice(1).map(function (p2) { return short(p2, 230); }),
+          foot: dash(s.group.name) + ' · ' + members(s).join(', ')
+        }];
       } }
   ];
+
+  // ==========================================================================
+  // Week 13: the recommendation pack (toc_buildplan.md §8). Sections in
+  // CONFIG.packSections order; the appendix reuses the report sections.
+  // ==========================================================================
+  function sectionById(id) { return OUTPUT_SECTIONS.filter(function (x) { return x.id === id; })[0]; }
+  function packTitle(id) { var p = CONFIG.packSections.filter(function (x) { return x.id === id; })[0]; return p ? p.title : id; }
+  function clientLinkRows(s) {
+    var c = clientMapState(s);
+    return c.links.map(function (l) {
+      var orig = s.links.filter(function (x) { return x.from === l.from && x.to === l.to; })[0];
+      return { from: nodeText(c, l.from), to: nodeText(c, l.to), rationale: orig ? cleanText(orig.rationale) : CONFIG.rec.bridged };
+    });
+  }
+  function assumptionNote(s, w) {
+    var a = assumptionById(s, w.assumptionId);
+    if (!a) return '';
+    var ev = a.evidenceIds.map(function (id) { return evidenceById(s, id); }).filter(Boolean);
+    return ev.map(function (e) {
+      var r = ratingsText(e), v = verdictLabel(e.bodoVerdict);
+      return 'E' + (s.evidence.indexOf(e) + 1) + ' ' + short(cleanText(e.summary), 80) + (r !== 'Not rated' ? '; ' + r : '') + (v ? '; Bodø: ' + v : '');
+    }).join(' · ');
+  }
+  // Each pack section: { id, html(s), text(s) }.
+  var PACK = {
+    summary: {
+      html: function (s) {
+        var n = s.narrative;
+        return '<p class="pack-rec">' + esc(recSentence(s)) + '</p>' + cleanText(n.execSummary).split(/\n+/).filter(Boolean).map(function (p2) { return '<p>' + esc(p2) + '</p>'; }).join('') +
+          '<p class="quiet">' + esc(n.draftedBy ? 'Drafted by ' + n.draftedBy + (n.reviewed ? ' and reviewed by the group.' : '.') : '') + '</p>';
+      },
+      text: function (s) { var n = s.narrative; return [recSentence(s), '', dash(String(n.execSummary || '').trim()), n.draftedBy ? 'Drafted by ' + n.draftedBy + (n.reviewed ? ' and reviewed by the group.' : '.') : '']; }
+    },
+    why: {
+      html: function (s) {
+        var p2 = s.problem, f = factById(s.recommendation.factId);
+        return repItem('The problem', p2.statement) + repItem('Decline claims', p2.claims.map(claimLabel).join(', ')) +
+          repItem('Where / for whom', dash(p2.where) + ' / ' + dash(p2.forWhom)) + (f ? repItem('The Bodø fact', f.text + ' (' + f.source + ')') : '');
+      },
+      text: function (s) {
+        var p2 = s.problem, f = factById(s.recommendation.factId);
+        return ['The problem: ' + dash(p2.statement), 'Decline claims: ' + dash(p2.claims.map(claimLabel).join(', ')), 'Where: ' + dash(p2.where) + '. For whom: ' + dash(p2.forWhom)]
+          .concat(f ? ['The Bodø fact: ' + f.text + ' (' + f.source + ')'] : []);
+      }
+    },
+    'for': {
+      html: function (s) {
+        var l = s.lto;
+        return '<div class="rep-item"><div class="k">Long-term outcome</div><div style="font-size:11pt;font-weight:700">' + esc(dash(l.text)) + '</div></div>' +
+          l.definitions.map(function (d) { return repItem('What we mean by ' + dash(d.term), d.meaning); }).join('') +
+          repItem('The ultimate goal, above the accountability ceiling', l.ceiling.ultimateGoal) +
+          repItem('The client\u2019s ambition (' + dash(s.clientTheory.ambition) + '): ' + dash(ceilingLabel(l.ceiling.ambitionPosition)), l.ceiling.reason);
+      },
+      text: function (s) {
+        var l = s.lto;
+        return ['Long-term outcome: ' + dash(l.text)].concat(l.definitions.map(function (d) { return 'What we mean by ' + dash(d.term) + ': ' + dash(d.meaning); }))
+          .concat(['Ultimate goal, above the accountability ceiling: ' + dash(l.ceiling.ultimateGoal),
+            'The client\u2019s ambition (' + dash(s.clientTheory.ambition) + '): ' + dash(ceilingLabel(l.ceiling.ambitionPosition)) + '. Because: ' + dash(l.ceiling.reason)]);
+      }
+    },
+    whose: {
+      html: function (s) { return repItem('Whose community does the client mean?', s.clientTheory.whoseCommunity); },
+      text: function (s) { return [dash(s.clientTheory.whoseCommunity)]; }
+    },
+    how: {
+      html: function (s) {
+        var rows = clientLinkRows(s);
+        return '<div class="rep-diagram">' + diagramSvg(clientMapState(s), { client: true }) + '</div>' +
+          (rows.length ? '<table class="rep-table"><thead><tr><th>This</th><th>leads to</th><th>because</th></tr></thead><tbody>' + rows.map(function (r) {
+            return '<tr><td>' + esc(r.from) + '</td><td>' + esc(r.to) + '</td><td>' + esc(dash(r.rationale)) + '</td></tr>';
+          }).join('') + '</tbody></table>' : '');
+      },
+      text: function (s) { return clientLinkRows(s).map(function (r) { return '- ' + r.from + ' leads to ' + r.to + (r.rationale ? ', because ' + lowerFirst(r.rationale) : ''); }); }
+    },
+    build: {
+      html: function (s) {
+        var t2 = testedIdeas(s).filter(function (iv) { return !iv.inDesign; });
+        return sectionById('intervention').html(s) + sectionById('plan').html(s).split('<h3 class="rep-sub">What could go wrong</h3>')[0] +
+          (t2.length ? '<h3 class="rep-sub">Ideas we dropped</h3>' + t2.map(function (iv) { return repItem('I' + ideaNo(s, iv) + '. ' + ideaSentence(iv), 'Dropped because: ' + dash(iv.whyNot)); }).join('') : '');
+      },
+      text: function (s) {
+        var t2 = testedIdeas(s).filter(function (iv) { return !iv.inDesign; });
+        return interventionText(s).concat(planText(s).slice(0, planText(s).indexOf('What could go wrong:')))
+          .concat(t2.length ? ['Ideas we dropped:'].concat(t2.map(function (iv) { return '  I' + ideaNo(s, iv) + '. ' + ideaSentence(iv) + ' Dropped because: ' + dash(iv.whyNot); })) : []);
+      }
+    },
+    'true': {
+      html: function (s) {
+        return '<h3 class="rep-sub">It will work if</h3>' + (s.workIf.length ? s.workIf.map(function (w, i) {
+          var note = assumptionNote(s, w);
+          return repItem((i + 1) + '. Check before opening: ' + dash(w.check), dash(w.text) + workIfFrom(s, w) + (note ? '. Evidence: ' + note : ''));
+        }).join('') : '<div class="rep-item">—</div>') + '<h3 class="rep-sub">What could go wrong</h3>' +
+          (s.risks.length ? '<table class="rep-table"><thead><tr><th>What could go wrong</th><th>What the club would do</th></tr></thead><tbody>' +
+            s.risks.map(function (r, i) { return '<tr><td>R' + (i + 1) + '. ' + esc(dash(r.text)) + '</td><td>' + esc(dash(r.mitigation)) + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="rep-item">—</div>');
+      },
+      text: function (s) {
+        var out = ['It will work if:'];
+        s.workIf.forEach(function (w, i) { var note = assumptionNote(s, w); out.push('  ' + (i + 1) + '. ' + dash(w.text) + workIfFrom(s, w) + '. Check before opening: ' + dash(w.check) + (note ? '. Evidence: ' + note : '')); });
+        if (!s.workIf.length) out.push('  —');
+        return out.concat(planText(s).slice(planText(s).indexOf('What could go wrong:')));
+      }
+    },
+    know: {
+      html: function (s) { return sectionById('willwork').html(s).split('<h3 class="rep-sub">Signs it is working</h3>')[1] || ''; },
+      text: function (s) { return willWorkText(s).slice(willWorkText(s).indexOf('Signs it is working:') + 1); }
+    },
+    fof: {
+      html: function (s) { return s.findOutFirst.length ? sectionById('fof').html(s) : '<div class="rep-item">—</div>'; },
+      text: function (s) { return s.findOutFirst.length ? sectionById('fof').text(s) : ['—']; }
+    },
+    avoid: {
+      html: function (s) {
+        var t2 = testedIdeas(s);
+        return t2.length ? t2.map(function (iv) { return repItem('I' + ideaNo(s, iv) + ' could put at risk: ' + dash(charRiskLabel(iv.charAtRisk)), 'Stronger if: ' + dash(iv.fix)); }).join('') : '<div class="rep-item">—</div>';
+      },
+      text: function (s) {
+        var t2 = testedIdeas(s);
+        return t2.length ? t2.map(function (iv) { return '- I' + ideaNo(s, iv) + ' could put at risk: ' + dash(charRiskLabel(iv.charAtRisk)) + '. Stronger if: ' + dash(iv.fix); }) : ['—'];
+      }
+    },
+    values: {
+      html: function (s) {
+        return s.valuesCheck.map(function (v) { return repItem(dash(v.value) + (String(v.slide).trim() ? ' (client brief, slide ' + v.slide + ')' : ''), v.speaksTo); }).join('') +
+          repItem('If this were London', s.narrative.swapTest);
+      },
+      text: function (s) {
+        return s.valuesCheck.map(function (v) { return '- ' + dash(v.value) + (String(v.slide).trim() ? ' (client brief, slide ' + v.slide + ')' : '') + ': ' + dash(v.speaksTo); })
+          .concat(['If this were London: ' + dash(s.narrative.swapTest)]);
+      }
+    },
+    appendix: {
+      ids: ['map', 'client', 'stakeholders', 'register', 'revisions'],
+      html: function (s) {
+        return this.ids.map(function (id) { var sec = sectionById(id); return sec.has(s) ? '<h3 class="rep-sub">' + esc(sec.title) + '</h3>' + sec.html(s) : ''; }).join('');
+      },
+      text: function (s) {
+        var out = [];
+        this.ids.forEach(function (id) { var sec = sectionById(id); if (sec.has(s)) out = out.concat([sec.title + ':']).concat(sec.text(s)); });
+        return out;
+      }
+    }
+  };
+  function buildPackHtml(s) {
+    return '<div class="pack"><h2 class="pack-title">Recommendation to FK Bodø/Glimt</h2><p class="quiet">' + esc(dash(s.group.name)) + ' · ' + esc(members(s).join(', ')) + '</p>' +
+      CONFIG.packSections.map(function (p2, i) {
+        return '<section class="rep-section' + (p2.id === 'appendix' ? ' pack-appendix' : '') + '" style="--rep-colour:' + CONFIG.pathwayColours[i % CONFIG.pathwayColours.length] + '"><h2>' +
+          (i + 1) + '. ' + esc(p2.title) + '</h2>' + PACK[p2.id].html(s) + '</section>';
+      }).join('') + '</div>';
+  }
+  function buildPackText(s) {
+    var out = ['RECOMMENDATION TO FK BODØ/GLIMT', dash(s.group.name) + ' · ' + members(s).join(', '), ''];
+    CONFIG.packSections.forEach(function (p2, i) {
+      out.push((i + 1) + '. ' + p2.title.toUpperCase());
+      out = out.concat(PACK[p2.id].text(s));
+      out.push('');
+    });
+    return out.join('\n');
+  }
 
   function buildReportHtml(s) {
     return OUTPUT_SECTIONS.filter(function (sec) { return sec.has(s); }).map(function (sec) {
@@ -3511,6 +4071,7 @@
   // Returns true if Find out first changed, so the side panel can follow.
   function save() {
     var changed = normalisePlan(state);
+    normaliseRec(state);
     try { window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch (e) { /* storage unavailable: work continues unsaved */ }
     return changed;
   }
@@ -3530,12 +4091,25 @@
     return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' +
       (opts.hint ? '<p class="quiet" id="' + id + '-hint">' + esc(opts.hint) + '</p>' : '') +
       '<textarea id="' + id + '" data-f="' + esc(path) + '" data-min="' + min + '" data-label="' + esc(opts.logLabel || label) + '"' +
-      (opts.short ? ' class="short"' : '') + (opts.lint ? ' data-lint="' + opts.lint + '"' : '') + (opts.readonly ? ' readonly' : '') +
+      (opts.short ? ' class="short"' : opts.tall ? ' class="tall"' : '') + (opts.lint ? ' data-lint="' + opts.lint + '"' : '') + (opts.readonly ? ' readonly' : '') +
       ' aria-describedby="' + id + '-wc' + (opts.hint ? ' ' + id + '-hint' : '') + '">' + esc(value) + '</textarea>' +
       '<div class="word-count ' + (wordCheck(value, min).ok ? 'ok' : 'bad') + '" id="' + id + '-wc" aria-live="polite">' + wordLabel(value, min) + '</div>' +
-      (opts.lint ? '<div class="warn" id="' + id + '-warn" aria-live="polite">' + (opts.lint === 'outcome' ? outcomeLintHtml(value) : lintHtml(value)) + '</div>' : '') +
+      (opts.lint ? '<div class="warn" id="' + id + '-warn" aria-live="polite">' + lintFor(opts.lint, value) + '</div>' : '') +
       '</div>';
   }
+  // The warning under a field, by kind (data-lint).
+  function lintFor(kind, v) {
+    if (kind === 'outcome') return outcomeLintHtml(v);
+    if (kind === 'jargon') return jargonHtml(v);
+    if (kind === 'maybe') return maybeHtml(v);
+    return lintHtml(v);
+  }
+  function jargonHtml(v) {
+    var out = jargonFound(v).map(function (j) { return '\u201C' + j.word + '\u201D may be jargon to the client: try \u201C' + j.plain + '\u201D.'; });
+    if (wordCount(v) > CONFIG.execSummaryMax) out.unshift(CONFIG.rec.tooLong.replace('{max}', CONFIG.execSummaryMax));
+    return out.length ? '<ul>' + out.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function maybeHtml(v) { return cleanText(v) && !saysMayBe(v) ? esc(CONFIG.rec.maybe) : ''; }
   function lintHtml(v) {
     var w = lintWarnings(ltoLint(v));
     return w.length ? '<ul>' + w.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
@@ -3564,9 +4138,10 @@
   }
   function screenGate(no) {
     var next = no + 1, label = SCREEN[next] ? 'Next: ' + SCREEN[next].title : 'Done';
-    // Week 12's two screens do not wait for each other.
-    var always = !!(SCREEN[no].plan && SCREEN[next] && SCREEN[next].plan);
-    return gateHtml('gate-' + no, screenChecks(state, no), { action: 'next', arg: String(next), label: label, always: always });
+    // Week 12's two screens do not wait for each other; nor do week 13's.
+    var always = !!(SCREEN[next] && ((SCREEN[no].plan && SCREEN[next].plan) || (SCREEN[no].rec && SCREEN[next].rec)));
+    var button = SCREEN[next] && SCREEN[next].built ? { action: 'next', arg: String(next), label: label, always: always } : null;
+    return gateHtml('gate-' + no, screenChecks(state, no), button);
   }
 
   function panelStyle(sc) { return '--panel-colour:' + sc.colour + ';--panel-ink:' + textColour(sc.colour) + ';--banner-ink:' + inkFor(sc.colour); }
@@ -3580,7 +4155,7 @@
         var locked = sc.design && designLocked(state), done = sc.built && !locked && gateResult(screenChecks(state, sc.no)).ok;
         h += '<button type="button" class="rail-btn' + (sc.built ? '' : ' later') + (locked ? ' locked' : '') + (done ? ' done' : '') + '" data-action="goto" data-arg="' + sc.no + '"' +
           ' style="--rail-colour:' + sc.colour + ';--rail-ink:' + inkFor(sc.colour) + '"' + (on ? ' aria-current="page"' : '') + (en ? '' : ' disabled') +
-          ' title="' + esc(sc.title) + '" aria-label="Screen ' + sc.no + ': ' + esc(sc.title) + (sc.built ? (locked ? ', locked until the map has arrows' : done ? ', complete' : '') : ', arrives in week ' + sc.week) + '">' +
+          ' title="' + esc(sc.title) + '" aria-label="Screen ' + sc.no + ': ' + esc(sc.title) + (sc.built ? (locked ? ', locked until the map has arrows' : done ? ', complete' : '') : ', arrives in week ' + (sc.arrives || sc.week)) + '">' +
           (sc.built ? '<span class="pip" aria-hidden="true"></span>' : '') + sc.no + '</button>';
       });
       h += '</div>';
@@ -4390,6 +4965,94 @@
     return h;
   }
 
+
+  // ── Screen 12: the recommendation ──
+  function recSentenceHtml() {
+    return esc(CONFIG.rec.sentence).replace(/\{(\w+)\}/g, function (m, k) {
+      var v = cleanText(recSlot(state, k)), d = recSlotDef(k);
+      return v ? '<b>' + esc(v) + '</b>' : '<span class="slot-empty">[' + esc(d ? d.blank : k) + ']</span>';
+    });
+  }
+  function clientDiagramHtml() {
+    return '<div class="dg-wrap" id="dg-client">' + diagramSvg(clientMapState(state), { client: true }) + '</div>';
+  }
+  function renderRec(sc) {
+    var R = CONFIG.rec, h = screenHead(sc, R.lead), shown = clientIds(state), fit = clientFit(state);
+    h += '<section class="panel" style="' + panelStyle(sc) + '"><p class="eyebrow panel-eyebrow">1 · The recommendation in one sentence</p><p>' + esc(R.sentenceLead) + '</p>' +
+      '<div class="iv-sentence rec-sentence" id="rec-sentence" aria-live="polite">' + recSentenceHtml() + '</div>';
+    // The five gaps of the intervention side by side; the longer gaps full width.
+    function slotField(sl) {
+      return wcText('rec-' + sl.id, sl.label, 'recommendation.slots.' + sl.id, recSlot(state, sl.id), CONFIG.words[sl.words],
+        { short: true, hint: 'From ' + sl.from + '.', logLabel: 'Recommendation sentence', lint: sl.id === 'because' ? 'maybe' : '' });
+    }
+    h += '<div class="two-col">' + R.slots.slice(0, 5).map(slotField).join('') + '</div>' + R.slots.slice(5).map(slotField).join('');
+    h += selectHtml('rec-fact', R.factLabel, ' data-f="recommendation.factId" data-label="Recommendation sentence"', CONFIG.facts.map(function (f) {
+      return { value: f.id, label: f.title + ' (' + CONFIG.scopeLabels[f.scope] + ')' };
+    }), state.recommendation.factId, R.factNone);
+    var f = factById(state.recommendation.factId);
+    if (f) h += '<p class="quiet">' + esc(f.text) + ' Source: ' + esc(f.source) + '.</p>';
+    h += '<div class="actions"><button type="button" class="btn btn-ghost" data-action="rec-refill">' + esc(R.refill) + '</button></div></section>';
+    h += '<section class="panel" style="--panel-colour:var(--char-1)"><p class="eyebrow panel-eyebrow">2 · The client diagram</p><p>' + esc(R.diagramLead) + '</p>' +
+      guide('Two versions', quote(R.versions, R.versionsRef) + '<p style="margin-top:0.4rem">' + quote(R.remove, R.removeRef) + '</p>');
+    if (state.outcomes.length) {
+      h += '<fieldset><legend>' + esc(R.pickLegend) + ' (' + shown.length + ' of ' + state.outcomes.length + ')</legend><div class="choices">' + state.outcomes.map(function (o) {
+        return chip({ id: 'cd-' + o.id, value: o.id, checked: shown.indexOf(o.id) !== -1, colour: pathwayColour(state, o.pathway), cls: ' block',
+          label: '<b>' + esc(nodeName(state, o.id)) + '</b>&nbsp;' + esc(short(o.text, 90)), attrs: ' data-client="' + o.id + '"' });
+      }).join('') + '</div></fieldset>';
+      if (state.diagrams.chosen) h += '<div class="actions"><button type="button" class="btn btn-ghost btn-small" data-action="cd-all">' + esc(R.showAll) + '</button></div>';
+    } else h += '<p class="warn">Your backwards map (screen 5) has no outcomes yet: the client diagram shows the long-term outcome alone.</p>';
+    h += '<p class="' + (fit.ok ? 'quiet' : 'warn') + '" id="cd-fit">' + esc((fit.ok ? R.fitOk : R.fitBad).replace('{pt}', fit.pt)) + '</p>';
+    h += clientDiagramHtml();
+    h += '<div class="actions"><button type="button" class="btn btn-accent" data-action="print-diagram" data-arg="client">Print the client diagram · A4</button>' +
+      '<button type="button" class="btn btn-ghost" data-action="print-diagram" data-arg="a4">Full diagram · A4</button>' +
+      '<button type="button" class="btn btn-ghost" data-action="print-diagram" data-arg="a3">Full diagram · A3</button></div></section>';
+    h += '<details class="drawer"><summary>' + esc(R.rolesSummary) + '</summary><div id="roles-panel" data-week="13">' + renderRoles(13) + '</div></details>';
+    h += screenGate(12);
+    return h;
+  }
+
+  // ── Screen 13: summary and pack ──
+  function glanceHtml() {
+    var s = state, rows = [
+      ['The problem', s.problem.statement], ['Long-term outcome', s.lto.text], ['Our intervention', designSentence(s)],
+      ['It will work if', s.workIf.map(function (w) { return cleanText(w.text); }).filter(Boolean).join('; ')],
+      ['Signs it is working', planCardRows(s).signs.map(signSentence).join(' ')],
+      ['Find out first', plural(s.findOutFirst.length, 'item')]
+    ];
+    return '<details class="drawer"><summary>' + esc(CONFIG.rec.glance) + '</summary><div>' + rows.map(function (r) {
+      return '<p><b>' + esc(r[0]) + ':</b> ' + esc(dash(r[1])) + '</p>';
+    }).join('') + '</div></details>';
+  }
+  function valueEditor(v, i) {
+    var R = CONFIG.rec, base = 'valuesCheck.' + i + '.', n = i + 1;
+    return '<div class="item plan-item" style="--item-colour:var(--char-4)"><div class="item-head"><span class="tag">V' + n + '</span><span class="grow"></span>' +
+      (state.valuesCheck.length > 1 ? '<button type="button" class="btn btn-danger btn-small" data-action="val-remove" data-arg="' + i + '" aria-label="Remove value ' + n + '">Remove</button>' : '') + '</div>' +
+      '<div class="two-col">' + wcText('val-v-' + i, 'V' + n + ': ' + R.valueLabel, base + 'value', v.value, CONFIG.words.value, { short: true, logLabel: 'The Bodø test' }) +
+      textInput('val-s-' + i, R.slideLabel, base + 'slide', v.slide, { slide: true, max: 3, logLabel: 'The Bodø test' }) + '</div>' +
+      wcText('val-t-' + i, R.speaksToLabel, base + 'speaksTo', v.speaksTo, CONFIG.words.speaksTo, { short: true, logLabel: 'The Bodø test' }) + '</div>';
+  }
+  function renderSummary(sc) {
+    var R = CONFIG.rec, n = state.narrative, list = members(state), h = screenHead(sc, R.lead2);
+    h += '<section class="panel" style="' + panelStyle(sc) + '"><p class="eyebrow panel-eyebrow">1 · The executive summary</p>' +
+      guide('Executive summary', quote(R.summary, R.summaryRef) + '<p style="margin-top:0.4rem">' + quote(R.pages, R.pagesRef) + '</p>') +
+      '<p style="margin-top:0.75rem">' + esc(R.summaryLead) + '</p><ul class="q-prompts">' + R.covers.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' + glanceHtml();
+    h += selectHtml('ns-by', R.draftedBy, ' data-f="narrative.draftedBy" data-label="Executive summary"', list.map(function (m) { return { value: m, label: m }; }), n.draftedBy, 'Choose a member…');
+    h += wcText('ns-text', 'Executive summary (plain English; aim for ' + CONFIG.execSummaryMax + ' words at most)', 'narrative.execSummary', n.execSummary, CONFIG.words.execSummary, { lint: 'jargon', logLabel: 'Executive summary', tall: true });
+    h += '<div class="choices">' + chip({ id: 'ns-rev', value: '1', checked: n.reviewed === true, colour: 'var(--correct)', cls: ' block', label: esc(R.reviewed), attrs: ' data-f="narrative.reviewed" data-label="Executive summary"' }) + '</div></section>';
+    h += '<section class="panel" style="--panel-colour:var(--char-4)"><p class="eyebrow panel-eyebrow">2 · The Bodø test</p><p>' + esc(R.bodoLead) + '</p><p>' + esc(R.valuesLead) + '</p>' +
+      '<p class="quiet">' + esc(CONFIG.text.briefNotice) + '</p>' + state.valuesCheck.map(valueEditor).join('') +
+      (state.valuesCheck.length < CONFIG.maxValues ? '<div class="actions"><button type="button" class="btn btn-accent" data-action="val-add">Add another value</button></div>' : '') +
+      wcText('ns-swap', R.swapLabel, 'narrative.swapTest', n.swapTest, CONFIG.words.swapTest, { short: true, hint: R.swapHint, logLabel: 'The Bodø test' }) + '</section>';
+    h += '<section class="panel" style="--panel-colour:var(--char-5)"><p class="eyebrow panel-eyebrow">3 · The recommendation pack</p><p>' + esc(R.packLead) + '</p><ol class="pack-list">' +
+      CONFIG.packSections.map(function (p2) { return '<li>' + esc(p2.title) + '</li>'; }).join('') + '</ol>' +
+      '<div class="actions"><button type="button" class="btn btn-accent" data-action="print-pack" data-arg="pack">Print the pack</button>' +
+      '<button type="button" class="btn btn-ghost" data-action="copy-pack">Copy the pack as text</button>' +
+      '<button type="button" class="btn btn-ghost" data-action="print-cards" data-arg="recommendation">Print the recommendation card</button></div></section>';
+    h += screenGate(13);
+    h += renderClose(13);
+    return h;
+  }
+
   // Open the editor of a diagram box or arrow.
   function openEditor(id) {
     if (id === LTO_ID || id === 'goal') { goto(3); refocus(id === 'goal' ? 'ce-goal' : 'lto-text'); return; }
@@ -4407,14 +5070,15 @@
     if (el.scrollIntoView) el.scrollIntoView({ block: 'center' });
     el.focus();
   }
-  function diagramPrintHtml() {
-    return '<section class="dg-print"><h2>Outcomes framework</h2><p class="quiet">' + esc(dash(state.group.name)) + ' · ' + esc(members(state).join(', ')) + ' · ' + nowIso().slice(0, 10) + '</p>' +
-      diagramSvg(state) + diagramLegend(state) + '</section>';
+  function diagramPrintHtml(client) {
+    var meta = '<p class="quiet">' + esc(dash(state.group.name)) + ' · ' + esc(members(state).join(', ')) + ' · ' + nowIso().slice(0, 10) + '</p>';
+    if (client) return '<section class="dg-print"><h2>How it works</h2>' + meta + diagramSvg(clientMapState(state), { client: true }) + '</section>';
+    return '<section class="dg-print"><h2>Outcomes framework</h2>' + meta + diagramSvg(state) + diagramLegend(state) + '</section>';
   }
 
   function renderLater(sc) {
     var h = screenHead(sc, sc.summary);
-    h += '<div class="later-box" style="' + panelStyle(sc) + '"><p class="big">Arrives in week ' + sc.week + '</p>' +
+    h += '<div class="later-box" style="' + panelStyle(sc) + '"><p class="big">Arrives in week ' + (sc.arrives || sc.week) + '</p>' +
       (sc.instructor ? '<p><b>Instructor screen.</b></p>' : '') +
       '<p>' + esc(CONFIG.text.laterLead) + '</p><ul class="plain refs">' +
       sc.reading.map(function (r) { return '<li><b>' + esc(CONFIG.readings[r.ref].label + ' ' + r.pages) + '</b> ' + esc(r.what) + '</li>'; }).join('') + '</ul></div>';
@@ -4422,7 +5086,7 @@
   }
 
   var RENDER = { 1: renderSetup, 2: renderClient, 3: renderProblem, 4: renderStakeholders, 5: renderMap, 6: renderEvidence,
-    7: renderIdeas, 8: renderTests, 9: renderIntervention, 10: renderPlan, 11: renderWillWork };
+    7: renderIdeas, 8: renderTests, 9: renderIntervention, 10: renderPlan, 11: renderWillWork, 12: renderRec, 13: renderSummary };
 
   function renderSide() {
     var sc = SCREEN[state.ui.screen], week = sc.week, sChk = state.selfChecks['week' + week], list = members(state);
@@ -4466,6 +5130,7 @@
   function render(focusMain) {
     var sc = SCREEN[state.ui.screen];
     if (sc.plan && ensurePlanRows(state, sc.no)) save();
+    if (sc.rec && ensureRecRows(state, sc.no)) save();
     renderRunSheet();
     renderRail();
     els.main.innerHTML = sc.built && RENDER[sc.no] ? RENDER[sc.no](sc) : renderLater(sc);
@@ -4483,6 +5148,9 @@
     }
     if (el && el.dataset.lint === 'outcome') {
       var ow = $(el.id + '-warn'); if (ow) ow.innerHTML = outcomeLintHtml(el.value);
+    }
+    if (el && (el.dataset.lint === 'jargon' || el.dataset.lint === 'maybe')) {
+      var jw = $(el.id + '-warn'); if (jw) jw.innerHTML = lintFor(el.dataset.lint, el.value);
     }
     if (el && el.dataset.lint === 'lto') {
       var warn = $(el.id + '-warn'); if (warn) warn.innerHTML = lintHtml(el.value);
@@ -4504,6 +5172,7 @@
     if (no === 5 || no === 7) refreshDiagram();
     if (no === 9) { var sen = $('iv-sentence'); if (sen) sen.innerHTML = sentenceHtml(); }
     if (no === 11) state.indicators.forEach(function (x) { var se = $('sg-sen-' + x.id); if (se) se.textContent = signSentence(x); });
+    if (no === 12) { var rs = $('rec-sentence'); if (rs) rs.innerHTML = recSentenceHtml(); }
     renderRail();
   }
 
@@ -4578,13 +5247,13 @@
   function preparePrint() {
     var meta = dash(state.group.name) + ' · ' + members(state).join(', ');
     $('tw-print-meta').textContent = meta;
-    var dia = printMode.indexOf('diagram-') === 0;
-    document.body.classList.toggle('print-cards', printMode !== 'report' && !dia);
+    var dia = printMode.indexOf('diagram-') === 0, pack = printMode === 'pack';
+    document.body.classList.toggle('print-cards', printMode !== 'report' && !dia && !pack);
     document.body.classList.toggle('print-diagram', dia);
     document.body.classList.toggle('print-a3', printMode === 'diagram-a3');
     $('page-size').textContent = dia ? '@page { size: ' + (printMode === 'diagram-a3' ? 'A3' : 'A4') + ' landscape; margin: 8mm; }' : '';
     $('print-area').innerHTML = printMode === 'report' ? buildReportHtml(state) + buildA6Html(readyCards(state)) :
-      dia ? diagramPrintHtml() : buildA6Html(readyCards(state, [printMode]));
+      pack ? buildPackHtml(state) : dia ? diagramPrintHtml(printMode === 'diagram-client') : buildA6Html(readyCards(state, [printMode]));
   }
   // The mode is reset after printing (afterprint), so a later beforeprint
   // keeps it while the print dialog is open.
@@ -4628,6 +5297,11 @@
         var nw = el.value && useAssumption(state, el.value);
         if (!nw) { el.value = ''; return; }
         logEdit(state, sNo, 'It will work if'); save(); render(); refocus('wi-check-' + nw.id); return;
+      }
+      // Week 13: a box on the client diagram.
+      if (el.dataset.client) {
+        setClientBox(state, el.dataset.client, el.checked);
+        logEdit(state, sNo, 'Client diagram'); save(); render(); refocus(el.id); return;
       }
       // Week 11: an idea's arrow, the ideas to test, the ideas in the intervention.
       if (el.dataset.ideaArrow) {
@@ -4729,7 +5403,7 @@
       if (!b || b.disabled) return;
       var act = b.dataset.action, arg = b.dataset.arg, sNo = state.ui.screen, log = function (c) { logEdit(state, sNo, c); };
       if (act === 'goto') goto(+arg);
-      else if (act === 'next') { if (gateResult(screenChecks(state, sNo)).ok || (SCREEN[sNo].plan && SCREEN[+arg] && SCREEN[+arg].plan)) goto(+arg); }
+      else if (act === 'next') { if (gateResult(screenChecks(state, sNo)).ok || (SCREEN[+arg] && ((SCREEN[sNo].plan && SCREEN[+arg].plan) || (SCREEN[sNo].rec && SCREEN[+arg].rec)))) goto(+arg); }
       else if (act === 'suggest-roles') {
         var w = +arg, list = members(state);
         state.roles['week' + w] = suggestRoles(list, w > 9 ? state.roles['week' + (w - 1)] : null);
@@ -4772,6 +5446,15 @@
       }
       else if (act === 'print-cards') { if (readyCards(state, [arg]).length) printNow(arg); else setStatus('Nothing to print yet: finish the screen first (see \u201CStill to do\u201D).'); }
       else if (act === 'print-diagram') printNow('diagram-' + arg);
+      else if (act === 'print-pack') printNow('pack');
+      else if (act === 'copy-pack') copyText(buildPackText(state));
+      else if (act === 'rec-refill') {
+        var nf = fillRecSlots(state); log('Recommendation sentence'); save(); render(); refocus('rec-what');
+        setStatus(nf ? plural(nf, 'gap') + ' filled from the workbench.' : 'No empty gap could be filled: the screen it comes from is empty too.');
+      }
+      else if (act === 'cd-all') { showAllClient(state); log('Client diagram'); save(); render(); }
+      else if (act === 'val-add') { addValue(state); log('The Bodø test'); save(); render(); refocus('val-v-' + (state.valuesCheck.length - 1)); }
+      else if (act === 'val-remove') { if (window.confirm('Remove this value?')) { removeValue(state, +arg); log('The Bodø test'); save(); render(); } }
       else if (act === 'dg-open') openEditor(arg);
       else if (act === 'oc-fold') {
         state.outcomes.forEach(function (o) { ocOpen[o.id] = arg === 'open'; });
@@ -5013,7 +5696,29 @@
     removeSign: removeSign,
     charsAtRisk: charsAtRisk,
     planText: planText,
-    willWorkText: willWorkText
+    willWorkText: willWorkText,
+    // week 13
+    lowerFirst: lowerFirst,
+    joinAnd: joinAnd,
+    recDefault: recDefault,
+    recSlot: recSlot,
+    recSentence: recSentence,
+    fillRecSlots: fillRecSlots,
+    ensureRecRows: ensureRecRows,
+    normaliseRec: normaliseRec,
+    saysMayBe: saysMayBe,
+    clientIds: clientIds,
+    setClientBox: setClientBox,
+    showAllClient: showAllClient,
+    clientMapState: clientMapState,
+    clientFit: clientFit,
+    jargonFound: jargonFound,
+    addValue: addValue,
+    removeValue: removeValue,
+    recText: recText,
+    buildPackHtml: buildPackHtml,
+    buildPackText: buildPackText,
+    PACK: PACK
   };
 
   if (document.getElementById('tw-app')) init();

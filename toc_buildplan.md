@@ -88,7 +88,7 @@ These principles change the earlier draft. Each is followed in the weekly design
 7. **Evidence quality uses the course's own criteria.** [GAF] Step 7 asks "What is the quality of this evidence and how reliable is it?" (p. 24). Rather than introduce a new hierarchy, the workbench rates key evidence on the four week 6 criteria from `week6b-adjudication-bench.html`: causal identification, scope conditions, observable implications and methodological quality. "Scope conditions" carries the week 7 Bodø verdict (travels, bends, breaks).
 8. **Indicators use [TC]'s four targets, in plain words.** Each headline sign that the intervention is working has [TC]'s four targets ("How many of who or what will reach what level by when?", p. 8), the box on the map it shows, how the club would count it, and today's number. With no access to residents, most of today's numbers are unknown and become "find out first" items, which turns the constraint into the club's first-year plan. (Simplified in week 12: two or three headline signs rather than [GAF] p. 39's full M&E framework for every outcome.)
 9. **Quality review runs throughout.** [TC] p. 9 frames quality review as "an ongoing process during the construction of your theory" and suggests inviting outside reviewers. Each week ends with a short self-check against plausible, doable and testable. An outside review by another group was planned for week 12 and dropped when week 12 was simplified (November 2026); the week 14 rehearsal is where groups hear each other's recommendations.
-10. **Two diagrams, one narrative.** [GAF] p. 32 recommends "multiple versions of your visualisation with different levels of detail for different users". Week 13 produces a full diagram (for the appendix and red team) and a one-page client diagram. The narrative is "one or two pages", led by a plain-English executive summary drafted by one member and reviewed by the group ([TC] p. 9).
+10. **Two diagrams, one summary.** [GAF] p. 32 recommends "multiple versions of your visualisation with different levels of details for different users". Week 13 produces a full diagram (for the appendix) and a one-page client diagram. [TC] p. 9 keeps narratives to "one or two pages" and asks someone to "draft an executive summary, in plain English", which the group then reviews. Week 13's one new piece of writing is that executive summary; the rest of the pack assembles itself from the workbench.
 11. **Proportionality.** [GAF] p. 5: the ToC should be proportionate to the intervention. The map has a soft cap (default 15 outcomes, configurable) with a warning, not a block.
 12. **Workshop practice.** [GAF] pp. 43–44 runs ToC development over several sessions, with facilitators and everyone heard. Groups rotate roles each week: Facilitator, Scribe (holds the device), Sceptic (challenges preconditions and assumptions), Evidence lead, and Timekeeper in groups of five. The workbench records who held which role.
 13. **Iteration is visible.** "A good TOC is an iterative process that develops alongside changes in context" ([GAF] p. 47). Every earlier screen stays editable. Changes made after a week's close go into a revision log, which appears in the appendix.
@@ -181,20 +181,22 @@ Simplified in November 2026, in the same way as week 11, and then audited for wh
 
 **Outcome:** the intervention broken into activities, each with when, who and what it needs; what could go wrong, with what the club would do; the two or three things that must be true, each with a check before opening; two or three signs it is working with their four targets; a longer "find out first" list (the first-year learning plan); the plan cards.
 
-### Week 13 — Diagram, narrative and recommendation
+### Week 13 — The recommendation
 
-**Pre-reading:** [TC] p. 9 (§8); [GAF] Step 10 (pp. 32–36).
+Simplified in November 2026 before it was built, in the same way as weeks 11 and 12. The first version had five tasks in 80 minutes (the sentence, two diagrams, a narrative of up to 900 words, a values check with costs, then printing and a class view), assumed a reading, opened with a reading check, and gated on every slot, a word cap and a one-page fit. Most of what it asked for was already in the workbench. Week 13 now has one job: say it to the client. The sentence fills itself in, the client diagram starts with every box, and the pack builds itself; the one new piece of writing is the executive summary ([TC] p. 9). Nothing locks: gaps show as "Still to do", the fit and the plain-language check are warnings, and short answers pass in the sentence. The values check is cut to one to three values (slide optional) and the week 7 swap test. The class view moves to week 14, the class synthesis.
+
+**Pre-reading:** none assumed. Optional: [TC] p. 9 (§8), half a page.
 
 | Time | Activity | Reading applied |
 |---|---|---|
-| 0–10 | Deck: two diagrams for two readers; what a narrative contains; the recommendation shape; the values check. | [GAF] p. 32; [TC] p. 9 |
-| 10–20 | **Recommendation sentence** in the §1 shape, built from fields already in the workbench. | §1 |
-| 20–35 | **Two diagrams.** The full diagram is generated. For the client diagram, the group picks the outcomes, the most important arrows and the ceiling to show on one page, and checks that it still reads without the narrative. | [GAF] p. 32 |
-| 35–65 | **Narrative**, at most two pages. One member drafts the plain-English executive summary; the group reviews it. The other sections assemble from the workbench. A plain-language check flags jargon. | [TC] p. 9 |
-| 65–75 | **Client-values check.** The group enters the client's stated values from the brief. For each: does the recommendation speak to it, and at what cost to any characteristic? What is specific to Bodø rather than copied (the week 7 swap test)? | §2 |
-| 75–90 | Print the pack; copy as text; class view on the projector to compare recommendations, ready for week 14. | |
+| 0–10 | Deck: today's three steps; the recommendation sentence; a diagram for the client; what an executive summary is. No reading check. | §1; [GAF] p. 32; [TC] p. 9 |
+| 10–25 | **The recommendation sentence** (screen 12). Rotate roles (optional). Every gap is filled in from the workbench (screens 2, 3, 9 and 11). Read it aloud; mend any gap that would puzzle the client; "because" should say "may be". Optionally name the week 7 fact behind "because". | §1 |
+| 25–40 | **The client diagram** (screen 12). Every box shows until the group unticks one; arrows join up across a hidden box; the long-term outcome and the ceiling always show. A note says whether it prints on one A4 page at a readable size. The full diagram stays in the appendix. | [GAF] p. 32 |
+| 40–75 | **The executive summary** (screen 13). One named member drafts it in plain English (at least 150 words, aim for 300 at most); the others check the draft against the workbench; the group reads it aloud and ticks that it agrees. A plain-language check flags course words. | [TC] p. 9 |
+| 75–85 | **The Bodø test** (screen 13). Which of the client's values does it speak to (in the group's words, with the brief slide if they have it), and what would change if this were London (the week 7 swap test)? | §2 |
+| 85–90 | Self-check (the three questions, of the recommendation); close the week; print the recommendation A6 card; export. The pack prints or saves to PDF after class if time runs short. | [TC] p. 9 |
 
-**Outcome:** the client recommendation pack (§8).
+**Outcome:** the recommendation sentence; the client diagram; the executive summary; the Bodø test; the recommendation pack (§8); the recommendation card.
 
 ## 7. Tools and decks to build
 
@@ -204,7 +206,8 @@ Simplified in November 2026, in the same way as week 11, and then audited for wh
 | Workbench, week 10 screens | same file | 15 | Week 10 |
 | Workbench, week 11 screens | same file | 15 | Week 11 |
 | Workbench, week 12 screens | same file | 15 | Week 12 |
-| Workbench, week 13 screens and class view | same file | 15 | Week 13 |
+| Workbench, week 13 screens | same file | 15 | Week 13 |
+| Workbench, class view (screen 14) | same file | 15 | Week 14 |
 | Week 9 deck | `week9-toc-deck.html` | 16 | Week 9 |
 | Week 10 deck | `week10-toc-deck.html` | 17 | Week 10 |
 | Week 11 deck | `week11-toc-deck.html` | 18 | Week 11 |
@@ -228,9 +231,9 @@ The workbench is one file that grows each week, so earlier screens stay editable
 | 9 | Our intervention (one sentence) and the week 11 close | 11 | [TC] p. 7; [GAF] p. 11 |
 | 10 | The plan in detail: activities, then what could go wrong | 12 | [TC] p. 7; [GAF] Steps 5–6, 8 |
 | 11 | Will it work?: it will work if, signs it is working, and the week 12 close | 12 | [TC] pp. 6, 8; [GAF] Step 11 |
-| 12 | Diagrams (full and client) and narrative | 13 | [TC] p. 9; [GAF] Step 10 |
-| 13 | Recommendation, values check and outputs | 13 | §1, §8 |
-| 14 | Class view (instructor; loads every group's export) | 13 | |
+| 12 | The recommendation: the sentence, filled in from the workbench, and the client diagram | 13 | §1; [GAF] p. 32 |
+| 13 | Summary and pack: the executive summary, the Bodø test, the pack, and the week 13 close | 13 | [TC] p. 9; §8 |
+| 14 | Class view (instructor; loads every group's export) | 14 | |
 
 A side panel on every screen shows the glossary (§3.2), the week's reading references, and the self-check questions.
 
@@ -258,10 +261,10 @@ risks[{id, text, mitigation}]   (added in week 12)
 workIf[{id, assumptionId, text, check}]   (added in week 12; assumptions[].riskiest follows it)
 indicators[{id, outcomeId, howMany, who, level, byWhen, dataSource, baselineKnown, baseline, ...}]   (week 12; owner, definition, frequency, responsible, reporting unused)
 reviews{given[], received[]}   (unused since week 12 was simplified)
-diagrams{clientOutcomeIds[], clientLinkIds[]}
-narrative{execSummary, sections{}}
-valuesCheck[{value, slide, speaksTo, cost}]
-recommendation{sentence}
+diagrams{clientOutcomeIds[], clientLinkIds[], chosen}   (week 13; clientLinkIds unused: arrows are derived)
+narrative{execSummary, draftedBy, reviewed, swapTest, sections{}}   (week 13; sections unused)
+valuesCheck[{value, slide, speaksTo, cost}]   (week 13; slide optional; cost unused)
+recommendation{sentence, slots{}, factId, filledAt}   (week 13)
 selfChecks{week9..week13: {plausible, doable, testable}}
 revisionLog[{at, week, screen, change}]
 ```
@@ -282,9 +285,11 @@ revisionLog[{at, week, screen, change}]
 - Week 12's screens never lock and do not wait for each other; unfinished week 11 work shows as a warning. Short answers pass (one real word for when, who and what it needs).
 - At least three activities, each with what happens, when, who and what it needs; at least two things that could go wrong, each with what the club would do.
 - Two or three "it will work if" items, each with a check before opening; two or three signs, each on a box of the map with all four targets, how it is counted and today's number or "unknown"; every check and every unknown number is on "find out first".
-- The client diagram fits one A4 page.
-- The narrative is within its word limit and has an executive summary.
-- The recommendation sentence fills every slot.
+- Week 13's screens never lock and do not wait for each other.
+- The recommendation sentence fills every gap (short answers pass; "because" needs four words); a "because" without "may" is a warning.
+- The client diagram's fit on one A4 page is a warning, not a gate.
+- The executive summary has at least 150 words (a warning above 300), a named drafter and the group's tick; the plain-language check is a warning.
+- At least one client value, with how the recommendation speaks to it; the swap test is answered.
 - Required free-text fields enforce a minimum word count with a live counter (default 25 words, configurable per field).
 
 ### 7.4 House conventions
@@ -305,13 +310,13 @@ revisionLog[{at, week, screen, change}]
 
 ## 8. The client recommendation pack (week 13 output)
 
-A4, with diagrams printable at A3. Available as Copy as text. The narrative is at most two pages ([TC] p. 9); the rest is appendix.
+A4, with diagrams printable at A3. Available as Copy as text. It builds itself from the workbench; the only parts written in week 13 are the executive summary (section 1) and the Bodø test (section 11). The appendix starts on a new page.
 
 1. **Executive summary** in plain English, opening with the recommendation sentence.
 2. **Why Bodø, why now:** problem statement, decline claim, the week 7 fact, stated as "may be".
 3. **What the third place is for:** the long-term outcome, its definitions, and the accountability ceiling with the client's ambition placed against it.
 4. **Whose community.**
-5. **How it works:** the client diagram and the pathway narrative.
+5. **How it works:** the client diagram, and each of its arrows with its rationale (an arrow joined up across a hidden box says so).
 6. **What we recommend building:** the intervention sentence, the ideas it is built from and the arrows they sit on, the activities it is made of (week 12), and the ideas dropped with reasons.
 7. **What must be true:** the "it will work if" items, with the evidence ratings and Bodø verdicts of any assumption they start from, and how the club could check each; what could go wrong, with what the club would do (both from week 12).
 8. **How the club will know:** the signs it is working, with their four targets (week 12).
@@ -330,7 +335,7 @@ A4, with diagrams printable at A3. Available as Copy as text. The narrative is a
 6. Week 11's screens open once the map has arrows and no loop; unfinished week 10 checks show as a warning.
 7. Every gate in §7.3 blocks with a specific message; one-character entries are rejected.
 8. Export and re-import preserve state exactly.
-9. The class view loads at least 8 group files.
+9. The class view loads at least 8 group files (week 14).
 10. Print: A4 pack, A3/A4 full diagram, one-page client diagram, A6 cards four to a page with cut lines.
 11. 360px with no horizontal scroll; touch targets of at least 44px; full keyboard walk-through; AA contrast.
 12. Decks pass the four `SLIDES.md` §13 harnesses (fit, interactive states, contrast, print).
@@ -344,6 +349,7 @@ A4, with diagrams printable at A3. Available as Copy as text. The narrative is a
 - Assumptions and rationales move to week 10, as the readings sequence them.
 - Week 11 is simplified (November 2026): ideas from the arrows, the three questions, one intervention, with no reading assumed. Inputs fold into "Could the club really do it?", the stadium stress test into "Which characteristic could it put at risk?", and the riskiest assumptions and risks move to week 12.
 - Week 12 is simplified (November 2026): the plan in detail (activities, what could go wrong), what must be true and two or three signs it is working, with no reading assumed and no outside review.
+- Week 13 is simplified (November 2026): the sentence fills itself in, the client diagram starts with every box, the pack builds itself, and the only new writing is the executive summary and the Bodø test. No reading check, no narrative word cap, no fit gate. The class view moves to week 14.
 - Evidence quality is rated on the week 6 criteria rather than a new evidence hierarchy.
 - One workbench built in five stages; one deck per week.
 - Group roles rotate weekly.

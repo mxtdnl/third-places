@@ -12,7 +12,7 @@ Prompts for building everything in `toc_buildplan.md` §7. Run one prompt per Cl
 | 6 | D11 | Week 11 deck | Week 11 |
 | 7 | T4 | Workbench week 12 screens (simplified; built) | Week 12 |
 | 8 | D12 | Week 12 deck (simplified; built) | Week 12 |
-| 9 | T5 | Workbench week 13 screens, class view, final acceptance | Week 13 |
+| 9 | T5 | Workbench week 13 screens (class view in week 14) | Week 13 |
 | 10 | D13 | Week 13 deck | Week 13 |
 
 Each prompt begins "Follow the standing instructions in `toc_build_prompts.md` §0", so paste the prompt as it stands; the session reads §0 from the repository.
@@ -214,41 +214,35 @@ ACCEPTANCE: plan §9 items 7, 8, 10 (plan cards), 11 and 14.
 
 ---
 
-## T5 — Workbench week 13 screens, class view, final acceptance
+## T5 — Workbench week 13 screens (class view in week 14)
+
+Simplified in November 2026 before it was built, in the same way as weeks 11 and 12 (built; this prompt records what was built). The earlier version (a 900-word narrative with a word cap, a one-page fit gate, a values register with costs, and the class view in week 13) is withdrawn; the class view moves to week 14.
 
 ```
 Follow the standing instructions in toc_build_prompts.md §0.
 
-Stage 5 of 5 of week9-toc-workbench.html: the week 13 screens, the class view, and full acceptance. Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §7, §8, §9. Reading: [TC] p. 9 (§8 Narrative); [GAF] pp. 32–36.
+Stage 5 of week9-toc-workbench.html: the week 13 screens. Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §7, §8. Reading: [TC] p. 9; [GAF] p. 32. No reading is assumed of students; copy is plain English.
 
-SCREEN 12, DIAGRAMS AND NARRATIVE:
-- Full diagram: everything, printable A3 or A4 landscape.
-- Client diagram ([GAF] p. 32, "multiple versions ... for different users"): the group picks which outcomes and arrows to show, and the ceiling always shows. Gate: it fits one A4 page at readable size (body text at least 9pt in print).
-- Narrative ([TC] p. 9: "one or two pages"):
-  - an executive summary in plain English, drafted by one named member and then marked "reviewed by the group";
-  - the other sections pre-assembled from workbench fields and editable.
-  Word limit in CONFIG (default about 900 words for the narrative). Plain-language check against CONFIG.jargon.
+NO LOCK: screens 12 and 13 always open, each on its own. Short answers pass in the sentence (one real word a gap; "because" four words). The client diagram's fit and the plain-language check are warnings only. The recommendation card prints once any gap is filled.
 
-SCREEN 13, RECOMMENDATION AND OUTPUTS:
-- The recommendation sentence in the plan §1 shape, each slot pre-filled from the workbench and editable; every slot required.
-- Values check: the client's stated values, typed with slide numbers. For each: does the recommendation speak to it, and at what cost to any characteristic? Plus "what is specific to Bodø rather than copied?"
-- Outputs:
-  - the recommendation pack in the plan §8 order (A4; narrative at most two pages, then appendix);
-  - both diagrams;
-  - A6 cards: the recommendation, plus the existing long-term outcome, intervention and plan cards;
-  - Copy as text for the whole pack.
+SCREEN 12, THE RECOMMENDATION:
+- The sentence in the plan §1 shape. Its ten gaps fill themselves in the first time the screen opens: the intervention's five gaps (screen 9), the long-term outcome (screen 3), the client's ambition (screen 2), the problem statement (screen 3), the "it will work if" items and the signs (screen 11). Every gap is editable; a button fills gaps left empty later. A "may be" warning on "because". An optional week 7 fact.
+- The client diagram ([GAF] p. 32: "multiple versions of your visualisation with different levels of details for different users"): every box shows until the group unticks one; arrows join up across a hidden box; the long-term outcome and the ceiling always show; no numbers, tags or idea markers. A note says whether it prints on one A4 landscape page with text of at least 9 pt. Print the client diagram, and the full diagram at A4 or A3.
+- Week 13 roles, optional.
 
-SCREEN 14, CLASS VIEW (instructor):
-- Load any number of group exports.
-- Show side by side: recommendation sentences, long-term outcomes, ceiling placements, the week 11 intervention sentences, the characteristics each group's ideas could put at risk, the riskiest assumptions across groups, and the most common find-out-first items.
-- Projector-friendly layout. No scores or rankings.
+SCREEN 13, SUMMARY AND PACK:
+- The executive summary ([TC] p. 9: "have someone try to draft an executive summary, in plain English ... Then, have the group review it"): at least 150 words, a warning above 300; drafted by a named member; a tick that the group has read it aloud and agrees it. Plain-language check against CONFIG.jargon. The points it should cover, and the workbench at a glance.
+- The Bodø test: one to three client values (in the group's words, slide optional), each with how the recommendation speaks to it; and the week 7 swap test.
+- The pack in the plan §8 order, built from the workbench; print, and copy as text.
+- The week 13 close: self-check, then print the recommendation card, the pack and the client diagram.
 
-FINAL ACCEPTANCE: run every item in plan §9 against the finished file and report each.
-- Walk a complete group through weeks 9 to 13 with test data marked PLACEHOLDER:.
-- Check that no brief content exists in the repository: ask the user for a list of brief terms to grep, and do not store the list.
-- Update the CLAUDE.md entry to describe the finished tool.
+STATE (through migrate()): recommendation.slots, factId, filledAt; diagrams.chosen; narrative.draftedBy, reviewed, swapTest.
 
-TESTS: narrative word limit, client-diagram fit, recommendation slot completion, class view aggregation across 8 synthetic exports, migrate() from a stage 4 export.
+TESTS: no lock; the fill (once, then on request, keeping edited gaps); short answers and one-character gaps; screen 13 gates; jargon and "may be" as warnings; client diagram bridging, clusters and fit; the pack order and content; migrate() from a stage 4 export; round trip.
+
+ACCEPTANCE: plan §9 items 7, 8, 10 (pack, client diagram, recommendation card), 11 and 14.
+
+LATER (week 14): screen 14, the class view: load any number of group exports and show side by side the recommendation sentences, long-term outcomes, ceiling placements, intervention sentences, characteristics at risk, riskiest assumptions and the most common find-out-first items, projector-friendly, with no scores or rankings; then plan §9 in full, and a check that no brief content exists in the repository (ask the user for the list of brief terms; do not store it).
 ```
 
 ---
@@ -385,31 +379,25 @@ Add the index.html card and the CLAUDE.md entry.
 
 ## D13 — Week 13 deck: "The Recommendation"
 
+Simplified in November 2026 with the week 13 screens. The earlier version (a three-item reading check and a values-check slide with costs) is withdrawn.
+
 ```
 Follow the standing instructions in toc_build_prompts.md §0, and the deck brief in the "Deck prompts: shared brief" section of that file.
 
-Build week13-toc-deck.html (Activity 20). Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §8. Reading: [TC] p. 9; [GAF] pp. 32–36.
+Build week13-toc-deck.html (Activity 20). Spec: toc_buildplan.md §1, §4 (principle 10), §6 Week 13, §8. Reading: [TC] p. 9; [GAF] p. 32. Plain English; no reading check and no reading assumed.
 
-SLIDES (about 14):
+SLIDES (about 13):
 1. Title poster. Eyebrow "Week 13 · Intervene". Title "The Recommendation".
-2. Quote plus commentary: "It may also be helpful to have multiple versions of your visualisation with different levels of detail for different users." ([GAF] p. 32).
-3–5. Reading check, single-select:
-   - (a) How long should a narrative be? Correct: one or two pages ([TC] p. 9).
-   - (b) What two purposes does the narrative serve? Correct: to convey the theory's major elements easily and quickly to others, and to understand how the elements work as a whole ([TC] p. 9).
-   - (c) When should a ToC be updated? Correct: when new evidence is available and if the intervention changes ([GAF] p. 33).
-6. Sentence anatomy: the recommendation shape from toc_buildplan.md §1, each slot as a coloured block.
-7. Split with panel: two diagrams. The full diagram for the appendix and reviewers; the client diagram on one page, with what to keep (the long-term outcome, the ceiling, the main pathways) and what to leave to the narrative.
-8. Card grid: the pack sections (toc_buildplan.md §8), each with the workbench screen it comes from.
-9. Split with panel: the executive summary. [TC] p. 9's procedure: one person drafts in plain English, the group reviews.
-10. Values check: speaking to the client's values without trading away a characteristic unstated; what is specific to Bodø (the week 7 swap test).
-11. Sequence band: week 13 pack → week 14 rehearsal and class synthesis → week 15 client.
-12–15. In the workbench:
-   - 10–20 recommendation sentence (screen 13);
-   - 20–35 two diagrams (screen 12);
-   - 35–65 narrative (screen 12);
-   - 65–75 values check (screen 13);
-   - 75–90 print and class view.
-16. Close: what each group hands the client.
+2. Today: three steps (the sentence, the client diagram, the summary), with screens and minutes.
+3. Sentence anatomy: the recommendation sentence from the workbench, each gap as a coloured block with the screen it comes from.
+4. Read it aloud: what to mend (a gap that would puzzle the client; "may be", not "is").
+5. Two diagrams for two readers: [GAF] p. 32 quoted ("multiple versions of your visualisation with different levels of details for different users"); the full diagram for the appendix, the client diagram on one page; untick, and arrows join up.
+6. The executive summary: [TC] p. 9 quoted (one person drafts in plain English; the group reviews); the points it covers, copied from the workbench.
+7. Plain words: a few of the workbench's jargon swaps.
+8. The Bodø test: the client's values, and the week 7 swap test.
+9. The pack: its twelve sections, copied from the workbench, built from the screens.
+10–13. In the workbench: 10–25 the sentence (screen 12); 25–40 the client diagram (screen 12); 40–75 the summary (screen 13); 75–90 the Bodø test and close.
+14. Close: what each group hands the client; week 14 rehearsal and class synthesis; week 15 client.
 
-Add the index.html card and the CLAUDE.md entry.
+Screen names, slot labels, the summary points, the jargon swaps and the pack sections are copied from the workbench; test.html checks they stay in step. Add the index.html card and the CLAUDE.md entry.
 ```
