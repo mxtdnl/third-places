@@ -3910,6 +3910,80 @@
     });
 
     // =====================================================
+    // WEEK 13 DECK: PITCH AND CHALLENGE
+    // =====================================================
+
+    suite('Week 13 deck — Content and encoding');
+
+    var W13D_HTML = cwsGet('week13-toc-deck.html');
+    var W13D_CONFIG = (function() {
+      var m = W13D_HTML.match(/var CONFIG = (\{[\s\S]*?\});\s*\/\/ END CONFIG/);
+      return m ? new Function('return ' + m[1])() : null;
+    })();
+    function w13plain(s) {
+      return String(s).replace(/&oslash;/g, 'ø').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&rsquo;/g, '’').replace(/&hellip;/g, '…');
+    }
+
+    assert('week13-toc-deck.html: charset first, favicon, no curly quotes or network calls in script, no PLACEHOLDER', function() {
+      ok(W13D_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
+      ok(W13D_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > W13D_HTML.indexOf('<title>'), 'favicon');
+      var m = W13D_HTML.match(/<script>([\s\S]*?)<\/script>/);
+      ok(m && !/[‘’“”]/.test(m[1]), 'curly quotes found');
+      ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(m[1]), 'network call found');
+      ok(W13D_HTML.indexOf('PLACEHOLDER') === -1, 'PLACEHOLDER found');
+    });
+
+    assert('week13-toc-deck.html uses no en or em dashes (SLIDES.md section 11)', function() {
+      ok(!/[–—]|&ndash;|&mdash;/.test(W13D_HTML));
+    });
+
+    assert('13 slides, and no two adjacent slides share an accent', function() {
+      var acc = (W13D_HTML.match(/<section class="slide[^"]*" data-accent="[^"]+"/g) || []).map(function(s) { return s.match(/data-accent="([^"]+)"/)[1]; });
+      eq(acc.length, 13);
+      for (var i = 1; i < acc.length; i++) ok(acc[i] !== acc[i - 1], 'slides ' + i + ' and ' + (i + 1));
+    });
+
+    assert('no reading check; the [TC] p. 9 quotation is word for word', function() {
+      ok(W13D_CONFIG, 'CONFIG not parsed');
+      ok(W13D_HTML.indexOf('quiz-slide') === -1 && !W13D_CONFIG.readingChecks, 'reading check left in');
+      ok(w13plain(W13D_HTML).indexOf('“you may want to invite outside reviewers, either with content-specific expertise or as key power brokers, to provide feedback on your theory.”') !== -1);
+      ok(W13D_HTML.indexOf('[TC] p. 9') !== -1);
+      ['Four Steps, One Pitch', 'Five Parts, One Box Each', 'The Ring', 'Six Attack Lines', 'Scratch, Dent or Knockout', 'Rebut, Repair or Concede', 'Six Slides, Each One Claim', 'What You Leave With']
+        .forEach(function(h) { ok(W13D_HTML.indexOf('<h2>' + h + '</h2>') !== -1, h); });
+    });
+
+    assert('blocks run 10-30, 30-50, 52-72, 72-90 on steps 1-4 of the page, with 3-5 tasks and known lead roles', function() {
+      var names = W13D_CONFIG.roles.map(function(r) { return r.name; }), b = W13D_CONFIG.blocks;
+      eq(b.map(function(x) { return x.start + '-' + x.end; }).join(','), '10-30,30-50,52-72,72-90');
+      eq(b.map(function(x) { return x.step; }).join(), '1,2,3,4');
+      b.forEach(function(x) {
+        ok(x.tasks.length >= 3 && x.tasks.length <= 5, 'task count ' + x.title);
+        x.leads.forEach(function(l) { ok(names.indexOf(l) !== -1, 'unknown role ' + l); });
+      });
+      eq((W13D_HTML.match(/class="slide wb-slide"/g) || []).length, b.length);
+      eq(W13D_CONFIG.steps.map(function(s) { return s.mins; }).join(','), '10-30,30-50,52-72,72-90');
+      eq(W13D_CONFIG.roles.map(function(r) { return r.name; }).join(','), TW.CONFIG.roles.map(function(r) { return r.name; }).join(','));
+    });
+
+    assert('deck matches week13-pitch.html: page file, step names, parts, attack lines, strengths, answers, the hardest question', function() {
+      ok(window.PT && PT.CONFIG, 'pitch page not loaded');
+      eq(W13D_CONFIG.pageFile, 'week13-pitch.html');
+      var st = PT.CONFIG.steps;
+      eq(W13D_CONFIG.steps.map(function(s) { return s.name; }).join('|'), [st.draft, st.challenge, st.answer, st.final].map(function(s) { return s.title; }).join('|'));
+      eq(W13D_CONFIG.parts.map(function(p) { return p.id + ':' + w13plain(p.label) + ':' + w13plain(p.ask); }).join('|'),
+        PT.CONFIG.parts.map(function(p) { return p.id + ':' + p.label + ':' + p.ask; }).join('|'));
+      eq(W13D_CONFIG.lines.map(function(l) { return l.id + ':' + w13plain(l.label) + ':' + w13plain(l.prompt); }).join('|'),
+        PT.CONFIG.lines.map(function(l) { return l.id + ':' + l.label + ':' + l.prompt; }).join('|'));
+      eq(W13D_CONFIG.strengths.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'), PT.CONFIG.strengths.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'));
+      eq(W13D_CONFIG.answers.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'), PT.CONFIG.answers.map(function(x) { return x.id + ':' + x.label + ':' + x.help; }).join('|'));
+      eq(W13D_CONFIG.hardest, PT.CONFIG.hardest.label);
+    });
+
+    assert('narrow layout query keeps the "screen and" prefix', function() {
+      ok(W13D_HTML.indexOf('@media screen and (max-width: 860px), screen and (max-aspect-ratio: 1/1)') !== -1);
+    });
+
+    // =====================================================
     // SUMMARY
     // =====================================================
 

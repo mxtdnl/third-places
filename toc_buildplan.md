@@ -213,7 +213,7 @@ Redesigned in November 2026 before it ran. Two earlier versions (a recommendatio
 | Week 10 deck | `week10-toc-deck.html` | 17 | Week 10 |
 | Week 11 deck | `week11-toc-deck.html` | 18 | Week 11 |
 | Week 12 deck | `week12-toc-deck.html` | 19 | Week 12 |
-| Week 13 deck | `week13-toc-deck.html` | 20 | Week 13 |
+| Week 13 deck, "Pitch and Challenge" | `week13-toc-deck.html` | 20 | Week 13 |
 
 The workbench is one file that grows each week, so earlier screens stay editable (§4.13), and it is built in stages so each week's screens are ready before that class. Decks are one per week, following `SLIDES.md` with `theory-of-change.html` as the reference. No deck contains brief content.
 

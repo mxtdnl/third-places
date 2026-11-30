@@ -370,7 +370,7 @@ Add the index.html card and the CLAUDE.md entry.
 
 ## D13 — Week 13 deck: "Pitch and Challenge"
 
-Redesigned in November 2026 with the week 13 page. The earlier "The Recommendation" deck is withdrawn.
+Redesigned in November 2026 with the week 13 page (built as below). The earlier "The Recommendation" deck is withdrawn.
 
 ```
 Follow the standing instructions in toc_build_prompts.md §0, and the deck brief in the "Deck prompts: shared brief" section of that file.
