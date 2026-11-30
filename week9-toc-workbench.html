@@ -73,6 +73,13 @@
   and the week 13 close. "recommendation.sentence" holds the sentence as it
   reads, once any gap is filled.
 
+  INPUT: WEEK 13 ONE-PAGE FILE. Import JSON also accepts an export of
+  week13-recommendation-workbench.html (tool "week13-recommendation").
+  mergeRecFile() brings its week 13 work in: the sentence's gaps, the
+  executive summary, the values and the swap test replace the week 13 work
+  here; picture boxes matching a box on the map by text become the client
+  diagram; the group and the ultimate goal fill only fields that are empty.
+
   INPUT: WEEK 12 ONE-PAGE FILE. Import JSON also accepts an export of
   week12-plan-workbench.html (tool "week12-plan"). mergePlanFile() brings
   its week 12 work into the work already on this device: activities,
@@ -2906,6 +2913,38 @@
     normalisePlan(s);
     return { count: s.activities.length + s.risks.length + s.workIf.length + s.indicators.length };
   }
+  // Bring in the week 13 work from an export of
+  // week13-recommendation-workbench.html (tool "week13-recommendation").
+  // The sentence's gaps, the summary, the values and the swap test replace
+  // the week 13 work here; picture boxes that match a box on the map by
+  // text become the client diagram. Returns { errors } or { count }.
+  var REC_FILE_TOOL = 'week13-recommendation';
+  function mergeRecFile(s, obj) {
+    if (!isObj(obj) || obj.tool !== REC_FILE_TOOL || !isObj(obj.state)) return { errors: ['This is not a week 13 one-page file.'] };
+    var f = obj.state, str = function (v) { return typeof v === 'string' ? v : ''; }, low = function (v) { return cleanText(v).toLowerCase(); };
+    var g = isObj(f.group) ? f.group : {}, r = isObj(f.rec) ? f.rec : {}, m = isObj(f.summary) ? f.summary : {}, pic = isObj(f.picture) ? f.picture : {};
+    if (!cleanText(s.group.name)) s.group.name = str(g.name);
+    if (!members(s).length && str(g.members)) {
+      var names = str(g.members).split(',').map(cleanText).filter(Boolean).slice(0, CONFIG.maxMembers);
+      s.group.members = names.concat(['', '', '', '', '']).slice(0, CONFIG.maxMembers);
+    }
+    var n = 0;
+    CONFIG.rec.slots.forEach(function (sl) { s.recommendation.slots[sl.id] = str(r[sl.id]); if (cleanText(r[sl.id])) n++; });
+    if (!s.recommendation.filledAt) s.recommendation.filledAt = nowIso();
+    if (!cleanText(s.lto.ceiling.ultimateGoal)) s.lto.ceiling.ultimateGoal = str(pic.goal);
+    var boxes = [];
+    (Array.isArray(pic.paths) ? pic.paths.filter(isObj) : []).forEach(function (p) { (Array.isArray(p.boxes) ? p.boxes : []).forEach(function (b) { if (cleanText(b)) boxes.push(low(b)); }); });
+    var match = s.outcomes.filter(function (o) { return boxes.indexOf(low(o.text)) !== -1; }).map(function (o) { return o.id; });
+    if (match.length) { s.diagrams.chosen = true; s.diagrams.clientOutcomeIds = match; }
+    s.narrative.execSummary = str(m.text);
+    s.narrative.draftedBy = members(s).indexOf(cleanText(m.by)) !== -1 ? cleanText(m.by) : '';
+    s.narrative.reviewed = m.reviewed === 'yes';
+    s.narrative.swapTest = str(f.swap);
+    s.valuesCheck = (Array.isArray(f.values) ? f.values.filter(isObj) : []).filter(function (v) { return cleanText(v.value) || cleanText(v.speaksTo); })
+      .slice(0, CONFIG.maxValues).map(function (v) { return { value: str(v.value), slide: str(v.slide), speaksTo: str(v.speaksTo), cost: '' }; });
+    normaliseRec(s);
+    return { count: n + (cleanText(m.text) ? 1 : 0) + s.valuesCheck.length };
+  }
   function removeSign(s, id) { s.indicators = s.indicators.filter(function (x) { return x.id !== id; }); syncPlanFof(s); }
   // The characteristics the week 11 tests said could be at risk.
   function charsAtRisk(s) {
@@ -5553,6 +5592,14 @@
           setStatus('Brought in the week 12 plan. Check which box on your map each sign shows (screen 11).');
           return;
         }
+        if (isObj(obj) && obj.tool === REC_FILE_TOOL) {
+          if (!window.confirm('Bring in the week 13 recommendation from this file? It replaces the sentence, the summary and the Bod\u00F8 test on this device; your weeks 9-12 work stays as it is.')) return;
+          var rr = mergeRecFile(state, obj);
+          if (rr.errors) { setStatus(rr.errors[0] + ' Nothing was changed.'); return; }
+          logEdit(state, 12, 'Week 13 recommendation brought in from the one-page file'); save(); goto(12);
+          setStatus('Brought in the week 13 recommendation. Check the client diagram on this screen.');
+          return;
+        }
         var errs = validateImport(obj);
         if (errs.length) { setStatus(errs[0] + ' Nothing was changed.'); return; }
         var who = isObj(obj.group) && obj.group.name ? obj.group.name : 'this group';
@@ -5680,6 +5727,7 @@
     ensurePlanRows: ensurePlanRows,
     useAssumption: useAssumption,
     mergePlanFile: mergePlanFile,
+    mergeRecFile: mergeRecFile,
     gateHtml: gateHtml,
     selfCheckMin: selfCheckMin,
     normalisePlan: normalisePlan,

@@ -3979,6 +3979,103 @@
     });
 
     // =====================================================
+    // WEEK 13 RECOMMENDATION, ONE-PAGE VERSION
+    // =====================================================
+
+    suite('Week 13 recommendation (one-page version)');
+
+    var P13_HTML = cwsGet('week13-recommendation-workbench.html');
+    (function () { var m = P13_HTML.match(/<script>([\s\S]*?)<\/script>/); if (m) new Function(m[1])(); })();
+
+    assert('week13-recommendation-workbench.html: charset first, favicon, no curly quotes, network calls or PLACEHOLDER in script', function() {
+      ok(P13_HTML.indexOf('<meta charset="utf-8">') === 0, 'charset not first');
+      ok(P13_HTML.indexOf('<link rel="icon" type="image/png" href="data:image/png;base64,') > P13_HTML.indexOf('<title>'), 'favicon');
+      var m = P13_HTML.match(/<script>([\s\S]*?)<\/script>/);
+      ok(m && !/[‘’“”]/.test(m[1]), 'curly quotes found');
+      ok(!/fetch\(|XMLHttpRequest|https?:\/\//.test(m[1]), 'network call found');
+      ok(m[1].indexOf('PLACEHOLDER') === -1, 'PLACEHOLDER found');
+      ok(window.P13 && P13.CONFIG, 'P13 hook');
+    });
+
+    assert('the sentence and quotations match the full workbench', function() {
+      eq(P13.CONFIG.sentence, TW.CONFIG.rec.sentence);
+      eq(P13.CONFIG.gaps.map(function (g) { return g.id; }).join(), TW.CONFIG.rec.slots.map(function (g) { return g.id; }).join());
+      eq(P13.CONFIG.steps.summary.quote, TW.CONFIG.rec.summary); eq(P13.CONFIG.steps.summary.quoteRef, '[TC] p. 9');
+      eq(P13.CONFIG.steps.picture.quote, TW.CONFIG.rec.versions); eq(P13.CONFIG.steps.picture.quoteRef, '[GAF] p. 32');
+      eq(JSON.stringify(P13.CONFIG.jargon), JSON.stringify(TW.CONFIG.jargon));
+    });
+
+    assert('starts empty and ready to type in; no word limits: one word fills a gap', function() {
+      var s = P13.defaultState();
+      eq(s.picture.paths.length + ',' + s.picture.paths[0].boxes.length + ',' + s.values.length, '2,3,1');
+      eq(P13.gapsLeft(s).length, 10); ok(!P13.stepDone(s, 'sentence'));
+      eq(P13.recSentence(s).indexOf('FK Bodø/Glimt should create [what] [where], for [whom]'), 0);
+      P13.CONFIG.gaps.forEach(function (g) { s.rec[g.id] = 'x'; });
+      ok(P13.stepDone(s, 'sentence'), 'one character fills a gap: no limits on this page');
+      s.summary.text = 'short'; s.summary.by = 'Ana'; ok(!P13.stepDone(s, 'summary')); s.summary.reviewed = 'yes'; ok(P13.stepDone(s, 'summary'));
+      s.values[0].value = 'open'; s.values[0].speaksTo = 'free'; ok(!P13.stepDone(s, 'bodo')); s.swap = 'dark winters'; ok(P13.stepDone(s, 'bodo'));
+    });
+
+    assert('advice only: "may be", length and jargon warn without blocking', function() {
+      ok(P13.saysMayBe('third places may be used less')); ok(!P13.saysMayBe('third places are used less'));
+      eq(P13.summaryAdvice('A plain café').length, 0);
+      ok(/^Over 300 words/.test(P13.summaryAdvice('word '.repeat(301))[0]));
+      eq(P13.jargonFound('Our long-term outcome needs preconditions; backwards mapping').map(function (j) { return j.word; }).join(), 'precondition,long-term outcome,backwards mapping');
+    });
+
+    assert('the picture: routes with boxes, bottom first, drawn with the long-term outcome on top', function() {
+      var s = P13.defaultState();
+      s.rec.soThat = 'young adults belong'; s.picture.goal = 'a trusting town';
+      s.picture.paths[0].name = 'Awareness'; s.picture.paths[0].boxes = ['know it is open', '', 'visit often'];
+      eq(JSON.stringify(P13.usedPaths(s)), '[{"name":"Awareness","boxes":["know it is open","visit often"]}]');
+      var h = P13.pictureHtml(s); h = h.slice(h.indexOf('class="pic-goal"'));
+      ok(h.indexOf('visit often') < h.indexOf('know it is open'), 'the top box is drawn first');
+      ok(h.indexOf('young adults belong') !== -1 && h.indexOf('a trusting town') !== -1 && h.indexOf('Accountability ceiling') !== -1);
+      ok(P13.stepDone(s, 'picture'));
+    });
+
+    assert('loading a full workbench export fills the sentence and the picture; week 12 one-page files too; others refused', function() {
+      var wb = twFull12(), r = P13.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb))));
+      ok(!r.error, r.error);
+      eq(r.state.group.members, 'Ana, Ben, Cai'); eq(r.state.rec.what, 'a weekday café and lounge');
+      eq(r.state.rec.soThat, 'residents of all ages feel they belong in a shared space');
+      eq(r.state.rec.knowWhen, 'by 12 months after opening, 200 residents under 30 will visit at least twice a month and by 6 months after opening, one in five season ticket holders will come on a non-match day');
+      eq(r.state.picture.goal, 'a more trusting Bodø community');
+      eq(r.state.picture.paths[0].name, 'Awareness'); eq(r.state.picture.paths[0].boxes.slice(0, 2).join('|'), wb.outcomes[0].text + '|' + wb.outcomes[1].text);
+      eq(r.state.picture.paths[1].name, 'Access');
+      var one = P12.defaultState(); one.design.what = 'a café'; one.design.lto = 'People belong.'; one.workIf[0].text = 'Students come';
+      var r2 = P13.fromFile(JSON.parse(JSON.stringify(P12.buildExport(one))));
+      eq(r2.state.rec.what, 'a café'); eq(r2.state.rec.soThat, 'people belong'); eq(r2.state.rec.workIf, 'students come');
+      ok(P13.fromFile({ tool: 'week7-bodo-decline', state: {} }).error); ok(P13.fromFile('x').error);
+    });
+
+    assert('own export round trip; text, report and the recommendation card', function() {
+      var s = P13.defaultState();
+      s.group.name = 'G'; s.rec.what = 'a café'; s.rec.because = 'third places may be used less'; s.summary.text = 'Para one.\nPara two.'; s.values[0].value = 'open'; s.values[0].slide = '4';
+      var x = JSON.parse(JSON.stringify(P13.buildExport(s, '2026-12-01T10:00:00.000Z')));
+      eq(x.tool, 'week13-recommendation'); eq(JSON.stringify(P13.fromFile(x).state), JSON.stringify(P13.migrate(s)));
+      var c = P13.cards(s);
+      eq(c.length, 1); ok(/^FK Bodø\/Glimt should create a café \[where\]/.test(c[0].text)); eq(c[0].details[0], 'We recommend this because third places may be used less.');
+      var t = P13.buildText(s);
+      ok(t.indexOf('- open (client brief, slide 4): —') !== -1 && t.indexOf('EXECUTIVE SUMMARY') !== -1);
+      ok((P13.reportHtml(s).match(/<p>Para/g) || []).length === 2);
+    });
+
+    assert('the full workbench imports the one-page file: sentence, summary, values, swap test and matching picture boxes', function() {
+      var wb = twFull12(), one = P13.fromFile(JSON.parse(JSON.stringify(TW.buildExport(wb)))).state;
+      one.rec.where = 'beside the east gate'; one.summary = { text: 'our summary', by: 'Cai', reviewed: 'yes' }; one.swap = 'dark winters';
+      one.values = [{ value: 'open to all', slide: '5', speaksTo: 'it is free' }];
+      one.picture.paths[1].boxes = ['', '', ''];
+      var r = TW.mergeRecFile(wb, JSON.parse(JSON.stringify(P13.buildExport(one))));
+      ok(!r.errors, r.errors);
+      eq(TW.recSlot(wb, 'where'), 'beside the east gate'); eq(wb.narrative.draftedBy, 'Cai'); eq(wb.narrative.reviewed, true); eq(wb.narrative.swapTest, 'dark winters');
+      eq(wb.valuesCheck[0].slide, '5'); ok(wb.diagrams.chosen);
+      eq(TW.clientIds(wb).join(), [wb.outcomes[0].id, wb.outcomes[1].id].join(), 'only the boxes on the picture');
+      eq(TW.screenChecks(wb, 12).filter(function (c) { return !c.ok; }).length, 0);
+      ok(TW.mergeRecFile(TW.defaultState(), { tool: 'week12-plan', state: {} }).errors);
+    });
+
+    // =====================================================
     // SUMMARY
     // =====================================================
 

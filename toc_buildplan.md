@@ -185,6 +185,8 @@ Simplified in November 2026, in the same way as week 11, and then audited for wh
 
 Simplified in November 2026 before it was built, in the same way as weeks 11 and 12. The first version had five tasks in 80 minutes (the sentence, two diagrams, a narrative of up to 900 words, a values check with costs, then printing and a class view), assumed a reading, opened with a reading check, and gated on every slot, a word cap and a one-page fit. Most of what it asked for was already in the workbench. Week 13 now has one job: say it to the client. The sentence fills itself in, the client diagram starts with every box, and the pack builds itself; the one new piece of writing is the executive summary ([TC] p. 9). Nothing locks: gaps show as "Still to do", the fit and the plain-language check are warnings, and short answers pass in the sentence. The values check is cut to one to three values (slide optional) and the week 7 swap test. The class view moves to week 14, the class synthesis.
 
+A one-page version with no upload and no word limits (`week13-recommendation-workbench.html`) serves every group, worked from the A6 cards of weeks 9, 11 and 12: the sentence, a simple picture for the client (one or two routes of up to three boxes), the executive summary and the Bodø test, printed as one A4 page and an A6 card. Loading a workbench or week 12 one-page file fills it in; the workbench imports its file.
+
 **Pre-reading:** none assumed. Optional: [TC] p. 9 (§8), half a page.
 
 | Time | Activity | Reading applied |
